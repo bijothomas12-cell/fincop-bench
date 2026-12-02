@@ -8,5 +8,5 @@ __pycache__/
 *.pyc
 
 # Large dataset/model caches & temporary logs
-*.csv
+# *.csv  (result CSVs are tracked)
 .cache/

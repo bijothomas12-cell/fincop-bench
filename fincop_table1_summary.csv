@@ -1,0 +1,5 @@
+system,Accuracy_Pct,Compliance_Pct,Cost_Per_1k_USD,Avg_Latency_s,Frontier_Esc_Pct
+BM25-Only (Haiku),16.0,100.0,0.47,1.37,0.0
+Dense-Only (Haiku),12.0,100.0,0.47,1.57,0.0
+Always-Frontier (Sonnet+Sandbox),78.0,96.0,8.8,1.43,100.0
+FinCop (3-Tier Cascade),84.0,98.0,2.75,1.82,24.0

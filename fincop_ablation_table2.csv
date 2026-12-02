@@ -1,0 +1,4 @@
+Variant,Accuracy_Pct,Cost_Per_1k_USD,Frontier_Esc_Pct
+FinCop (Full 3-Tier Neuro-Symbolic),73.5,3.55,34.0
+w/o Python Sandbox (Direct Text),32.5,2.95,29.0
+w/o Tier-2 SLM Sandbox (2-Tier Only),70.5,8.23,90.5

@@ -1,0 +1,15 @@
+Dataset,Architecture,Acc_Pct,CI_95,McNemar_p,Cost_1k_USD,Lat_s,Esc_Pct
+FinQA_n300,1. Single-Tier Haiku Direct (BM25),29.0,"[24.0, 34.3]",0.0,0.76,1.25,0.0
+FinQA_n300,2. Single-Tier Haiku + 4D-Python (No Fallback),72.0,"[66.7, 77.0]",0.522,0.82,1.78,0.0
+FinQA_n300,3. De-confounded Sonnet + 4D-Python (BM25),74.7,"[69.7, 79.7]",0.343,14.73,1.4,100.0
+FinQA_n300,4. Always-Frontier Sonnet + 4D-Python (Hybrid),73.3,"[68.0, 78.3]",1.0,14.53,1.41,100.0
+FinQA_n300,5. Two-Tier Cascade (Haiku+4D -> Sonnet+4D),73.3,"[68.3, 78.3]",0.803,2.49,1.97,10.3
+FinQA_n300,"6a. FinCop (Exec-Only Gate, tau=1.0)",69.0,"[63.7, 74.3]",0.037,1.16,1.76,2.0
+FinQA_n300,"6b. FinCop (Full 3-Tier + 4D-Verify, tau=1.0)",69.0,"[63.7, 74.3]",0.031,2.13,1.85,8.0
+ConvFinQA_n150,1. Single-Tier Haiku Direct (BM25),0.7,"[0.0, 2.0]",0.48,0.84,1.66,0.0
+ConvFinQA_n150,2. Single-Tier Haiku + 4D-Python (No Fallback),0.7,"[0.0, 2.0]",0.48,0.91,1.47,0.0
+ConvFinQA_n150,3. De-confounded Sonnet + 4D-Python (BM25),0.7,"[0.0, 2.0]",0.48,16.13,0.73,100.0
+ConvFinQA_n150,4. Always-Frontier Sonnet + 4D-Python (Hybrid),0.7,"[0.0, 2.0]",1.0,20.28,1.33,100.0
+ConvFinQA_n150,5. Two-Tier Cascade (Haiku+4D -> Sonnet+4D),0.7,"[0.0, 2.0]",0.48,0.91,1.47,0.0
+ConvFinQA_n150,"6a. FinCop (Exec-Only Gate, tau=1.0)",0.7,"[0.0, 2.0]",0.48,0.84,1.66,0.0
+ConvFinQA_n150,"6b. FinCop (Full 3-Tier + 4D-Verify, tau=1.0)",0.7,"[0.0, 2.0]",0.48,0.84,1.66,0.0
