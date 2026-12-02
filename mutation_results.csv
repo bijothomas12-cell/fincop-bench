@@ -1,0 +1,2191 @@
+qid,operator,effective,V_exec,V_evid,V_unit,V_sem,mutant,any_static,any_4d
+finqa_test_finqa163,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa163,scale_up_x1000,True,False,False,True,False,"result = 52.25 - 39.95
+result = result * 1000",True,True
+finqa_test_finqa163,scale_down_div1000,True,False,False,False,False,"result = 52.25 - 39.95
+result = result / 1000",False,False
+finqa_test_finqa163,swap_operands,True,False,False,False,False,result = 39.95 - 52.25,False,False
+finqa_test_finqa163,ungrounded_literal,True,False,True,False,False,result = 71.5825 - 39.95,True,True
+finqa_test_finqa163,wrong_row_literal (control),True,False,False,False,False,result = 49.63 - 39.95,False,False
+finqa_test_finqa924,none (correct program),False,False,False,False,True,,True,True
+finqa_test_finqa924,scale_up_x1000,True,False,True,True,True,"result = round((2.50 - 2.36) * 100)
+result = result * 1000",True,True
+finqa_test_finqa924,scale_down_div1000,True,False,True,False,False,"result = round((2.50 - 2.36) * 100)
+result = result / 1000",True,True
+finqa_test_finqa924,swap_operands,True,False,False,False,True,result = round((2.36 - 2.5) * 100),True,True
+finqa_test_finqa924,ungrounded_literal,True,False,False,False,True,result = round((3.425 - 2.36) * 100),True,True
+finqa_test_finqa924,wrong_row_literal (control),True,False,False,False,True,result = round((2.59 - 2.36) * 100),True,True
+finqa_test_finqa989,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa989,scale_up_x1000,True,False,False,True,False,"result = (153.24 - 100.00) / 100.00
+result = result * 1000",True,True
+finqa_test_finqa989,scale_down_div1000,True,False,False,False,False,"result = (153.24 - 100.00) / 100.00
+result = result / 1000",False,False
+finqa_test_finqa989,drop_division,True,False,False,False,True,result = 153.24 - 100.0,True,True
+finqa_test_finqa989,swap_operands,True,False,False,False,False,result = 100.0 / (153.24 - 100.0),False,False
+finqa_test_finqa989,ungrounded_literal,True,False,True,False,False,result = (209.9388 - 100.0) / 100.0,True,True
+finqa_test_finqa989,wrong_row_literal (control),True,False,False,False,False,result = (152.42 - 100.0) / 100.0,False,False
+finqa_test_finqa1026,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1026,scale_up_x1000,True,False,False,True,False,"result = 1088 / 4944
+result = result * 1000",True,True
+finqa_test_finqa1026,scale_down_div1000,True,False,False,False,False,"result = 1088 / 4944
+result = result / 1000",False,False
+finqa_test_finqa1026,pct_unnormalised_x100,False,False,False,True,False,"result = 1088 / 4944
+result = result * 100",True,True
+finqa_test_finqa1026,drop_division,True,False,False,True,True,result = 1088,True,True
+finqa_test_finqa1026,swap_operands,True,False,False,False,False,result = 4944 / 1088,False,False
+finqa_test_finqa1026,ungrounded_literal,True,False,True,False,False,result = 1490.56 / 4944,True,True
+finqa_test_finqa1026,wrong_row_literal (control),True,False,False,False,False,result = 1105.0 / 4944,False,False
+finqa_test_finqa457,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa457,scale_up_x1000,True,False,True,True,False,"result = 13400 / 101500
+result = result * 1000",True,True
+finqa_test_finqa457,scale_down_div1000,True,False,True,False,False,"result = 13400 / 101500
+result = result / 1000",True,True
+finqa_test_finqa457,drop_division,True,False,False,False,False,result = 13400,False,False
+finqa_test_finqa457,swap_operands,True,False,False,False,False,result = 101500 / 13400,False,False
+finqa_test_finqa457,ungrounded_literal,True,False,True,False,False,result = 18358.0 / 101500,True,True
+finqa_test_finqa457,wrong_row_literal (control),True,False,False,False,False,result = 14900.0 / 101500,False,False
+finqa_test_finqa421,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa421,scale_up_x1000,True,False,False,True,False,"result = 45 / 0.6  # $45 million aggregate cost / 0.6 million shares = $75.00 per share in 2018
+result = result * 1000",True,True
+finqa_test_finqa421,scale_down_div1000,True,False,False,False,False,"result = 45 / 0.6  # $45 million aggregate cost / 0.6 million shares = $75.00 per share in 2018
+result = result / 1000",False,False
+finqa_test_finqa421,drop_division,True,False,False,False,False,result = 45,False,False
+finqa_test_finqa421,swap_operands,True,False,False,False,False,result = 0.6 / 45,False,False
+finqa_test_finqa421,ungrounded_literal,True,False,True,False,False,result = 61.65 / 0.6,True,True
+finqa_test_finqa421,wrong_row_literal (control),True,False,False,False,False,result = 46.0 / 0.6,False,False
+finqa_test_finqa44,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa44,scale_up_x1000,True,False,False,True,False,"result = (957.4 + 769.1 + 950.4) / 3
+result = result * 1000",True,True
+finqa_test_finqa44,scale_down_div1000,True,False,False,False,False,"result = (957.4 + 769.1 + 950.4) / 3
+result = result / 1000",False,False
+finqa_test_finqa44,drop_division,True,False,False,False,True,result = 957.4 + 769.1 + 950.4,True,True
+finqa_test_finqa44,swap_operands,True,False,False,False,False,result = 3 / (957.4 + 769.1 + 950.4),False,False
+finqa_test_finqa44,ungrounded_literal,True,False,True,False,False,result = (957.4 + 769.1 + 1302.048) / 3,True,True
+finqa_test_finqa44,wrong_row_literal (control),False,False,False,False,False,result = (957.4 + 769.1 + 957.4) / 3,False,False
+finqa_test_finqa753,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa753,scale_up_x1000,True,False,False,True,False,"result = (318.5 - 634.9) / 634.9
+result = result * 1000",True,True
+finqa_test_finqa753,scale_down_div1000,True,False,False,False,False,"result = (318.5 - 634.9) / 634.9
+result = result / 1000",False,False
+finqa_test_finqa753,pct_unnormalised_x100,False,False,False,True,False,"result = (318.5 - 634.9) / 634.9
+result = result * 100",True,True
+finqa_test_finqa753,drop_division,True,False,False,True,True,result = 318.5 - 634.9,True,True
+finqa_test_finqa753,swap_operands,True,False,False,False,False,result = 634.9 / (318.5 - 634.9),False,False
+finqa_test_finqa753,ungrounded_literal,True,False,True,False,False,result = (318.5 - 869.813) / 634.9,True,True
+finqa_test_finqa753,wrong_row_literal (control),True,False,False,False,False,result = (318.5 - 618.0) / 634.9,False,False
+finqa_test_finqa130,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa130,scale_up_x1000,True,False,True,True,False,"result = (296.67 - 100) / 100
+result = result * 1000",True,True
+finqa_test_finqa130,scale_down_div1000,True,False,True,False,False,"result = (296.67 - 100) / 100
+result = result / 1000",True,True
+finqa_test_finqa130,pct_unnormalised_x100,False,False,False,True,False,"result = (296.67 - 100) / 100
+result = result * 100",True,True
+finqa_test_finqa130,drop_division,False,False,False,True,True,result = 296.67 - 100,True,True
+finqa_test_finqa130,swap_operands,True,False,False,False,False,result = 100 / (296.67 - 100),False,False
+finqa_test_finqa130,ungrounded_literal,True,False,True,False,False,result = (406.4379 - 100) / 100,True,True
+finqa_test_finqa130,wrong_row_literal (control),True,False,False,False,False,result = (301.96 - 100) / 100,False,False
+finqa_test_finqa906,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa906,scale_up_x1000,True,False,False,True,False,"result = 157 / 191
+result = result * 1000",True,True
+finqa_test_finqa906,scale_down_div1000,True,False,False,False,False,"result = 157 / 191
+result = result / 1000",False,False
+finqa_test_finqa906,drop_division,True,False,False,False,True,result = 157,True,True
+finqa_test_finqa906,swap_operands,True,False,False,False,False,result = 191 / 157,False,False
+finqa_test_finqa906,ungrounded_literal,True,False,True,False,False,result = 215.09 / 191,True,True
+finqa_test_finqa906,wrong_row_literal (control),True,False,False,False,False,result = 155.14 / 191,False,False
+finqa_test_finqa622,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa622,scale_up_x1000,True,False,False,True,False,"result = (2.60 - 2.55) / 2.55
+result = result * 1000",True,True
+finqa_test_finqa622,scale_down_div1000,True,False,False,False,False,"result = (2.60 - 2.55) / 2.55
+result = result / 1000",False,False
+finqa_test_finqa622,pct_unnormalised_x100,False,False,False,False,False,"result = (2.60 - 2.55) / 2.55
+result = result * 100",False,False
+finqa_test_finqa622,drop_division,True,False,False,False,True,result = 2.6 - 2.55,True,True
+finqa_test_finqa622,swap_operands,True,False,False,True,False,result = 2.55 / (2.6 - 2.55),True,True
+finqa_test_finqa622,ungrounded_literal,True,False,True,False,False,result = (2.6 - 3.4935) / 2.55,True,True
+finqa_test_finqa622,wrong_row_literal (control),True,False,False,False,False,result = (2.6 - 2.6) / 2.55,False,False
+finqa_test_finqa1078,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1078,scale_up_x1000,True,False,False,True,False,"result = (2.56 - 2.92) / 2.92
+result = result * 1000",True,True
+finqa_test_finqa1078,scale_down_div1000,True,False,False,False,False,"result = (2.56 - 2.92) / 2.92
+result = result / 1000",False,False
+finqa_test_finqa1078,pct_unnormalised_x100,False,False,False,True,False,"result = (2.56 - 2.92) / 2.92
+result = result * 100",True,True
+finqa_test_finqa1078,drop_division,True,False,False,False,True,result = 2.56 - 2.92,True,True
+finqa_test_finqa1078,swap_operands,True,False,False,True,False,result = 2.92 / (2.56 - 2.92),True,True
+finqa_test_finqa1078,ungrounded_literal,True,False,False,False,False,result = (2.56 - 4.0004) / 2.92,False,False
+finqa_test_finqa1078,wrong_row_literal (control),True,False,False,False,False,result = (2.56 - 2.56) / 2.92,False,False
+finqa_test_finqa826,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa826,scale_up_x1000,True,False,False,True,False,"result = (92.49 - 100) / 100
+result = result * 1000",True,True
+finqa_test_finqa826,scale_down_div1000,True,False,False,False,False,"result = (92.49 - 100) / 100
+result = result / 1000",False,False
+finqa_test_finqa826,pct_unnormalised_x100,False,False,False,True,False,"result = (92.49 - 100) / 100
+result = result * 100",True,True
+finqa_test_finqa826,drop_division,False,False,False,True,True,result = 92.49 - 100,True,True
+finqa_test_finqa826,swap_operands,True,False,False,True,False,result = 100 / (92.49 - 100),True,True
+finqa_test_finqa826,ungrounded_literal,True,False,False,False,False,result = (126.7113 - 100) / 100,False,False
+finqa_test_finqa826,wrong_row_literal (control),True,False,False,False,False,result = (91.74 - 100) / 100,False,False
+finqa_test_finqa314,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa314,scale_up_x1000,True,False,False,True,False,"result = round((35.0 - 13.7) / 100, 4)
+result = result * 1000",True,True
+finqa_test_finqa314,scale_down_div1000,True,False,False,False,False,"result = round((35.0 - 13.7) / 100, 4)
+result = result / 1000",False,False
+finqa_test_finqa314,drop_division,True,False,False,False,True,"result = round(35.0 - 13.7, 4)",True,True
+finqa_test_finqa314,swap_operands,True,False,False,False,False,"result = round(100 / (35.0 - 13.7), 4)",False,False
+finqa_test_finqa314,ungrounded_literal,True,False,False,False,False,"result = round((47.95 - 13.7) / 100, 4)",False,False
+finqa_test_finqa314,wrong_row_literal (control),True,False,False,False,False,"result = round((33.6 - 13.7) / 100, 4)",False,False
+finqa_test_finqa91,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa91,scale_up_x1000,True,False,False,True,False,"result = 496 / 6930
+result = result * 1000",True,True
+finqa_test_finqa91,scale_down_div1000,True,False,False,False,False,"result = 496 / 6930
+result = result / 1000",False,False
+finqa_test_finqa91,pct_unnormalised_x100,False,False,False,True,False,"result = 496 / 6930
+result = result * 100",True,True
+finqa_test_finqa91,drop_division,True,False,False,True,True,result = 496,True,True
+finqa_test_finqa91,swap_operands,True,False,False,True,False,result = 6930 / 496,True,True
+finqa_test_finqa91,ungrounded_literal,True,False,False,False,False,result = 679.52 / 6930,False,False
+finqa_test_finqa91,wrong_row_literal (control),False,False,False,False,False,result = 500.0 / 6930,False,False
+finqa_test_finqa1139,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1139,scale_up_x1000,True,False,False,True,False,"result = 448.6 / 793.3
+result = result * 1000",True,True
+finqa_test_finqa1139,scale_down_div1000,True,False,False,False,False,"result = 448.6 / 793.3
+result = result / 1000",False,False
+finqa_test_finqa1139,drop_division,True,False,False,False,False,result = 448.6,False,False
+finqa_test_finqa1139,swap_operands,True,False,False,False,False,result = 793.3 / 448.6,False,False
+finqa_test_finqa1139,ungrounded_literal,True,False,True,False,False,result = 614.582 / 793.3,True,True
+finqa_test_finqa1139,wrong_row_literal (control),True,False,False,False,False,result = 426.1 / 793.3,False,False
+finqa_test_finqa320,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa320,scale_up_x1000,True,False,False,True,False,"result = (19201 - 23280) / 23280
+result = result * 1000",True,True
+finqa_test_finqa320,scale_down_div1000,True,False,False,False,False,"result = (19201 - 23280) / 23280
+result = result / 1000",False,False
+finqa_test_finqa320,pct_unnormalised_x100,False,False,False,True,False,"result = (19201 - 23280) / 23280
+result = result * 100",True,True
+finqa_test_finqa320,drop_division,True,False,False,True,True,result = 19201 - 23280,True,True
+finqa_test_finqa320,swap_operands,True,False,False,True,False,result = 23280 / (19201 - 23280),True,True
+finqa_test_finqa320,ungrounded_literal,True,False,True,False,False,result = (19201 - 31893.6) / 23280,True,True
+finqa_test_finqa320,wrong_row_literal (control),True,False,False,False,False,result = (19201 - 19201.0) / 23280,False,False
+finqa_test_finqa250,none (correct program),False,False,False,True,False,,True,True
+finqa_test_finqa250,scale_up_x1000,True,False,False,True,False,"result = 5 * (1 + (5 - 4) / 4)
+result = result * 1000",True,True
+finqa_test_finqa250,scale_down_div1000,True,False,False,False,False,"result = 5 * (1 + (5 - 4) / 4)
+result = result / 1000",False,False
+finqa_test_finqa250,pct_unnormalised_x100,False,False,False,True,False,"result = 5 * (1 + (5 - 4) / 4)
+result = result * 100",True,True
+finqa_test_finqa250,drop_division,True,False,False,True,True,result = 5 * (1 + (5 - 4)),True,True
+finqa_test_finqa250,swap_operands,True,False,False,True,False,result = 5 * (1 + 4 / (5 - 4)),True,True
+finqa_test_finqa1128,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1128,scale_up_x1000,True,False,False,True,False,"result = round(5312 / 24166, 4)
+result = result * 1000",True,True
+finqa_test_finqa1128,scale_down_div1000,True,False,False,False,False,"result = round(5312 / 24166, 4)
+result = result / 1000",False,False
+finqa_test_finqa1128,pct_unnormalised_x100,False,False,False,True,False,"result = round(5312 / 24166, 4)
+result = result * 100",True,True
+finqa_test_finqa1128,drop_division,True,False,False,True,True,"result = round(5312, 4)",True,True
+finqa_test_finqa1128,swap_operands,True,False,False,False,False,"result = round(24166 / 5312, 4)",False,False
+finqa_test_finqa1128,ungrounded_literal,True,False,True,False,False,"result = round(7277.44 / 24166, 4)",True,True
+finqa_test_finqa1128,wrong_row_literal (control),True,False,False,False,False,"result = round(4940.0 / 24166, 4)",False,False
+finqa_test_finqa117,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa117,scale_up_x1000,True,False,False,True,False,"result = (30.4 - 29.0) / 29.0
+result = result * 1000",True,True
+finqa_test_finqa117,scale_down_div1000,True,False,False,False,False,"result = (30.4 - 29.0) / 29.0
+result = result / 1000",False,False
+finqa_test_finqa117,pct_unnormalised_x100,False,False,False,False,False,"result = (30.4 - 29.0) / 29.0
+result = result * 100",False,False
+finqa_test_finqa117,drop_division,True,False,False,False,True,result = 30.4 - 29.0,True,True
+finqa_test_finqa117,swap_operands,True,False,False,True,False,result = 29.0 / (30.4 - 29.0),True,True
+finqa_test_finqa117,ungrounded_literal,True,False,True,False,False,result = (30.4 - 39.73) / 29.0,True,True
+finqa_test_finqa117,wrong_row_literal (control),True,False,False,False,False,result = (30.4 - 29.4) / 29.0,False,False
+finqa_test_finqa712,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa712,scale_up_x1000,True,False,False,True,False,"result = (60.15 + 41.30) / 2
+result = result * 1000",True,True
+finqa_test_finqa712,scale_down_div1000,True,False,False,False,False,"result = (60.15 + 41.30) / 2
+result = result / 1000",False,False
+finqa_test_finqa712,drop_division,True,False,False,False,True,result = 60.15 + 41.3,True,True
+finqa_test_finqa712,swap_operands,True,False,False,False,False,result = 2 / (60.15 + 41.3),False,False
+finqa_test_finqa712,ungrounded_literal,True,False,True,False,False,result = (82.4055 + 41.3) / 2,True,True
+finqa_test_finqa712,wrong_row_literal (control),True,False,False,False,False,result = (52.25 + 41.3) / 2,False,False
+finqa_test_finqa17,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa17,scale_up_x1000,True,False,False,False,False,"result = (705.4 + 703.1) / 2
+result = result * 1000",False,False
+finqa_test_finqa17,scale_down_div1000,True,False,False,False,False,"result = (705.4 + 703.1) / 2
+result = result / 1000",False,False
+finqa_test_finqa17,drop_division,True,False,False,False,True,result = 705.4 + 703.1,True,True
+finqa_test_finqa17,swap_operands,True,False,False,False,False,result = 2 / (705.4 + 703.1),False,False
+finqa_test_finqa17,ungrounded_literal,True,False,True,False,False,result = (966.398 + 703.1) / 2,True,True
+finqa_test_finqa17,wrong_row_literal (control),True,False,False,False,False,result = (674.0 + 703.1) / 2,False,False
+finqa_test_finqa435,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa435,scale_up_x1000,True,False,False,True,False,"result = (206.49 - 169.82) / 169.82
+result = result * 1000",True,True
+finqa_test_finqa435,scale_down_div1000,True,False,False,False,False,"result = (206.49 - 169.82) / 169.82
+result = result / 1000",False,False
+finqa_test_finqa435,pct_unnormalised_x100,False,False,False,True,False,"result = (206.49 - 169.82) / 169.82
+result = result * 100",True,True
+finqa_test_finqa435,drop_division,True,False,False,True,True,result = 206.49 - 169.82,True,True
+finqa_test_finqa435,swap_operands,True,False,False,False,False,result = 169.82 / (206.49 - 169.82),False,False
+finqa_test_finqa435,ungrounded_literal,True,False,True,False,False,result = (206.49 - 232.6534) / 169.82,True,True
+finqa_test_finqa435,wrong_row_literal (control),True,False,False,False,False,result = (206.49 - 170.84) / 169.82,False,False
+finqa_test_finqa1091,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1091,scale_up_x1000,True,False,False,True,False,"result = 2094800 / 6156900
+result = result * 1000",True,True
+finqa_test_finqa1091,scale_down_div1000,True,False,False,False,False,"result = 2094800 / 6156900
+result = result / 1000",False,False
+finqa_test_finqa1091,pct_unnormalised_x100,False,False,False,True,False,"result = 2094800 / 6156900
+result = result * 100",True,True
+finqa_test_finqa1091,drop_division,True,False,False,True,True,result = 2094800,True,True
+finqa_test_finqa1091,swap_operands,True,False,False,False,False,result = 6156900 / 2094800,False,False
+finqa_test_finqa1091,ungrounded_literal,True,False,True,False,False,result = 2869876.0 / 6156900,True,True
+finqa_test_finqa1091,wrong_row_literal (control),True,False,False,False,False,result = 1860000.0 / 6156900,False,False
+finqa_test_finqa202,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa202,scale_up_x1000,True,False,False,False,False,"result = 7.2 - 5.5
+result = result * 1000",False,False
+finqa_test_finqa202,scale_down_div1000,True,False,False,False,False,"result = 7.2 - 5.5
+result = result / 1000",False,False
+finqa_test_finqa202,swap_operands,True,False,False,False,False,result = 5.5 - 7.2,False,False
+finqa_test_finqa202,ungrounded_literal,True,False,True,False,False,result = 9.864 - 5.5,True,True
+finqa_test_finqa202,wrong_row_literal (control),True,False,False,False,False,result = 7.1 - 5.5,False,False
+finqa_test_finqa126,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa126,scale_up_x1000,True,False,False,False,False,"result = 509 - 707  # non-vested performance awards: end of year (509) minus beginning of year (707), in thousands
+result = result * 1000",False,False
+finqa_test_finqa126,scale_down_div1000,True,False,False,False,False,"result = 509 - 707  # non-vested performance awards: end of year (509) minus beginning of year (707), in thousands
+result = result / 1000",False,False
+finqa_test_finqa126,swap_operands,True,False,False,False,False,result = 707 - 509,False,False
+finqa_test_finqa126,ungrounded_literal,True,False,True,False,False,result = 697.33 - 707,True,True
+finqa_test_finqa126,wrong_row_literal (control),True,False,False,False,False,result = 401.0 - 707,False,False
+finqa_test_finqa990,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa990,scale_up_x1000,True,False,False,True,False,"result = 313.45 / 216.54
+result = result * 1000",True,True
+finqa_test_finqa990,scale_down_div1000,True,False,False,False,False,"result = 313.45 / 216.54
+result = result / 1000",False,False
+finqa_test_finqa990,drop_division,True,False,False,False,True,result = 313.45,True,True
+finqa_test_finqa990,swap_operands,True,False,False,False,False,result = 216.54 / 313.45,False,False
+finqa_test_finqa990,ungrounded_literal,True,False,True,False,False,result = 429.4265 / 216.54,True,True
+finqa_test_finqa990,wrong_row_literal (control),True,False,False,False,False,result = 315.72 / 216.54,False,False
+finqa_test_finqa407,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa407,scale_up_x1000,True,False,False,False,False,"result = 2.6 - 1.4
+result = result * 1000",False,False
+finqa_test_finqa407,scale_down_div1000,True,False,False,False,False,"result = 2.6 - 1.4
+result = result / 1000",False,False
+finqa_test_finqa407,swap_operands,True,False,False,False,False,result = 1.4 - 2.6,False,False
+finqa_test_finqa407,ungrounded_literal,True,False,True,False,False,result = 3.562 - 1.4,True,True
+finqa_test_finqa407,wrong_row_literal (control),True,False,False,False,False,result = 2.5 - 1.4,False,False
+finqa_test_finqa158,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa158,scale_up_x1000,True,False,False,True,False,"result = 6498 / 542705
+result = result * 1000",True,True
+finqa_test_finqa158,scale_down_div1000,True,False,False,False,False,"result = 6498 / 542705
+result = result / 1000",False,False
+finqa_test_finqa158,pct_unnormalised_x100,False,False,False,False,False,"result = 6498 / 542705
+result = result * 100",False,False
+finqa_test_finqa158,drop_division,True,False,False,True,True,result = 6498,True,True
+finqa_test_finqa158,swap_operands,True,False,False,True,False,result = 542705 / 6498,True,True
+finqa_test_finqa158,ungrounded_literal,True,False,True,False,False,result = 8902.26 / 542705,True,True
+finqa_test_finqa158,wrong_row_literal (control),False,False,False,False,False,result = 6348.0 / 542705,False,False
+finqa_test_finqa985,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa985,scale_up_x1000,True,False,False,True,False,"result = 30 / 169
+result = result * 1000",True,True
+finqa_test_finqa985,scale_down_div1000,True,False,False,False,False,"result = 30 / 169
+result = result / 1000",False,False
+finqa_test_finqa985,pct_unnormalised_x100,False,False,False,True,False,"result = 30 / 169
+result = result * 100",True,True
+finqa_test_finqa985,drop_division,True,False,False,True,True,result = 30,True,True
+finqa_test_finqa985,swap_operands,True,False,False,True,False,result = 169 / 30,True,True
+finqa_test_finqa985,ungrounded_literal,True,False,False,False,False,result = 41.1 / 169,False,False
+finqa_test_finqa985,wrong_row_literal (control),True,False,False,False,False,result = 29.0 / 169,False,False
+finqa_test_finqa795,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa795,scale_up_x1000,True,False,False,True,False,"result = 5978 / 1217121
+result = result * 1000",True,True
+finqa_test_finqa795,scale_down_div1000,True,False,False,False,False,"result = 5978 / 1217121
+result = result / 1000",False,False
+finqa_test_finqa795,pct_unnormalised_x100,False,False,False,False,False,"result = 5978 / 1217121
+result = result * 100",False,False
+finqa_test_finqa795,drop_division,True,False,False,True,True,result = 5978,True,True
+finqa_test_finqa795,swap_operands,True,False,False,True,False,result = 1217121 / 5978,True,True
+finqa_test_finqa795,ungrounded_literal,True,False,True,False,False,result = 8189.86 / 1217121,True,True
+finqa_test_finqa795,wrong_row_literal (control),True,False,False,False,False,result = 3167.0 / 1217121,False,False
+finqa_test_finqa104,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa104,scale_up_x1000,True,False,False,True,False,"result = 2715 / 4932
+result = result * 1000",True,True
+finqa_test_finqa104,scale_down_div1000,True,False,False,False,False,"result = 2715 / 4932
+result = result / 1000",False,False
+finqa_test_finqa104,drop_division,True,False,False,False,False,result = 2715,False,False
+finqa_test_finqa104,swap_operands,True,False,False,False,False,result = 4932 / 2715,False,False
+finqa_test_finqa104,ungrounded_literal,True,False,True,False,False,result = 3719.55 / 4932,True,True
+finqa_test_finqa104,wrong_row_literal (control),True,False,False,False,False,result = 2217.0 / 4932,False,False
+finqa_test_finqa60,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa60,scale_up_x1000,True,False,False,True,False,"result = (11.2 - 8.8) / 8.8
+result = result * 1000",True,True
+finqa_test_finqa60,scale_down_div1000,True,False,False,False,False,"result = (11.2 - 8.8) / 8.8
+result = result / 1000",False,False
+finqa_test_finqa60,pct_unnormalised_x100,False,False,False,True,False,"result = (11.2 - 8.8) / 8.8
+result = result * 100",True,True
+finqa_test_finqa60,drop_division,True,False,False,False,True,result = 11.2 - 8.8,True,True
+finqa_test_finqa60,swap_operands,True,False,False,False,False,result = 8.8 / (11.2 - 8.8),False,False
+finqa_test_finqa60,ungrounded_literal,True,False,False,False,False,result = (11.2 - 12.056) / 8.8,False,False
+finqa_test_finqa60,wrong_row_literal (control),True,False,False,False,False,result = (11.2 - 9.0) / 8.8,False,False
+finqa_test_finqa653,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa653,scale_up_x1000,True,False,False,True,False,"result = (47267 - 48047) / 48047
+result = result * 1000",True,True
+finqa_test_finqa653,scale_down_div1000,True,False,False,False,False,"result = (47267 - 48047) / 48047
+result = result / 1000",False,False
+finqa_test_finqa653,drop_division,True,False,False,False,True,result = 47267 - 48047,True,True
+finqa_test_finqa653,swap_operands,True,False,False,False,False,result = 48047 / (47267 - 48047),False,False
+finqa_test_finqa653,ungrounded_literal,True,False,True,False,False,result = (47267 - 65824.39) / 48047,True,True
+finqa_test_finqa653,wrong_row_literal (control),True,False,False,False,False,result = (47267 - 47267.0) / 48047,False,False
+finqa_test_finqa141,none (correct program),False,False,False,False,True,,True,True
+finqa_test_finqa141,scale_up_x1000,True,False,False,True,True,"result = (2.36 - 2.25) * 100
+result = result * 1000",True,True
+finqa_test_finqa141,scale_down_div1000,True,False,False,False,False,"result = (2.36 - 2.25) * 100
+result = result / 1000",False,False
+finqa_test_finqa141,swap_operands,True,False,False,False,True,result = (2.25 - 2.36) * 100,True,True
+finqa_test_finqa141,ungrounded_literal,True,False,True,False,True,result = (3.2332 - 2.25) * 100,True,True
+finqa_test_finqa141,wrong_row_literal (control),True,False,False,False,True,result = (2.25 - 2.25) * 100,True,True
+finqa_test_finqa513,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa513,scale_up_x1000,True,False,False,True,False,"result = -29.4 / 931.3
+result = result * 1000",True,True
+finqa_test_finqa513,scale_down_div1000,True,False,False,False,False,"result = -29.4 / 931.3
+result = result / 1000",False,False
+finqa_test_finqa513,pct_unnormalised_x100,False,False,False,False,False,"result = -29.4 / 931.3
+result = result * 100",False,False
+finqa_test_finqa513,drop_division,True,False,False,True,True,result = -29.4,True,True
+finqa_test_finqa513,swap_operands,True,False,False,True,False,result = 931.3 / -29.4,True,True
+finqa_test_finqa513,ungrounded_literal,True,False,True,False,False,result = -29.4 / 1275.881,True,True
+finqa_test_finqa513,wrong_row_literal (control),True,False,False,False,False,result = -29.4 / 973.7,False,False
+finqa_test_finqa820,none (correct program),False,False,True,False,False,,True,True
+finqa_test_finqa820,scale_up_x1000,True,False,True,False,False,"result = 375 * 0.05  # 5.0% annual receive on $375 million notional = 18.75 (in $ millions)
+result = result * 1000",True,True
+finqa_test_finqa820,scale_down_div1000,True,False,True,False,False,"result = 375 * 0.05  # 5.0% annual receive on $375 million notional = 18.75 (in $ millions)
+result = result / 1000",True,True
+finqa_test_finqa820,ungrounded_literal,True,False,True,False,False,result = 513.75 * 0.05,True,True
+finqa_test_finqa820,wrong_row_literal (control),True,False,True,False,False,result = 535.0 * 0.05,True,True
+finqa_test_finqa635,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa635,scale_up_x1000,True,False,False,True,False,"result = (27885 - 35066) / 35066
+result = result * 1000",True,True
+finqa_test_finqa635,scale_down_div1000,True,False,False,False,False,"result = (27885 - 35066) / 35066
+result = result / 1000",False,False
+finqa_test_finqa635,pct_unnormalised_x100,False,False,False,True,False,"result = (27885 - 35066) / 35066
+result = result * 100",True,True
+finqa_test_finqa635,drop_division,True,False,False,True,True,result = 27885 - 35066,True,True
+finqa_test_finqa635,swap_operands,True,False,False,False,False,result = 35066 / (27885 - 35066),False,False
+finqa_test_finqa635,ungrounded_literal,True,False,True,False,False,result = (27885 - 48040.42) / 35066,True,True
+finqa_test_finqa635,wrong_row_literal (control),True,False,False,False,False,result = (27885 - 29002.0) / 35066,False,False
+finqa_test_finqa658,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa658,scale_up_x1000,True,False,True,True,False,"result = (217.56 - 100) / 100
+result = result * 1000",True,True
+finqa_test_finqa658,scale_down_div1000,True,False,True,False,False,"result = (217.56 - 100) / 100
+result = result / 1000",True,True
+finqa_test_finqa658,pct_unnormalised_x100,False,False,False,True,False,"result = (217.56 - 100) / 100
+result = result * 100",True,True
+finqa_test_finqa658,drop_division,False,False,False,True,True,result = 217.56 - 100,True,True
+finqa_test_finqa658,swap_operands,True,False,False,False,False,result = 100 / (217.56 - 100),False,False
+finqa_test_finqa658,ungrounded_literal,True,False,False,False,False,result = (298.0572 - 100) / 100,False,False
+finqa_test_finqa658,wrong_row_literal (control),True,False,False,False,False,result = (222.09 - 100) / 100,False,False
+finqa_test_finqa123,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa123,scale_up_x1000,True,False,False,True,False,"result = 521.3 / 655.0
+result = result * 1000",True,True
+finqa_test_finqa123,scale_down_div1000,True,False,False,False,False,"result = 521.3 / 655.0
+result = result / 1000",False,False
+finqa_test_finqa123,pct_unnormalised_x100,False,False,False,True,False,"result = 521.3 / 655.0
+result = result * 100",True,True
+finqa_test_finqa123,drop_division,True,False,False,True,True,result = 521.3,True,True
+finqa_test_finqa123,swap_operands,True,False,False,False,False,result = 655.0 / 521.3,False,False
+finqa_test_finqa123,ungrounded_literal,True,False,False,False,False,result = 714.181 / 655.0,False,False
+finqa_test_finqa123,wrong_row_literal (control),True,False,False,False,False,result = 525.4 / 655.0,False,False
+finqa_test_finqa1054,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1054,scale_up_x1000,True,False,False,True,False,"result = (143.69 - 100.00) / 100.00
+result = result * 1000",True,True
+finqa_test_finqa1054,scale_down_div1000,True,False,False,False,False,"result = (143.69 - 100.00) / 100.00
+result = result / 1000",False,False
+finqa_test_finqa1054,drop_division,True,False,False,False,False,result = 143.69 - 100.0,False,False
+finqa_test_finqa1054,swap_operands,True,False,False,False,False,result = 100.0 / (143.69 - 100.0),False,False
+finqa_test_finqa1054,ungrounded_literal,True,False,True,False,False,result = (196.8553 - 100.0) / 100.0,True,True
+finqa_test_finqa1054,wrong_row_literal (control),True,False,False,False,False,result = (140.0 - 100.0) / 100.0,False,False
+finqa_test_finqa916,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa916,scale_up_x1000,True,False,False,True,False,"result = 10000000 / (110000000 + 10000000)
+result = result * 1000",True,True
+finqa_test_finqa916,scale_down_div1000,True,False,False,False,False,"result = 10000000 / (110000000 + 10000000)
+result = result / 1000",False,False
+finqa_test_finqa916,pct_unnormalised_x100,False,False,False,True,False,"result = 10000000 / (110000000 + 10000000)
+result = result * 100",True,True
+finqa_test_finqa916,drop_division,True,False,False,True,True,result = 10000000,True,True
+finqa_test_finqa916,swap_operands,True,False,False,True,False,result = (110000000 + 10000000) / 10000000,True,True
+finqa_test_finqa916,ungrounded_literal,True,False,True,False,False,result = 13700000.0 / (110000000 + 10000000),True,True
+finqa_test_finqa452,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa452,scale_up_x1000,True,False,False,True,False,"result = 96 / 1717
+result = result * 1000",True,True
+finqa_test_finqa452,scale_down_div1000,True,False,False,False,False,"result = 96 / 1717
+result = result / 1000",False,False
+finqa_test_finqa452,drop_division,True,False,False,False,True,result = 96,True,True
+finqa_test_finqa452,swap_operands,True,False,False,False,False,result = 1717 / 96,False,False
+finqa_test_finqa452,ungrounded_literal,True,False,False,False,False,result = 131.52 / 1717,False,False
+finqa_test_finqa452,wrong_row_literal (control),True,False,False,False,False,result = 90.0 / 1717,False,False
+finqa_test_finqa549,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa549,scale_up_x1000,True,False,False,True,False,"result = 148.8 - 134.8
+result = result * 1000",True,True
+finqa_test_finqa549,scale_down_div1000,True,False,False,False,False,"result = 148.8 - 134.8
+result = result / 1000",False,False
+finqa_test_finqa549,swap_operands,True,False,False,False,False,result = 134.8 - 148.8,False,False
+finqa_test_finqa549,ungrounded_literal,True,False,True,False,False,result = 203.856 - 134.8,True,True
+finqa_test_finqa549,wrong_row_literal (control),True,False,False,False,False,result = 156.3 - 134.8,False,False
+finqa_test_finqa721,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa721,scale_up_x1000,True,False,False,True,False,"result = 12.0 / (19064 / 1000)
+result = result * 1000",True,True
+finqa_test_finqa721,scale_down_div1000,True,False,False,False,False,"result = 12.0 / (19064 / 1000)
+result = result / 1000",False,False
+finqa_test_finqa721,pct_unnormalised_x100,False,False,False,True,False,"result = 12.0 / (19064 / 1000)
+result = result * 100",True,True
+finqa_test_finqa721,drop_division,True,False,False,True,True,result = 12.0,True,True
+finqa_test_finqa721,swap_operands,True,False,False,False,False,result = 19064 / 1000 / 12.0,False,False
+finqa_test_finqa721,ungrounded_literal,True,False,True,False,False,result = 12.0 / (26117.68 / 1000),True,True
+finqa_test_finqa721,wrong_row_literal (control),True,False,False,False,False,result = 12.0 / (19427.0 / 1000),False,False
+finqa_test_finqa466,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa466,scale_up_x1000,True,False,False,True,False,"result = (1.7 - 1.2) / 1.2
+result = result * 1000",True,True
+finqa_test_finqa466,scale_down_div1000,True,False,False,False,False,"result = (1.7 - 1.2) / 1.2
+result = result / 1000",False,False
+finqa_test_finqa466,pct_unnormalised_x100,False,False,False,True,False,"result = (1.7 - 1.2) / 1.2
+result = result * 100",True,True
+finqa_test_finqa466,drop_division,True,False,False,False,True,result = 1.7 - 1.2,True,True
+finqa_test_finqa466,swap_operands,True,False,False,False,False,result = 1.2 / (1.7 - 1.2),False,False
+finqa_test_finqa466,ungrounded_literal,True,False,True,False,False,result = (1.7 - 1.644) / 1.2,True,True
+finqa_test_finqa466,wrong_row_literal (control),True,False,False,False,False,result = (1.7 - 1.4) / 1.2,False,False
+finqa_test_finqa428,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa428,scale_up_x1000,True,False,False,True,False,"result = 4333146 - 1837
+result = result * 1000",True,True
+finqa_test_finqa428,scale_down_div1000,True,False,False,False,False,"result = 4333146 - 1837
+result = result / 1000",False,False
+finqa_test_finqa428,swap_operands,True,False,False,False,False,result = 1837 - 4333146,False,False
+finqa_test_finqa428,ungrounded_literal,True,False,True,False,False,result = 5936410.02 - 1837,True,True
+finqa_test_finqa428,wrong_row_literal (control),True,False,False,False,False,result = 3543016.0 - 1837,False,False
+finqa_test_finqa227,none (correct program),False,False,True,False,False,,True,True
+finqa_test_finqa227,scale_up_x1000,True,False,True,False,False,"result = 1.42 / 1.25
+result = result * 1000",True,True
+finqa_test_finqa227,scale_down_div1000,True,False,True,False,False,"result = 1.42 / 1.25
+result = result / 1000",True,True
+finqa_test_finqa227,drop_division,True,False,False,False,False,result = 1.42,False,False
+finqa_test_finqa227,swap_operands,True,False,True,False,False,result = 1.25 / 1.42,True,True
+finqa_test_finqa227,ungrounded_literal,True,False,True,False,False,result = 1.9454 / 1.25,True,True
+finqa_test_finqa227,wrong_row_literal (control),True,False,True,False,False,result = 1.49 / 1.25,True,True
+finqa_test_finqa27,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa27,scale_up_x1000,True,False,False,True,False,"result = (139549 - 201808) / 201808
+result = result * 1000",True,True
+finqa_test_finqa27,scale_down_div1000,True,False,False,False,False,"result = (139549 - 201808) / 201808
+result = result / 1000",False,False
+finqa_test_finqa27,pct_unnormalised_x100,False,False,False,True,False,"result = (139549 - 201808) / 201808
+result = result * 100",True,True
+finqa_test_finqa27,drop_division,True,False,False,True,True,result = 139549 - 201808,True,True
+finqa_test_finqa27,swap_operands,True,False,False,False,False,result = 201808 / (139549 - 201808),False,False
+finqa_test_finqa27,ungrounded_literal,True,False,True,False,False,result = (139549 - 276476.96) / 201808,True,True
+finqa_test_finqa27,wrong_row_literal (control),True,False,False,False,False,result = (139549 - 139549.0) / 201808,False,False
+finqa_test_finqa829,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa829,scale_up_x1000,True,False,False,True,False,"result = (1830 - 1909) / 1909
+result = result * 1000",True,True
+finqa_test_finqa829,scale_down_div1000,True,False,False,False,False,"result = (1830 - 1909) / 1909
+result = result / 1000",False,False
+finqa_test_finqa829,pct_unnormalised_x100,False,False,False,False,False,"result = (1830 - 1909) / 1909
+result = result * 100",False,False
+finqa_test_finqa829,drop_division,True,False,False,True,True,result = 1830 - 1909,True,True
+finqa_test_finqa829,swap_operands,True,False,False,True,False,result = 1909 / (1830 - 1909),True,True
+finqa_test_finqa829,ungrounded_literal,True,False,True,False,False,result = (1830 - 2615.33) / 1909,True,True
+finqa_test_finqa829,wrong_row_literal (control),True,False,False,False,False,result = (1830 - 1830.0) / 1909,False,False
+finqa_test_finqa674,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa674,scale_up_x1000,True,False,False,True,False,"result = 772 / 3693
+result = result * 1000",True,True
+finqa_test_finqa674,scale_down_div1000,True,False,False,False,False,"result = 772 / 3693
+result = result / 1000",False,False
+finqa_test_finqa674,pct_unnormalised_x100,False,False,False,True,False,"result = 772 / 3693
+result = result * 100",True,True
+finqa_test_finqa674,drop_division,True,False,False,True,True,result = 772,True,True
+finqa_test_finqa674,swap_operands,True,False,False,False,False,result = 3693 / 772,False,False
+finqa_test_finqa674,ungrounded_literal,True,False,True,False,False,result = 1057.64 / 3693,True,True
+finqa_test_finqa674,wrong_row_literal (control),True,False,False,False,False,result = 843.0 / 3693,False,False
+finqa_test_finqa1005,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1005,scale_up_x1000,True,False,False,True,False,"result = (24.98 - 15.32) / 15.32
+result = result * 1000",True,True
+finqa_test_finqa1005,scale_down_div1000,True,False,False,False,False,"result = (24.98 - 15.32) / 15.32
+result = result / 1000",False,False
+finqa_test_finqa1005,drop_division,True,False,False,False,True,result = 24.98 - 15.32,True,True
+finqa_test_finqa1005,swap_operands,True,False,False,False,False,result = 15.32 / (24.98 - 15.32),False,False
+finqa_test_finqa1005,ungrounded_literal,True,False,False,False,False,result = (24.98 - 20.9884) / 15.32,False,False
+finqa_test_finqa1005,wrong_row_literal (control),True,False,False,False,False,result = (24.98 - 15.0) / 15.32,False,False
+finqa_test_finqa288,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa288,scale_up_x1000,True,False,False,True,False,"result = (752707 - 593356) / 593356
+result = result * 1000",True,True
+finqa_test_finqa288,scale_down_div1000,True,False,False,False,False,"result = (752707 - 593356) / 593356
+result = result / 1000",False,False
+finqa_test_finqa288,pct_unnormalised_x100,False,False,False,True,False,"result = (752707 - 593356) / 593356
+result = result * 100",True,True
+finqa_test_finqa288,drop_division,True,False,False,True,True,result = 752707 - 593356,True,True
+finqa_test_finqa288,swap_operands,True,False,False,False,False,result = 593356 / (752707 - 593356),False,False
+finqa_test_finqa288,ungrounded_literal,True,False,True,False,False,result = (752707 - 812897.72) / 593356,True,True
+finqa_test_finqa288,wrong_row_literal (control),True,False,False,False,False,result = (752707 - 534648.0) / 593356,False,False
+finqa_test_finqa771,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa771,scale_up_x1000,True,False,False,True,False,"# The table lists 2008 (not 2018) as the first year, so the 2008 operating lease outflow is used.
+result = 378 / 1782
+result = result * 1000",True,True
+finqa_test_finqa771,scale_down_div1000,True,False,False,False,False,"# The table lists 2008 (not 2018) as the first year, so the 2008 operating lease outflow is used.
+result = 378 / 1782
+result = result / 1000",False,False
+finqa_test_finqa771,drop_division,True,False,False,False,False,result = 378,False,False
+finqa_test_finqa771,swap_operands,True,False,False,False,False,result = 1782 / 378,False,False
+finqa_test_finqa771,ungrounded_literal,True,False,True,False,False,result = 517.86 / 1782,True,True
+finqa_test_finqa771,wrong_row_literal (control),True,False,False,False,False,result = 380.0 / 1782,False,False
+finqa_test_finqa677,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa677,scale_up_x1000,True,False,False,True,False,"result = (169 - 138) / 138
+result = result * 1000",True,True
+finqa_test_finqa677,scale_down_div1000,True,False,False,False,False,"result = (169 - 138) / 138
+result = result / 1000",False,False
+finqa_test_finqa677,pct_unnormalised_x100,False,False,False,True,False,"result = (169 - 138) / 138
+result = result * 100",True,True
+finqa_test_finqa677,drop_division,True,False,False,True,True,result = 169 - 138,True,True
+finqa_test_finqa677,swap_operands,True,False,False,False,False,result = 138 / (169 - 138),False,False
+finqa_test_finqa677,ungrounded_literal,True,False,True,False,False,result = (169 - 189.06) / 138,True,True
+finqa_test_finqa677,wrong_row_literal (control),True,False,False,False,False,result = (169 - 150.0) / 138,False,False
+finqa_test_finqa961,none (correct program),False,False,False,True,False,,True,True
+finqa_test_finqa961,scale_up_x1000,True,False,False,True,False,"result = 83539 / (585.3 * 1000)
+result = result * 1000",True,True
+finqa_test_finqa961,scale_down_div1000,True,False,False,True,False,"result = 83539 / (585.3 * 1000)
+result = result / 1000",True,True
+finqa_test_finqa961,pct_unnormalised_x100,False,False,False,True,False,"result = 83539 / (585.3 * 1000)
+result = result * 100",True,True
+finqa_test_finqa961,drop_division,True,False,False,True,True,result = 83539,True,True
+finqa_test_finqa961,swap_operands,True,False,False,True,False,result = 585.3 * 1000 / 83539,True,True
+finqa_test_finqa961,ungrounded_literal,True,False,True,True,False,result = 114448.43 / (585.3 * 1000),True,True
+finqa_test_finqa961,wrong_row_literal (control),True,False,False,True,False,result = 86062.0 / (585.3 * 1000),True,True
+finqa_test_finqa200,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa200,scale_up_x1000,True,False,False,True,False,"result = (385 + 383 + 380) / 3
+result = result * 1000",True,True
+finqa_test_finqa200,scale_down_div1000,True,False,False,False,False,"result = (385 + 383 + 380) / 3
+result = result / 1000",False,False
+finqa_test_finqa200,drop_division,True,False,False,False,True,result = 385 + 383 + 380,True,True
+finqa_test_finqa200,swap_operands,True,False,False,False,False,result = 3 / (385 + 383 + 380),False,False
+finqa_test_finqa200,ungrounded_literal,True,False,True,False,False,result = (385 + 383 + 520.6) / 3,True,True
+finqa_test_finqa200,wrong_row_literal (control),False,False,False,False,False,result = (385 + 383 + 383.0) / 3,False,False
+finqa_test_finqa469,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa469,scale_up_x1000,True,False,False,True,False,"result = (314.36 - 100.00) / 100.00
+result = result * 1000",True,True
+finqa_test_finqa469,scale_down_div1000,True,False,False,False,False,"result = (314.36 - 100.00) / 100.00
+result = result / 1000",False,False
+finqa_test_finqa469,pct_unnormalised_x100,False,False,False,True,False,"result = (314.36 - 100.00) / 100.00
+result = result * 100",True,True
+finqa_test_finqa469,drop_division,False,False,False,True,True,result = 314.36 - 100.0,True,True
+finqa_test_finqa469,swap_operands,True,False,False,False,False,result = 100.0 / (314.36 - 100.0),False,False
+finqa_test_finqa469,ungrounded_literal,True,False,True,False,False,result = (430.6732 - 100.0) / 100.0,True,True
+finqa_test_finqa469,wrong_row_literal (control),True,False,False,False,False,result = (286.22 - 100.0) / 100.0,False,False
+finqa_test_finqa409,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa409,scale_up_x1000,True,False,False,True,False,"result = (10558 + 6426) / 23556
+result = result * 1000",True,True
+finqa_test_finqa409,scale_down_div1000,True,False,False,False,False,"result = (10558 + 6426) / 23556
+result = result / 1000",False,False
+finqa_test_finqa409,pct_unnormalised_x100,False,False,False,True,False,"result = (10558 + 6426) / 23556
+result = result * 100",True,True
+finqa_test_finqa409,drop_division,True,False,False,True,True,result = 10558 + 6426,True,True
+finqa_test_finqa409,swap_operands,True,False,False,False,False,result = 23556 / (10558 + 6426),False,False
+finqa_test_finqa409,ungrounded_literal,True,False,True,False,False,result = (10558 + 6426) / 32271.72,True,True
+finqa_test_finqa409,wrong_row_literal (control),True,False,False,False,False,result = (10558 + 6426) / 24166.0,False,False
+finqa_test_finqa180,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa180,scale_up_x1000,True,False,False,True,False,"result = (107.76 - 100.00) / 100.00
+result = result * 1000",True,True
+finqa_test_finqa180,scale_down_div1000,True,False,False,False,False,"result = (107.76 - 100.00) / 100.00
+result = result / 1000",False,False
+finqa_test_finqa180,drop_division,True,False,False,False,False,result = 107.76 - 100.0,False,False
+finqa_test_finqa180,swap_operands,True,False,False,False,False,result = 100.0 / (107.76 - 100.0),False,False
+finqa_test_finqa180,ungrounded_literal,True,False,True,False,False,result = (147.6312 - 100.0) / 100.0,True,True
+finqa_test_finqa180,wrong_row_literal (control),True,False,False,False,False,result = (105.9 - 100.0) / 100.0,False,False
+finqa_test_finqa977,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa977,scale_up_x1000,True,False,False,True,False,"result = 2073 / 13208
+result = result * 1000",True,True
+finqa_test_finqa977,scale_down_div1000,True,False,False,False,False,"result = 2073 / 13208
+result = result / 1000",False,False
+finqa_test_finqa977,pct_unnormalised_x100,False,False,False,True,False,"result = 2073 / 13208
+result = result * 100",True,True
+finqa_test_finqa977,drop_division,True,False,False,True,True,result = 2073,True,True
+finqa_test_finqa977,swap_operands,True,False,False,True,False,result = 13208 / 2073,True,True
+finqa_test_finqa977,ungrounded_literal,True,False,True,False,False,result = 2840.01 / 13208,True,True
+finqa_test_finqa977,wrong_row_literal (control),False,False,False,False,False,result = 2061.0 / 13208,False,False
+finqa_test_finqa991,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa991,scale_up_x1000,True,False,False,True,False,"result = 40620 - 18205
+result = result * 1000",True,True
+finqa_test_finqa991,scale_down_div1000,True,False,False,False,False,"result = 40620 - 18205
+result = result / 1000",False,False
+finqa_test_finqa991,swap_operands,True,False,False,False,False,result = 18205 - 40620,False,False
+finqa_test_finqa991,ungrounded_literal,True,False,True,False,False,result = 55649.4 - 18205,True,True
+finqa_test_finqa991,wrong_row_literal (control),True,False,False,False,False,result = 30275.0 - 18205,False,False
+finqa_test_finqa1076,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1076,scale_up_x1000,True,False,False,False,False,"result = 354 - 558
+result = result * 1000",False,False
+finqa_test_finqa1076,scale_down_div1000,True,False,False,False,False,"result = 354 - 558
+result = result / 1000",False,False
+finqa_test_finqa1076,swap_operands,True,False,False,False,False,result = 558 - 354,False,False
+finqa_test_finqa1076,ungrounded_literal,True,False,True,False,False,result = 484.98 - 558,True,True
+finqa_test_finqa1076,wrong_row_literal (control),True,False,False,False,False,result = 350.0 - 558,False,False
+finqa_test_finqa444,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa444,scale_up_x1000,True,False,False,False,False,"result = (74 + 110) / 2
+result = result * 1000",False,False
+finqa_test_finqa444,scale_down_div1000,True,False,False,False,False,"result = (74 + 110) / 2
+result = result / 1000",False,False
+finqa_test_finqa444,drop_division,True,False,False,False,True,result = 74 + 110,True,True
+finqa_test_finqa444,swap_operands,True,False,False,False,False,result = 2 / (74 + 110),False,False
+finqa_test_finqa444,ungrounded_literal,True,False,True,False,False,result = (101.38 + 110) / 2,True,True
+finqa_test_finqa444,wrong_row_literal (control),False,False,False,False,False,result = (74.83 + 110) / 2,False,False
+finqa_test_finqa798,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa798,scale_up_x1000,True,False,False,True,False,"result = (8630.9 - 7630.0) / 7630.0
+result = result * 1000",True,True
+finqa_test_finqa798,scale_down_div1000,True,False,False,False,False,"result = (8630.9 - 7630.0) / 7630.0
+result = result / 1000",False,False
+finqa_test_finqa798,drop_division,True,False,False,False,True,result = 8630.9 - 7630.0,True,True
+finqa_test_finqa798,swap_operands,True,False,False,False,False,result = 7630.0 / (8630.9 - 7630.0),False,False
+finqa_test_finqa798,ungrounded_literal,True,False,True,False,False,result = (8630.9 - 10453.1) / 7630.0,True,True
+finqa_test_finqa798,wrong_row_literal (control),True,False,False,False,False,result = (8630.9 - 7729.0) / 7630.0,False,False
+finqa_test_finqa616,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa616,scale_up_x1000,True,False,False,True,False,"result = (198.05 - 146.97) / 146.97
+result = result * 1000",True,True
+finqa_test_finqa616,scale_down_div1000,True,False,False,False,False,"result = (198.05 - 146.97) / 146.97
+result = result / 1000",False,False
+finqa_test_finqa616,drop_division,True,False,False,False,False,result = 198.05 - 146.97,False,False
+finqa_test_finqa616,swap_operands,True,False,False,False,False,result = 146.97 / (198.05 - 146.97),False,False
+finqa_test_finqa616,ungrounded_literal,True,False,False,False,False,result = (198.05 - 201.3489) / 146.97,False,False
+finqa_test_finqa616,wrong_row_literal (control),True,False,False,False,False,result = (198.05 - 145.51) / 146.97,False,False
+finqa_test_finqa986,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa986,scale_up_x1000,True,False,False,True,False,"result = 153644 / 2330532
+result = result * 1000",True,True
+finqa_test_finqa986,scale_down_div1000,True,False,False,False,False,"result = 153644 / 2330532
+result = result / 1000",False,False
+finqa_test_finqa986,pct_unnormalised_x100,False,False,False,True,False,"result = 153644 / 2330532
+result = result * 100",True,True
+finqa_test_finqa986,drop_division,True,False,False,True,True,result = 153644,True,True
+finqa_test_finqa986,swap_operands,True,False,False,True,False,result = 2330532 / 153644,True,True
+finqa_test_finqa986,ungrounded_literal,True,False,True,False,False,result = 210492.28 / 2330532,True,True
+finqa_test_finqa986,wrong_row_literal (control),True,False,False,False,False,result = 159970.0 / 2330532,False,False
+finqa_test_finqa164,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa164,scale_up_x1000,True,False,False,True,False,"result = 2424 / 7034
+result = result * 1000",True,True
+finqa_test_finqa164,scale_down_div1000,True,False,False,False,False,"result = 2424 / 7034
+result = result / 1000",False,False
+finqa_test_finqa164,pct_unnormalised_x100,False,False,False,True,False,"result = 2424 / 7034
+result = result * 100",True,True
+finqa_test_finqa164,drop_division,True,False,False,True,True,result = 2424,True,True
+finqa_test_finqa164,swap_operands,True,False,False,False,False,result = 7034 / 2424,False,False
+finqa_test_finqa164,ungrounded_literal,True,False,True,False,False,result = 3320.88 / 7034,True,True
+finqa_test_finqa164,wrong_row_literal (control),True,False,False,False,False,result = 2321.0 / 7034,False,False
+finqa_test_finqa984,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa984,scale_up_x1000,True,False,False,True,False,"result = 2.8 / 15.2
+result = result * 1000",True,True
+finqa_test_finqa984,scale_down_div1000,True,False,False,False,False,"result = 2.8 / 15.2
+result = result / 1000",False,False
+finqa_test_finqa984,pct_unnormalised_x100,False,False,False,True,False,"result = 2.8 / 15.2
+result = result * 100",True,True
+finqa_test_finqa984,drop_division,True,False,False,False,True,result = 2.8,True,True
+finqa_test_finqa984,swap_operands,True,False,False,True,False,result = 15.2 / 2.8,True,True
+finqa_test_finqa984,ungrounded_literal,True,False,True,False,False,result = 3.836 / 15.2,True,True
+finqa_test_finqa984,wrong_row_literal (control),True,False,False,False,False,result = 2.9 / 15.2,False,False
+finqa_test_finqa161,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa161,scale_up_x1000,True,False,False,False,False,"result = 0.2 - 9.4
+result = result * 1000",False,False
+finqa_test_finqa161,scale_down_div1000,True,False,False,False,False,"result = 0.2 - 9.4
+result = result / 1000",False,False
+finqa_test_finqa161,swap_operands,True,False,False,False,False,result = 9.4 - 0.2,False,False
+finqa_test_finqa161,ungrounded_literal,True,False,True,False,False,result = 0.274 - 9.4,True,True
+finqa_test_finqa161,wrong_row_literal (control),True,False,False,False,False,result = 0.1 - 9.4,False,False
+finqa_test_finqa853,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa853,scale_up_x1000,True,False,False,True,False,"result = 131.8 / 148.8
+result = result * 1000",True,True
+finqa_test_finqa853,scale_down_div1000,True,False,False,False,False,"result = 131.8 / 148.8
+result = result / 1000",False,False
+finqa_test_finqa853,pct_unnormalised_x100,False,False,False,True,False,"result = 131.8 / 148.8
+result = result * 100",True,True
+finqa_test_finqa853,drop_division,True,False,False,True,True,result = 131.8,True,True
+finqa_test_finqa853,swap_operands,True,False,False,False,False,result = 148.8 / 131.8,False,False
+finqa_test_finqa853,ungrounded_literal,True,False,True,False,False,result = 180.566 / 148.8,True,True
+finqa_test_finqa853,wrong_row_literal (control),True,False,False,False,False,result = 134.8 / 148.8,False,False
+finqa_test_finqa930,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa930,scale_up_x1000,True,False,False,True,False,"result = 72 / 28
+result = result * 1000",True,True
+finqa_test_finqa930,scale_down_div1000,True,False,False,False,False,"result = 72 / 28
+result = result / 1000",False,False
+finqa_test_finqa930,drop_division,True,False,False,False,True,result = 72,True,True
+finqa_test_finqa930,swap_operands,True,False,False,False,False,result = 28 / 72,False,False
+finqa_test_finqa930,ungrounded_literal,True,False,True,False,False,result = 98.64 / 28,True,True
+finqa_test_finqa930,wrong_row_literal (control),True,False,False,False,False,result = 70.0 / 28,False,False
+finqa_test_finqa533,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa533,scale_up_x1000,True,False,True,True,False,"result = 1461 * 31.23
+result = result * 1000",True,True
+finqa_test_finqa533,scale_down_div1000,True,False,True,False,False,"result = 1461 * 31.23
+result = result / 1000",True,True
+finqa_test_finqa533,ungrounded_literal,True,False,False,False,False,result = 2001.57 * 31.23,False,False
+finqa_test_finqa533,wrong_row_literal (control),True,False,False,False,False,result = 1572.0 * 31.23,False,False
+finqa_test_finqa883,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa883,scale_up_x1000,True,False,False,True,False,"result = 14.5 / 46.4
+result = result * 1000",True,True
+finqa_test_finqa883,scale_down_div1000,True,False,False,False,False,"result = 14.5 / 46.4
+result = result / 1000",False,False
+finqa_test_finqa883,pct_unnormalised_x100,False,False,False,True,False,"result = 14.5 / 46.4
+result = result * 100",True,True
+finqa_test_finqa883,drop_division,True,False,False,True,True,result = 14.5,True,True
+finqa_test_finqa883,swap_operands,True,False,False,False,False,result = 46.4 / 14.5,False,False
+finqa_test_finqa883,ungrounded_literal,True,False,True,False,False,result = 19.865 / 46.4,True,True
+finqa_test_finqa883,wrong_row_literal (control),True,False,False,False,False,result = 14.7 / 46.4,False,False
+finqa_test_finqa225,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa225,scale_up_x1000,True,False,False,False,False,"# Before-tax charge = net charge after taxes + taxes
+net_charge = 19
+taxes = 12
+result = net_charge + taxes  # 31 million
+result = result * 1000",False,False
+finqa_test_finqa225,scale_down_div1000,True,False,False,False,False,"# Before-tax charge = net charge after taxes + taxes
+net_charge = 19
+taxes = 12
+result = net_charge + taxes  # 31 million
+result = result / 1000",False,False
+finqa_test_finqa225,ungrounded_literal,True,False,True,False,False,"net_charge = 26.03
+taxes = 12
+result = net_charge + taxes",True,True
+finqa_test_finqa225,wrong_row_literal (control),True,False,False,False,False,"net_charge = 18.5
+taxes = 12
+result = net_charge + taxes",False,False
+finqa_test_finqa947,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa947,scale_up_x1000,True,False,False,True,False,"result = (127.1 - 106.6) / 106.6
+result = result * 1000",True,True
+finqa_test_finqa947,scale_down_div1000,True,False,False,False,False,"result = (127.1 - 106.6) / 106.6
+result = result / 1000",False,False
+finqa_test_finqa947,pct_unnormalised_x100,False,False,False,True,False,"result = (127.1 - 106.6) / 106.6
+result = result * 100",True,True
+finqa_test_finqa947,drop_division,True,False,False,True,True,result = 127.1 - 106.6,True,True
+finqa_test_finqa947,swap_operands,True,False,False,True,False,result = 106.6 / (127.1 - 106.6),True,True
+finqa_test_finqa947,ungrounded_literal,True,False,True,False,False,result = (127.1 - 146.042) / 106.6,True,True
+finqa_test_finqa947,wrong_row_literal (control),True,False,False,False,False,result = (127.1 - 108.7) / 106.6,False,False
+finqa_test_finqa1125,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1125,scale_up_x1000,True,False,False,True,False,"result = 136462 / 1184594
+result = result * 1000",True,True
+finqa_test_finqa1125,scale_down_div1000,True,False,False,False,False,"result = 136462 / 1184594
+result = result / 1000",False,False
+finqa_test_finqa1125,pct_unnormalised_x100,False,False,False,True,False,"result = 136462 / 1184594
+result = result * 100",True,True
+finqa_test_finqa1125,drop_division,True,False,False,True,True,result = 136462,True,True
+finqa_test_finqa1125,swap_operands,True,False,False,True,False,result = 1184594 / 136462,True,True
+finqa_test_finqa1125,ungrounded_literal,True,False,True,False,False,result = 186952.94 / 1184594,True,True
+finqa_test_finqa1125,wrong_row_literal (control),True,False,False,False,False,result = 110063.0 / 1184594,False,False
+finqa_test_finqa702,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa702,scale_up_x1000,True,False,False,True,False,"result = 465 / 7170
+result = result * 1000",True,True
+finqa_test_finqa702,scale_down_div1000,True,False,False,False,False,"result = 465 / 7170
+result = result / 1000",False,False
+finqa_test_finqa702,pct_unnormalised_x100,False,False,False,True,False,"result = 465 / 7170
+result = result * 100",True,True
+finqa_test_finqa702,drop_division,True,False,False,True,True,result = 465,True,True
+finqa_test_finqa702,swap_operands,True,False,False,True,False,result = 7170 / 465,True,True
+finqa_test_finqa702,ungrounded_literal,True,False,True,False,False,result = 637.05 / 7170,True,True
+finqa_test_finqa702,wrong_row_literal (control),False,False,False,False,False,result = 462.0 / 7170,False,False
+finqa_test_finqa742,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa742,scale_up_x1000,True,False,False,True,False,"result = round(4229 / 7857, 4)
+result = result * 1000",True,True
+finqa_test_finqa742,scale_down_div1000,True,False,False,False,False,"result = round(4229 / 7857, 4)
+result = result / 1000",False,False
+finqa_test_finqa742,pct_unnormalised_x100,False,False,False,True,False,"result = round(4229 / 7857, 4)
+result = result * 100",True,True
+finqa_test_finqa742,drop_division,True,False,False,True,True,"result = round(4229, 4)",True,True
+finqa_test_finqa742,swap_operands,True,False,False,False,False,"result = round(7857 / 4229, 4)",False,False
+finqa_test_finqa742,ungrounded_literal,True,False,False,False,False,"result = round(5793.73 / 7857, 4)",False,False
+finqa_test_finqa742,wrong_row_literal (control),True,False,False,False,False,"result = round(5186.0 / 7857, 4)",False,False
+finqa_test_finqa363,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa363,scale_up_x1000,True,False,False,True,False,"result = 1088 / 4944
+result = result * 1000",True,True
+finqa_test_finqa363,scale_down_div1000,True,False,False,False,False,"result = 1088 / 4944
+result = result / 1000",False,False
+finqa_test_finqa363,drop_division,True,False,False,False,False,result = 1088,False,False
+finqa_test_finqa363,swap_operands,True,False,False,False,False,result = 4944 / 1088,False,False
+finqa_test_finqa363,ungrounded_literal,True,False,True,False,False,result = 1490.56 / 4944,True,True
+finqa_test_finqa363,wrong_row_literal (control),True,False,False,False,False,result = 1105.0 / 4944,False,False
+finqa_test_finqa964,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa964,scale_up_x1000,True,False,False,True,False,"result = 1451 / 2500
+result = result * 1000",True,True
+finqa_test_finqa964,scale_down_div1000,True,False,False,False,False,"result = 1451 / 2500
+result = result / 1000",False,False
+finqa_test_finqa964,pct_unnormalised_x100,False,False,False,True,False,"result = 1451 / 2500
+result = result * 100",True,True
+finqa_test_finqa964,drop_division,True,False,False,True,True,result = 1451,True,True
+finqa_test_finqa964,swap_operands,True,False,False,False,False,result = 2500 / 1451,False,False
+finqa_test_finqa964,ungrounded_literal,True,False,False,False,False,result = 1987.87 / 2500,False,False
+finqa_test_finqa964,wrong_row_literal (control),True,False,False,False,False,result = 1437.0 / 2500,False,False
+finqa_test_finqa758,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa758,scale_up_x1000,True,False,False,True,False,"result = 45.3 - 48.1
+result = result * 1000",True,True
+finqa_test_finqa758,scale_down_div1000,True,False,False,False,False,"result = 45.3 - 48.1
+result = result / 1000",False,False
+finqa_test_finqa758,swap_operands,True,False,False,False,False,result = 48.1 - 45.3,False,False
+finqa_test_finqa758,ungrounded_literal,True,False,True,False,False,result = 62.061 - 48.1,True,True
+finqa_test_finqa758,wrong_row_literal (control),True,False,False,False,False,result = 48.1 - 48.1,False,False
+finqa_test_finqa638,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa638,scale_up_x1000,True,False,False,True,False,"result = (23778 - 21376) / 21376
+result = result * 1000",True,True
+finqa_test_finqa638,scale_down_div1000,True,False,False,False,False,"result = (23778 - 21376) / 21376
+result = result / 1000",False,False
+finqa_test_finqa638,pct_unnormalised_x100,False,False,False,True,False,"result = (23778 - 21376) / 21376
+result = result * 100",True,True
+finqa_test_finqa638,drop_division,True,False,False,True,True,result = 23778 - 21376,True,True
+finqa_test_finqa638,swap_operands,True,False,False,True,False,result = 21376 / (23778 - 21376),True,True
+finqa_test_finqa638,ungrounded_literal,True,False,True,False,False,result = (23778 - 29285.12) / 21376,True,True
+finqa_test_finqa638,wrong_row_literal (control),True,False,False,False,False,result = (23778 - 23778.0) / 21376,False,False
+finqa_test_finqa296,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa296,scale_up_x1000,True,False,False,False,False,"result = 289 - 270
+result = result * 1000",False,False
+finqa_test_finqa296,scale_down_div1000,True,False,False,False,False,"result = 289 - 270
+result = result / 1000",False,False
+finqa_test_finqa296,swap_operands,True,False,False,False,False,result = 270 - 289,False,False
+finqa_test_finqa296,ungrounded_literal,True,False,True,False,False,result = 395.93 - 270,True,True
+finqa_test_finqa296,wrong_row_literal (control),True,False,False,False,False,result = 273.0 - 270,False,False
+finqa_test_finqa235,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa235,scale_up_x1000,True,False,False,False,False,"result = (19.8 + 21.9 + 17.3) / 3
+result = result * 1000",False,False
+finqa_test_finqa235,scale_down_div1000,True,False,False,False,False,"result = (19.8 + 21.9 + 17.3) / 3
+result = result / 1000",False,False
+finqa_test_finqa235,drop_division,True,False,False,False,True,result = 19.8 + 21.9 + 17.3,True,True
+finqa_test_finqa235,swap_operands,True,False,False,False,False,result = 3 / (19.8 + 21.9 + 17.3),False,False
+finqa_test_finqa235,ungrounded_literal,True,False,True,False,False,result = (19.8 + 21.9 + 23.701) / 3,True,True
+finqa_test_finqa235,wrong_row_literal (control),True,False,False,False,False,result = (19.8 + 21.9 + 18.0) / 3,False,False
+finqa_test_finqa1129,none (correct program),False,False,False,False,True,,True,True
+finqa_test_finqa1129,scale_up_x1000,True,False,False,True,True,"result = 262 + (-472) + (-102)
+result = result * 1000",True,True
+finqa_test_finqa1129,scale_down_div1000,True,False,False,False,False,"result = 262 + (-472) + (-102)
+result = result / 1000",False,False
+finqa_test_finqa1129,ungrounded_literal,True,False,True,False,True,result = 358.94 + -472 + -102,True,True
+finqa_test_finqa1129,wrong_row_literal (control),True,False,False,False,True,result = 258.0 + -472 + -102,True,True
+finqa_test_finqa941,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa941,scale_up_x1000,True,False,False,True,False,"result = 1770 - 1702
+result = result * 1000",True,True
+finqa_test_finqa941,scale_down_div1000,True,False,False,False,False,"result = 1770 - 1702
+result = result / 1000",False,False
+finqa_test_finqa941,swap_operands,True,False,False,False,False,result = 1702 - 1770,False,False
+finqa_test_finqa941,ungrounded_literal,True,False,True,False,False,result = 2424.9 - 1702,True,True
+finqa_test_finqa941,wrong_row_literal (control),True,False,False,False,False,result = 1740.0 - 1702,False,False
+finqa_test_finqa32,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa32,scale_up_x1000,True,False,False,False,False,"result = 829
+result = result * 1000",False,False
+finqa_test_finqa32,scale_down_div1000,True,False,False,False,False,"result = 829
+result = result / 1000",False,False
+finqa_test_finqa32,ungrounded_literal,True,False,True,False,False,result = 1135.73,True,True
+finqa_test_finqa32,wrong_row_literal (control),True,False,False,False,False,result = 747.0,False,False
+finqa_test_finqa1107,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1107,scale_up_x1000,True,False,False,True,False,"result = 4 * 3063816
+result = result * 1000",True,True
+finqa_test_finqa1107,scale_down_div1000,True,False,False,False,False,"result = 4 * 3063816
+result = result / 1000",False,False
+finqa_test_finqa1107,ungrounded_literal,True,False,True,False,False,result = 4 * 4197427.92,True,True
+finqa_test_finqa1107,wrong_row_literal (control),True,False,False,False,False,result = 4 * 2912456.0,False,False
+finqa_test_finqa1027,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1027,scale_up_x1000,True,False,False,True,False,"result = 8.6 / 10
+result = result * 1000",True,True
+finqa_test_finqa1027,scale_down_div1000,True,False,False,False,False,"result = 8.6 / 10
+result = result / 1000",False,False
+finqa_test_finqa1027,pct_unnormalised_x100,False,False,False,True,False,"result = 8.6 / 10
+result = result * 100",True,True
+finqa_test_finqa1027,drop_division,True,False,False,True,True,result = 8.6,True,True
+finqa_test_finqa1027,swap_operands,True,False,False,False,False,result = 10 / 8.6,False,False
+finqa_test_finqa1027,ungrounded_literal,True,False,True,False,False,result = 11.782 / 10,True,True
+finqa_test_finqa1027,wrong_row_literal (control),True,False,False,False,False,result = 8.8 / 10,False,False
+finqa_test_finqa996,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa996,scale_up_x1000,True,False,False,True,False,"result = 173000 / 503000
+result = result * 1000",True,True
+finqa_test_finqa996,scale_down_div1000,True,False,False,False,False,"result = 173000 / 503000
+result = result / 1000",False,False
+finqa_test_finqa996,pct_unnormalised_x100,False,False,False,True,False,"result = 173000 / 503000
+result = result * 100",True,True
+finqa_test_finqa996,drop_division,True,False,False,True,True,result = 173000,True,True
+finqa_test_finqa996,swap_operands,True,False,False,False,False,result = 503000 / 173000,False,False
+finqa_test_finqa996,ungrounded_literal,True,False,True,False,False,result = 237010.0 / 503000,True,True
+finqa_test_finqa996,wrong_row_literal (control),True,False,False,False,False,result = 168000.0 / 503000,False,False
+finqa_test_finqa555,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa555,scale_up_x1000,True,False,False,True,False,"result = 31.16 - 24.57
+result = result * 1000",True,True
+finqa_test_finqa555,scale_down_div1000,True,False,False,False,False,"result = 31.16 - 24.57
+result = result / 1000",False,False
+finqa_test_finqa555,swap_operands,True,False,False,False,False,result = 24.57 - 31.16,False,False
+finqa_test_finqa555,ungrounded_literal,True,False,True,False,False,result = 42.6892 - 24.57,True,True
+finqa_test_finqa555,wrong_row_literal (control),True,False,False,False,False,result = 31.0 - 24.57,False,False
+finqa_test_finqa205,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa205,scale_up_x1000,True,False,False,True,False,"result = (772709 - 426932) / 426932
+result = result * 1000",True,True
+finqa_test_finqa205,scale_down_div1000,True,False,False,False,False,"result = (772709 - 426932) / 426932
+result = result / 1000",False,False
+finqa_test_finqa205,pct_unnormalised_x100,False,False,False,True,False,"result = (772709 - 426932) / 426932
+result = result * 100",True,True
+finqa_test_finqa205,drop_division,True,False,False,True,True,result = 772709 - 426932,True,True
+finqa_test_finqa205,swap_operands,True,False,False,False,False,result = 426932 / (772709 - 426932),False,False
+finqa_test_finqa205,ungrounded_literal,True,False,True,False,False,result = (772709 - 584896.84) / 426932,True,True
+finqa_test_finqa205,wrong_row_literal (control),True,False,False,False,False,result = (772709 - 345777.0) / 426932,False,False
+finqa_test_finqa744,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa744,scale_up_x1000,True,False,False,True,False,"result = 156 / 289
+result = result * 1000",True,True
+finqa_test_finqa744,scale_down_div1000,True,False,False,False,False,"result = 156 / 289
+result = result / 1000",False,False
+finqa_test_finqa744,pct_unnormalised_x100,False,False,False,True,False,"result = 156 / 289
+result = result * 100",True,True
+finqa_test_finqa744,drop_division,True,False,False,True,True,result = 156,True,True
+finqa_test_finqa744,swap_operands,True,False,False,False,False,result = 289 / 156,False,False
+finqa_test_finqa744,ungrounded_literal,True,False,True,False,False,result = 213.72 / 289,True,True
+finqa_test_finqa744,wrong_row_literal (control),True,False,False,False,False,result = 160.0 / 289,False,False
+finqa_test_finqa861,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa861,scale_up_x1000,True,False,False,False,False,"result = 136 + 132 + 137
+result = result * 1000",False,False
+finqa_test_finqa861,scale_down_div1000,True,False,False,False,False,"result = 136 + 132 + 137
+result = result / 1000",False,False
+finqa_test_finqa861,ungrounded_literal,True,False,True,False,False,result = 136 + 132 + 187.69,True,True
+finqa_test_finqa861,wrong_row_literal (control),False,False,False,False,False,result = 136 + 132 + 136.0,False,False
+finqa_test_finqa707,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa707,scale_up_x1000,True,False,False,True,False,"result = (11.24 - 10.79) / 10.79
+result = result * 1000",True,True
+finqa_test_finqa707,scale_down_div1000,True,False,False,False,False,"result = (11.24 - 10.79) / 10.79
+result = result / 1000",False,False
+finqa_test_finqa707,pct_unnormalised_x100,False,False,False,False,False,"result = (11.24 - 10.79) / 10.79
+result = result * 100",False,False
+finqa_test_finqa707,drop_division,True,False,False,False,True,result = 11.24 - 10.79,True,True
+finqa_test_finqa707,swap_operands,True,False,False,True,False,result = 10.79 / (11.24 - 10.79),True,True
+finqa_test_finqa707,ungrounded_literal,True,False,True,False,False,result = (11.24 - 14.7823) / 10.79,True,True
+finqa_test_finqa707,wrong_row_literal (control),True,False,False,False,False,result = (11.24 - 10.99) / 10.79,False,False
+finqa_test_finqa596,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa596,scale_up_x1000,True,False,False,False,False,"result = (385 + 383 + 380) / 3
+result = result * 1000",False,False
+finqa_test_finqa596,scale_down_div1000,True,False,False,False,False,"result = (385 + 383 + 380) / 3
+result = result / 1000",False,False
+finqa_test_finqa596,drop_division,True,False,False,False,True,result = 385 + 383 + 380,True,True
+finqa_test_finqa596,swap_operands,True,False,False,False,False,result = 3 / (385 + 383 + 380),False,False
+finqa_test_finqa596,ungrounded_literal,True,False,True,False,False,result = (385 + 383 + 520.6) / 3,True,True
+finqa_test_finqa596,wrong_row_literal (control),False,False,False,False,False,result = (385 + 383 + 383.0) / 3,False,False
+finqa_test_finqa345,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa345,scale_up_x1000,True,False,False,False,False,"result = 18.0 / 23.5
+result = result * 1000",False,False
+finqa_test_finqa345,scale_down_div1000,True,False,False,False,False,"result = 18.0 / 23.5
+result = result / 1000",False,False
+finqa_test_finqa345,drop_division,True,False,False,False,True,result = 18.0,True,True
+finqa_test_finqa345,swap_operands,True,False,False,False,False,result = 23.5 / 18.0,False,False
+finqa_test_finqa345,ungrounded_literal,True,False,True,False,False,result = 24.66 / 23.5,True,True
+finqa_test_finqa345,wrong_row_literal (control),True,False,False,False,False,result = 17.7 / 23.5,False,False
+finqa_test_finqa176,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa176,scale_up_x1000,True,False,False,False,False,"result = 31.9 - 33.9
+result = result * 1000",False,False
+finqa_test_finqa176,scale_down_div1000,True,False,False,False,False,"result = 31.9 - 33.9
+result = result / 1000",False,False
+finqa_test_finqa176,swap_operands,True,False,False,False,False,result = 33.9 - 31.9,False,False
+finqa_test_finqa176,ungrounded_literal,True,False,True,False,False,result = 43.703 - 33.9,True,True
+finqa_test_finqa176,wrong_row_literal (control),True,False,False,False,False,result = 31.0 - 33.9,False,False
+finqa_test_finqa418,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa418,scale_up_x1000,True,False,False,True,False,"result = (621.6 - 666.9) / 666.9
+result = result * 1000",True,True
+finqa_test_finqa418,scale_down_div1000,True,False,False,False,False,"result = (621.6 - 666.9) / 666.9
+result = result / 1000",False,False
+finqa_test_finqa418,pct_unnormalised_x100,False,False,False,True,False,"result = (621.6 - 666.9) / 666.9
+result = result * 100",True,True
+finqa_test_finqa418,drop_division,True,False,False,True,True,result = 621.6 - 666.9,True,True
+finqa_test_finqa418,swap_operands,True,False,False,True,False,result = 666.9 / (621.6 - 666.9),True,True
+finqa_test_finqa418,ungrounded_literal,True,False,True,False,False,result = (621.6 - 913.653) / 666.9,True,True
+finqa_test_finqa418,wrong_row_literal (control),True,False,False,False,False,result = (621.6 - 656.2) / 666.9,False,False
+finqa_test_finqa302,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa302,scale_up_x1000,True,False,False,False,False,"result = round(3.4 + 2.2, 1)
+result = result * 1000",False,False
+finqa_test_finqa302,scale_down_div1000,True,False,False,False,False,"result = round(3.4 + 2.2, 1)
+result = result / 1000",False,False
+finqa_test_finqa302,ungrounded_literal,True,False,True,False,False,"result = round(4.658 + 2.2, 1)",True,True
+finqa_test_finqa302,wrong_row_literal (control),True,False,False,False,False,"result = round(3.2 + 2.2, 1)",False,False
+finqa_test_finqa445,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa445,scale_up_x1000,True,False,False,True,False,"result = (917491 - 783031) / 783031
+result = result * 1000",True,True
+finqa_test_finqa445,scale_down_div1000,True,False,False,False,False,"result = (917491 - 783031) / 783031
+result = result / 1000",False,False
+finqa_test_finqa445,pct_unnormalised_x100,False,False,False,True,False,"result = (917491 - 783031) / 783031
+result = result * 100",True,True
+finqa_test_finqa445,drop_division,True,False,False,True,True,result = 917491 - 783031,True,True
+finqa_test_finqa445,swap_operands,True,False,False,True,False,result = 783031 / (917491 - 783031),True,True
+finqa_test_finqa445,ungrounded_literal,True,False,True,False,False,result = (917491 - 1072752.47) / 783031,True,True
+finqa_test_finqa445,wrong_row_literal (control),True,False,False,False,False,result = (917491 - 816922.0) / 783031,False,False
+finqa_test_finqa688,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa688,scale_up_x1000,True,False,False,True,False,"result = (22176 - 27885) / 27885
+result = result * 1000",True,True
+finqa_test_finqa688,scale_down_div1000,True,False,False,False,False,"result = (22176 - 27885) / 27885
+result = result / 1000",False,False
+finqa_test_finqa688,pct_unnormalised_x100,False,False,False,True,False,"result = (22176 - 27885) / 27885
+result = result * 100",True,True
+finqa_test_finqa688,drop_division,True,False,False,True,True,result = 22176 - 27885,True,True
+finqa_test_finqa688,swap_operands,True,False,False,False,False,result = 27885 / (22176 - 27885),False,False
+finqa_test_finqa688,ungrounded_literal,True,False,True,False,False,result = (22176 - 38202.45) / 27885,True,True
+finqa_test_finqa688,wrong_row_literal (control),True,False,False,False,False,result = (22176 - 29002.0) / 27885,False,False
+finqa_test_finqa701,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa701,scale_up_x1000,True,False,False,False,False,"result = 34 + 23 + 13
+result = result * 1000",False,False
+finqa_test_finqa701,scale_down_div1000,True,False,False,False,False,"result = 34 + 23 + 13
+result = result / 1000",False,False
+finqa_test_finqa701,ungrounded_literal,True,False,True,False,False,result = 34 + 23 + 17.81,True,True
+finqa_test_finqa701,wrong_row_literal (control),True,False,False,False,False,result = 34 + 23 + 11.0,False,False
+finqa_test_finqa14,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa14,scale_up_x1000,True,False,False,True,False,"result = (6348 - 6241) / 6241
+result = result * 1000",True,True
+finqa_test_finqa14,scale_down_div1000,True,False,False,False,False,"result = (6348 - 6241) / 6241
+result = result / 1000",False,False
+finqa_test_finqa14,pct_unnormalised_x100,False,False,False,False,False,"result = (6348 - 6241) / 6241
+result = result * 100",False,False
+finqa_test_finqa14,drop_division,True,False,False,True,True,result = 6348 - 6241,True,True
+finqa_test_finqa14,swap_operands,True,False,False,True,False,result = 6241 / (6348 - 6241),True,True
+finqa_test_finqa14,ungrounded_literal,True,False,True,False,False,result = (6348 - 8550.17) / 6241,True,True
+finqa_test_finqa14,wrong_row_literal (control),True,False,False,False,False,result = (6348 - 6323.0) / 6241,False,False
+finqa_test_finqa491,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa491,scale_up_x1000,True,False,False,True,False,"result = (92 - 83) / 83
+result = result * 1000",True,True
+finqa_test_finqa491,scale_down_div1000,True,False,False,False,False,"result = (92 - 83) / 83
+result = result / 1000",False,False
+finqa_test_finqa491,drop_division,True,False,False,False,True,result = 92 - 83,True,True
+finqa_test_finqa491,swap_operands,True,False,False,False,False,result = 83 / (92 - 83),False,False
+finqa_test_finqa491,ungrounded_literal,True,False,True,False,False,result = (92 - 113.71) / 83,True,True
+finqa_test_finqa491,wrong_row_literal (control),True,False,False,False,False,result = (92 - 84.76) / 83,False,False
+finqa_test_finqa747,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa747,scale_up_x1000,True,False,False,True,False,"result = 21 / 14.6
+result = result * 1000",True,True
+finqa_test_finqa747,scale_down_div1000,True,False,False,False,False,"result = 21 / 14.6
+result = result / 1000",False,False
+finqa_test_finqa747,drop_division,True,False,False,False,True,result = 21,True,True
+finqa_test_finqa747,swap_operands,True,False,False,False,False,result = 14.6 / 21,False,False
+finqa_test_finqa747,ungrounded_literal,True,False,True,False,False,result = 28.77 / 14.6,True,True
+finqa_test_finqa747,wrong_row_literal (control),True,False,False,False,False,result = 21.7 / 14.6,False,False
+finqa_test_finqa754,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa754,scale_up_x1000,True,False,False,True,False,"result = (37.2 - 31.9) / 31.9
+result = result * 1000",True,True
+finqa_test_finqa754,scale_down_div1000,True,False,False,False,False,"result = (37.2 - 31.9) / 31.9
+result = result / 1000",False,False
+finqa_test_finqa754,pct_unnormalised_x100,False,False,False,True,False,"result = (37.2 - 31.9) / 31.9
+result = result * 100",True,True
+finqa_test_finqa754,drop_division,True,False,False,True,True,result = 37.2 - 31.9,True,True
+finqa_test_finqa754,swap_operands,True,False,False,True,False,result = 31.9 / (37.2 - 31.9),True,True
+finqa_test_finqa754,ungrounded_literal,True,False,True,False,False,result = (37.2 - 43.703) / 31.9,True,True
+finqa_test_finqa754,wrong_row_literal (control),True,False,False,False,False,result = (37.2 - 31.4) / 31.9,False,False
+finqa_test_finqa913,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa913,scale_up_x1000,True,False,False,True,False,"result = (705.4 - 703.1) / 705.4
+result = result * 1000",True,True
+finqa_test_finqa913,scale_down_div1000,True,False,False,False,False,"result = (705.4 - 703.1) / 705.4
+result = result / 1000",False,False
+finqa_test_finqa913,pct_unnormalised_x100,False,False,False,False,False,"result = (705.4 - 703.1) / 705.4
+result = result * 100",False,False
+finqa_test_finqa913,drop_division,True,False,False,False,True,result = 705.4 - 703.1,True,True
+finqa_test_finqa913,swap_operands,True,False,False,True,False,result = 705.4 / (705.4 - 703.1),True,True
+finqa_test_finqa913,ungrounded_literal,False,False,True,False,False,result = (966.398 - 703.1) / 705.4,True,True
+finqa_test_finqa913,wrong_row_literal (control),True,False,False,False,False,result = (620.0 - 703.1) / 705.4,False,False
+finqa_test_finqa256,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa256,scale_up_x1000,True,False,False,True,False,"result = (495.2 - 419.0) / 419.0
+result = result * 1000",True,True
+finqa_test_finqa256,scale_down_div1000,True,False,False,False,False,"result = (495.2 - 419.0) / 419.0
+result = result / 1000",False,False
+finqa_test_finqa256,pct_unnormalised_x100,False,False,False,True,False,"result = (495.2 - 419.0) / 419.0
+result = result * 100",True,True
+finqa_test_finqa256,drop_division,True,False,False,True,True,result = 495.2 - 419.0,True,True
+finqa_test_finqa256,swap_operands,True,False,False,True,False,result = 419.0 / (495.2 - 419.0),True,True
+finqa_test_finqa256,ungrounded_literal,True,False,False,False,False,result = (495.2 - 574.03) / 419.0,False,False
+finqa_test_finqa256,wrong_row_literal (control),True,False,False,False,False,result = (495.2 - 495.2) / 419.0,False,False
+finqa_test_finqa542,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa542,scale_up_x1000,True,False,False,True,False,"result = 643 / 8369
+result = result * 1000",True,True
+finqa_test_finqa542,scale_down_div1000,True,False,False,False,False,"result = 643 / 8369
+result = result / 1000",False,False
+finqa_test_finqa542,pct_unnormalised_x100,False,False,False,True,False,"result = 643 / 8369
+result = result * 100",True,True
+finqa_test_finqa542,drop_division,True,False,False,True,True,result = 643,True,True
+finqa_test_finqa542,swap_operands,True,False,False,True,False,result = 8369 / 643,True,True
+finqa_test_finqa542,ungrounded_literal,True,False,True,False,False,result = 880.91 / 8369,True,True
+finqa_test_finqa542,wrong_row_literal (control),False,False,False,False,False,result = 635.0 / 8369,False,False
+finqa_test_finqa331,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa331,scale_up_x1000,True,False,False,True,False,"result = (2.9 - 1.5) / 1.5
+result = result * 1000",True,True
+finqa_test_finqa331,scale_down_div1000,True,False,False,False,False,"result = (2.9 - 1.5) / 1.5
+result = result / 1000",False,False
+finqa_test_finqa331,pct_unnormalised_x100,False,False,False,True,False,"result = (2.9 - 1.5) / 1.5
+result = result * 100",True,True
+finqa_test_finqa331,drop_division,True,False,False,False,True,result = 2.9 - 1.5,True,True
+finqa_test_finqa331,swap_operands,True,False,False,False,False,result = 1.5 / (2.9 - 1.5),False,False
+finqa_test_finqa331,ungrounded_literal,True,False,True,False,False,result = (2.9 - 2.055) / 1.5,True,True
+finqa_test_finqa331,wrong_row_literal (control),True,False,False,False,False,result = (2.9 - 1.4) / 1.5,False,False
+finqa_test_finqa1109,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1109,scale_up_x1000,True,False,False,False,False,"result = 516 - 234
+result = result * 1000",False,False
+finqa_test_finqa1109,scale_down_div1000,True,False,False,False,False,"result = 516 - 234
+result = result / 1000",False,False
+finqa_test_finqa1109,swap_operands,True,False,False,False,False,result = 234 - 516,False,False
+finqa_test_finqa1109,ungrounded_literal,True,False,True,False,False,result = 706.92 - 234,True,True
+finqa_test_finqa1109,wrong_row_literal (control),True,False,False,False,False,result = 544.0 - 234,False,False
+finqa_test_finqa7,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa7,scale_up_x1000,True,False,False,True,False,"result = 301 / 2575
+result = result * 1000",True,True
+finqa_test_finqa7,scale_down_div1000,True,False,False,False,False,"result = 301 / 2575
+result = result / 1000",False,False
+finqa_test_finqa7,pct_unnormalised_x100,False,False,False,True,False,"result = 301 / 2575
+result = result * 100",True,True
+finqa_test_finqa7,drop_division,True,False,False,True,True,result = 301,True,True
+finqa_test_finqa7,swap_operands,True,False,False,True,False,result = 2575 / 301,True,True
+finqa_test_finqa7,ungrounded_literal,True,False,True,False,False,result = 412.37 / 2575,True,True
+finqa_test_finqa7,wrong_row_literal (control),False,False,False,False,False,result = 303.0 / 2575,False,False
+finqa_test_finqa510,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa510,scale_up_x1000,True,False,False,False,False,"result = 911507 - 938555
+result = result * 1000",False,False
+finqa_test_finqa510,scale_down_div1000,True,False,False,False,False,"result = 911507 - 938555
+result = result / 1000",False,False
+finqa_test_finqa510,swap_operands,True,False,False,False,False,result = 938555 - 911507,False,False
+finqa_test_finqa510,ungrounded_literal,True,False,True,False,False,result = 1248764.59 - 938555,True,True
+finqa_test_finqa510,wrong_row_literal (control),True,False,False,False,False,result = 938555.0 - 938555,False,False
+finqa_test_finqa133,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa133,scale_up_x1000,True,False,False,True,False,"result = 1095.6 / 2719.3
+result = result * 1000",True,True
+finqa_test_finqa133,scale_down_div1000,True,False,False,False,False,"result = 1095.6 / 2719.3
+result = result / 1000",False,False
+finqa_test_finqa133,pct_unnormalised_x100,False,False,False,True,False,"result = 1095.6 / 2719.3
+result = result * 100",True,True
+finqa_test_finqa133,drop_division,True,False,False,True,True,result = 1095.6,True,True
+finqa_test_finqa133,swap_operands,True,False,False,False,False,result = 2719.3 / 1095.6,False,False
+finqa_test_finqa133,ungrounded_literal,True,False,True,False,False,result = 1500.972 / 2719.3,True,True
+finqa_test_finqa133,wrong_row_literal (control),True,False,False,False,False,result = 1104.0 / 2719.3,False,False
+finqa_test_finqa532,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa532,scale_up_x1000,True,False,False,True,False,"result = (39.2 - 28.2) / 28.2
+result = result * 1000",True,True
+finqa_test_finqa532,scale_down_div1000,True,False,False,False,False,"result = (39.2 - 28.2) / 28.2
+result = result / 1000",False,False
+finqa_test_finqa532,pct_unnormalised_x100,False,False,False,True,False,"result = (39.2 - 28.2) / 28.2
+result = result * 100",True,True
+finqa_test_finqa532,drop_division,True,False,False,True,True,result = 39.2 - 28.2,True,True
+finqa_test_finqa532,swap_operands,True,False,False,False,False,result = 28.2 / (39.2 - 28.2),False,False
+finqa_test_finqa532,ungrounded_literal,True,False,True,False,False,result = (39.2 - 38.634) / 28.2,True,True
+finqa_test_finqa532,wrong_row_literal (control),True,False,False,False,False,result = (39.2 - 28.0) / 28.2,False,False
+finqa_test_finqa865,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa865,scale_up_x1000,True,False,False,True,False,"result = round(187 / 5829, 4)
+result = result * 1000",True,True
+finqa_test_finqa865,scale_down_div1000,True,False,False,False,False,"result = round(187 / 5829, 4)
+result = result / 1000",False,False
+finqa_test_finqa865,pct_unnormalised_x100,False,False,False,False,False,"result = round(187 / 5829, 4)
+result = result * 100",False,False
+finqa_test_finqa865,drop_division,True,False,False,True,True,"result = round(187, 4)",True,True
+finqa_test_finqa865,swap_operands,True,False,False,True,False,"result = round(5829 / 187, 4)",True,True
+finqa_test_finqa865,ungrounded_literal,True,False,True,False,False,"result = round(256.19 / 5829, 4)",True,True
+finqa_test_finqa865,wrong_row_literal (control),True,False,False,False,False,"result = round(154.0 / 5829, 4)",False,False
+finqa_test_finqa382,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa382,scale_up_x1000,True,False,False,True,False,"net_income_decrease = 18.7
+net_revenue_2003 = 973.7
+net_revenue_2004 = 931.3
+net_revenue_decrease = net_revenue_2003 - net_revenue_2004
+result = net_income_decrease / net_revenue_decrease
+result = result * 1000",True,True
+finqa_test_finqa382,scale_down_div1000,True,False,False,False,False,"net_income_decrease = 18.7
+net_revenue_2003 = 973.7
+net_revenue_2004 = 931.3
+net_revenue_decrease = net_revenue_2003 - net_revenue_2004
+result = net_income_decrease / net_revenue_decrease
+result = result / 1000",False,False
+finqa_test_finqa382,pct_unnormalised_x100,False,False,False,True,False,"net_income_decrease = 18.7
+net_revenue_2003 = 973.7
+net_revenue_2004 = 931.3
+net_revenue_decrease = net_revenue_2003 - net_revenue_2004
+result = net_income_decrease / net_revenue_decrease
+result = result * 100",True,True
+finqa_test_finqa382,drop_division,True,False,False,True,True,"net_income_decrease = 18.7
+net_revenue_2003 = 973.7
+net_revenue_2004 = 931.3
+net_revenue_decrease = net_revenue_2003 - net_revenue_2004
+result = net_income_decrease",True,True
+finqa_test_finqa382,swap_operands,True,False,False,False,False,"net_income_decrease = 18.7
+net_revenue_2003 = 973.7
+net_revenue_2004 = 931.3
+net_revenue_decrease = net_revenue_2004 - net_revenue_2003
+result = net_income_decrease / net_revenue_decrease",False,False
+finqa_test_finqa382,ungrounded_literal,True,False,True,False,False,"net_income_decrease = 25.619
+net_revenue_2003 = 973.7
+net_revenue_2004 = 931.3
+net_revenue_decrease = net_revenue_2003 - net_revenue_2004
+result = net_income_decrease / net_revenue_decrease",True,True
+finqa_test_finqa382,wrong_row_literal (control),True,False,False,False,False,"net_income_decrease = 19.5
+net_revenue_2003 = 973.7
+net_revenue_2004 = 931.3
+net_revenue_decrease = net_revenue_2003 - net_revenue_2004
+result = net_income_decrease / net_revenue_decrease",False,False
+finqa_test_finqa645,none (correct program),False,False,True,False,False,,True,True
+finqa_test_finqa645,scale_up_x1000,True,False,True,False,False,"result = 0.15 * 5283.3
+result = result * 1000",True,True
+finqa_test_finqa645,scale_down_div1000,True,False,True,False,False,"result = 0.15 * 5283.3
+result = result / 1000",True,True
+finqa_test_finqa645,ungrounded_literal,True,False,True,False,False,result = 0.2055 * 5283.3,True,True
+finqa_test_finqa645,wrong_row_literal (control),True,False,False,False,False,result = 0.1 * 5283.3,False,False
+finqa_test_finqa802,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa802,scale_up_x1000,True,False,False,True,False,"result = (1840 - 1730) / 1730
+result = result * 1000",True,True
+finqa_test_finqa802,scale_down_div1000,True,False,False,False,False,"result = (1840 - 1730) / 1730
+result = result / 1000",False,False
+finqa_test_finqa802,drop_division,True,False,False,False,True,result = 1840 - 1730,True,True
+finqa_test_finqa802,swap_operands,True,False,False,False,False,result = 1730 / (1840 - 1730),False,False
+finqa_test_finqa802,ungrounded_literal,True,False,True,False,False,result = (1840 - 2370.1) / 1730,True,True
+finqa_test_finqa802,wrong_row_literal (control),True,False,False,False,False,result = (1840 - 1656.0) / 1730,False,False
+finqa_test_finqa1062,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1062,scale_up_x1000,True,False,False,True,False,"result = (136 - 133) / 133
+result = result * 1000",True,True
+finqa_test_finqa1062,scale_down_div1000,True,False,False,False,False,"result = (136 - 133) / 133
+result = result / 1000",False,False
+finqa_test_finqa1062,pct_unnormalised_x100,False,False,False,False,False,"result = (136 - 133) / 133
+result = result * 100",False,False
+finqa_test_finqa1062,drop_division,True,False,False,False,True,result = 136 - 133,True,True
+finqa_test_finqa1062,swap_operands,True,False,False,True,False,result = 133 / (136 - 133),True,True
+finqa_test_finqa1062,ungrounded_literal,True,False,True,False,False,result = (136 - 182.21) / 133,True,True
+finqa_test_finqa1062,wrong_row_literal (control),True,False,False,False,False,result = (136 - 136.0) / 133,False,False
+finqa_test_finqa471,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa471,scale_up_x1000,True,False,False,True,False,"result = 765 / 824
+result = result * 1000",True,True
+finqa_test_finqa471,scale_down_div1000,True,False,False,False,False,"result = 765 / 824
+result = result / 1000",False,False
+finqa_test_finqa471,pct_unnormalised_x100,False,False,False,True,False,"result = 765 / 824
+result = result * 100",True,True
+finqa_test_finqa471,drop_division,True,False,False,True,True,result = 765,True,True
+finqa_test_finqa471,swap_operands,True,False,False,False,False,result = 824 / 765,False,False
+finqa_test_finqa471,ungrounded_literal,True,False,False,False,False,result = 1048.05 / 824,False,False
+finqa_test_finqa471,wrong_row_literal (control),True,False,False,False,False,result = 787.0 / 824,False,False
+finqa_test_finqa602,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa602,scale_up_x1000,True,False,False,False,False,"result = 74360 + 46961
+result = result * 1000",False,False
+finqa_test_finqa602,scale_down_div1000,True,False,False,False,False,"result = 74360 + 46961
+result = result / 1000",False,False
+finqa_test_finqa602,ungrounded_literal,True,False,True,False,False,result = 101873.2 + 46961,True,True
+finqa_test_finqa602,wrong_row_literal (control),True,False,False,False,False,result = 71529.0 + 46961,False,False
+finqa_test_finqa910,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa910,scale_up_x1000,True,False,False,True,False,"result = (684 - 1535) / 1535
+result = result * 1000",True,True
+finqa_test_finqa910,scale_down_div1000,True,False,False,False,False,"result = (684 - 1535) / 1535
+result = result / 1000",False,False
+finqa_test_finqa910,drop_division,True,False,False,False,True,result = 684 - 1535,True,True
+finqa_test_finqa910,swap_operands,True,False,False,False,False,result = 1535 / (684 - 1535),False,False
+finqa_test_finqa910,ungrounded_literal,True,False,True,False,False,result = (684 - 2102.95) / 1535,True,True
+finqa_test_finqa910,wrong_row_literal (control),True,False,False,False,False,result = (684 - 1527.0) / 1535,False,False
+finqa_test_finqa93,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa93,scale_up_x1000,True,False,False,False,False,"result = 91640 + 2638 - 8349
+result = result * 1000",False,False
+finqa_test_finqa93,scale_down_div1000,True,False,False,False,False,"result = 91640 + 2638 - 8349
+result = result / 1000",False,False
+finqa_test_finqa93,swap_operands,True,False,False,False,False,result = 8349 - (91640 + 2638),False,False
+finqa_test_finqa93,ungrounded_literal,True,False,True,False,False,result = 91640 + 2638 - 11438.13,True,True
+finqa_test_finqa831,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa831,scale_up_x1000,True,False,False,True,False,"result = 4250 / 9241
+result = result * 1000",True,True
+finqa_test_finqa831,scale_down_div1000,True,False,False,False,False,"result = 4250 / 9241
+result = result / 1000",False,False
+finqa_test_finqa831,pct_unnormalised_x100,False,False,False,True,False,"result = 4250 / 9241
+result = result * 100",True,True
+finqa_test_finqa831,drop_division,True,False,False,True,True,result = 4250,True,True
+finqa_test_finqa831,swap_operands,True,False,False,False,False,result = 9241 / 4250,False,False
+finqa_test_finqa831,ungrounded_literal,True,False,False,False,False,result = 5822.5 / 9241,False,False
+finqa_test_finqa831,wrong_row_literal (control),True,False,False,False,False,result = 4566.0 / 9241,False,False
+finqa_test_finqa517,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa517,scale_up_x1000,True,False,False,True,False,"result = 174335 / (17984 + 2248)
+result = result * 1000",True,True
+finqa_test_finqa517,scale_down_div1000,True,False,False,False,False,"result = 174335 / (17984 + 2248)
+result = result / 1000",False,False
+finqa_test_finqa517,drop_division,True,False,False,False,False,result = 174335,False,False
+finqa_test_finqa517,swap_operands,True,False,False,False,False,result = (17984 + 2248) / 174335,False,False
+finqa_test_finqa517,ungrounded_literal,True,False,True,False,False,result = 238838.95 / (17984 + 2248),True,True
+finqa_test_finqa517,wrong_row_literal (control),True,False,False,False,False,result = 211366.0 / (17984 + 2248),False,False
+finqa_test_finqa901,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa901,scale_up_x1000,True,False,False,True,False,"result = 17944 / 22885
+result = result * 1000",True,True
+finqa_test_finqa901,scale_down_div1000,True,False,False,False,False,"result = 17944 / 22885
+result = result / 1000",False,False
+finqa_test_finqa901,pct_unnormalised_x100,False,False,False,True,False,"result = 17944 / 22885
+result = result * 100",True,True
+finqa_test_finqa901,drop_division,True,False,False,True,True,result = 17944,True,True
+finqa_test_finqa901,swap_operands,True,False,False,False,False,result = 22885 / 17944,False,False
+finqa_test_finqa901,ungrounded_literal,True,False,True,False,False,result = 24583.28 / 22885,True,True
+finqa_test_finqa901,wrong_row_literal (control),True,False,False,False,False,result = 22885.0 / 22885,False,False
+finqa_test_finqa19,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa19,scale_up_x1000,True,False,False,False,False,"result = 25.0 + 9.7 + 24.0 + 10.2
+result = result * 1000",False,False
+finqa_test_finqa19,scale_down_div1000,True,False,False,False,False,"result = 25.0 + 9.7 + 24.0 + 10.2
+result = result / 1000",False,False
+finqa_test_finqa19,ungrounded_literal,True,False,False,False,False,result = 25.0 + 9.7 + 24.0 + 13.974,False,False
+finqa_test_finqa19,wrong_row_literal (control),True,False,False,False,False,result = 25.0 + 9.7 + 24.0 + 9.7,False,False
+finqa_test_finqa372,none (correct program),False,False,False,False,True,,True,True
+finqa_test_finqa372,scale_up_x1000,True,False,False,True,True,"result = 169 + 138
+result = result * 1000",True,True
+finqa_test_finqa372,scale_down_div1000,True,False,False,False,False,"result = 169 + 138
+result = result / 1000",False,False
+finqa_test_finqa372,ungrounded_literal,True,False,True,False,True,result = 231.53 + 138,True,True
+finqa_test_finqa372,wrong_row_literal (control),True,False,False,False,True,result = 175.0 + 138,True,True
+finqa_test_finqa816,none (correct program),False,False,True,False,False,,True,True
+finqa_test_finqa816,scale_up_x1000,True,False,True,True,False,"result = (0.84 + 0.73 + 0.65) / 3
+result = result * 1000",True,True
+finqa_test_finqa816,scale_down_div1000,True,False,True,False,False,"result = (0.84 + 0.73 + 0.65) / 3
+result = result / 1000",True,True
+finqa_test_finqa816,drop_division,True,False,True,False,True,result = 0.84 + 0.73 + 0.65,True,True
+finqa_test_finqa816,swap_operands,True,False,True,False,False,result = 3 / (0.84 + 0.73 + 0.65),True,True
+finqa_test_finqa816,ungrounded_literal,True,False,True,False,False,result = (0.84 + 0.73 + 0.8905) / 3,True,True
+finqa_test_finqa816,wrong_row_literal (control),True,False,True,False,False,result = (0.84 + 0.73 + 0.8) / 3,True,True
+finqa_test_finqa243,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa243,scale_up_x1000,True,False,False,False,False,"result = (7729 + 5400 + 5038) / 3
+result = result * 1000",False,False
+finqa_test_finqa243,scale_down_div1000,True,False,False,False,False,"result = (7729 + 5400 + 5038) / 3
+result = result / 1000",False,False
+finqa_test_finqa243,drop_division,True,False,False,False,True,result = 7729 + 5400 + 5038,True,True
+finqa_test_finqa243,swap_operands,True,False,False,False,False,result = 3 / (7729 + 5400 + 5038),False,False
+finqa_test_finqa243,ungrounded_literal,True,False,False,False,False,result = (7729 + 5400 + 6902.06) / 3,False,False
+finqa_test_finqa243,wrong_row_literal (control),True,False,False,False,False,result = (7729 + 5400 + 5400.0) / 3,False,False
+finqa_test_finqa524,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa524,scale_up_x1000,True,False,False,True,False,"result = 45826 / 182650
+result = result * 1000",True,True
+finqa_test_finqa524,scale_down_div1000,True,False,False,False,False,"result = 45826 / 182650
+result = result / 1000",False,False
+finqa_test_finqa524,pct_unnormalised_x100,False,False,False,True,False,"result = 45826 / 182650
+result = result * 100",True,True
+finqa_test_finqa524,drop_division,True,False,False,True,True,result = 45826,True,True
+finqa_test_finqa524,swap_operands,True,False,False,False,False,result = 182650 / 45826,False,False
+finqa_test_finqa524,ungrounded_literal,True,False,True,False,False,result = 62781.62 / 182650,True,True
+finqa_test_finqa524,wrong_row_literal (control),True,False,False,False,False,result = 45410.0 / 182650,False,False
+finqa_test_finqa1009,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1009,scale_up_x1000,True,False,False,False,False,"result = 78 + 119 + 86
+result = result * 1000",False,False
+finqa_test_finqa1009,scale_down_div1000,True,False,False,False,False,"result = 78 + 119 + 86
+result = result / 1000",False,False
+finqa_test_finqa1009,ungrounded_literal,True,False,True,False,False,result = 78 + 119 + 117.82,True,True
+finqa_test_finqa1009,wrong_row_literal (control),True,False,False,False,False,result = 78 + 119 + 83.0,False,False
+finqa_test_finqa248,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa248,scale_up_x1000,True,False,True,True,False,"result = 24700 / 101500
+result = result * 1000",True,True
+finqa_test_finqa248,scale_down_div1000,True,False,True,False,False,"result = 24700 / 101500
+result = result / 1000",True,True
+finqa_test_finqa248,drop_division,True,False,False,False,False,result = 24700,False,False
+finqa_test_finqa248,swap_operands,True,False,False,False,False,result = 101500 / 24700,False,False
+finqa_test_finqa248,ungrounded_literal,True,False,True,False,False,result = 33839.0 / 101500,True,True
+finqa_test_finqa248,wrong_row_literal (control),True,False,False,False,False,result = 23000.0 / 101500,False,False
+finqa_test_finqa415,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa415,scale_up_x1000,True,False,False,True,False,"result = 284 - 118
+result = result * 1000",True,True
+finqa_test_finqa415,scale_down_div1000,True,False,False,False,False,"result = 284 - 118
+result = result / 1000",False,False
+finqa_test_finqa415,swap_operands,True,False,False,False,False,result = 118 - 284,False,False
+finqa_test_finqa415,ungrounded_literal,True,False,True,False,False,result = 389.08 - 118,True,True
+finqa_test_finqa415,wrong_row_literal (control),True,False,False,False,False,result = 201.0 - 118,False,False
+finqa_test_finqa909,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa909,scale_up_x1000,True,False,False,True,False,"result = (776 - 748) / 748
+result = result * 1000",True,True
+finqa_test_finqa909,scale_down_div1000,True,False,False,False,False,"result = (776 - 748) / 748
+result = result / 1000",False,False
+finqa_test_finqa909,drop_division,True,False,False,False,False,result = 776 - 748,False,False
+finqa_test_finqa909,swap_operands,True,False,False,False,False,result = 748 / (776 - 748),False,False
+finqa_test_finqa909,ungrounded_literal,True,False,True,False,False,result = (776 - 1024.76) / 748,True,True
+finqa_test_finqa909,wrong_row_literal (control),True,False,False,False,False,result = (776 - 737.0) / 748,False,False
+finqa_test_finqa9,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa9,scale_up_x1000,True,False,False,True,False,"result = 1136 - 1171
+result = result * 1000",True,True
+finqa_test_finqa9,scale_down_div1000,True,False,False,False,False,"result = 1136 - 1171
+result = result / 1000",False,False
+finqa_test_finqa9,swap_operands,True,False,False,False,False,result = 1171 - 1136,False,False
+finqa_test_finqa9,ungrounded_literal,True,False,True,False,False,result = 1556.32 - 1171,True,True
+finqa_test_finqa9,wrong_row_literal (control),True,False,False,False,False,result = 1171.0 - 1171,False,False
+finqa_test_finqa665,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa665,scale_up_x1000,True,False,False,True,False,"result = (83 - 78) / 78
+result = result * 1000",True,True
+finqa_test_finqa665,scale_down_div1000,True,False,False,False,False,"result = (83 - 78) / 78
+result = result / 1000",False,False
+finqa_test_finqa665,drop_division,True,False,False,False,True,result = 83 - 78,True,True
+finqa_test_finqa665,swap_operands,True,False,False,False,False,result = 78 / (83 - 78),False,False
+finqa_test_finqa665,ungrounded_literal,True,False,True,False,False,result = (83 - 106.86) / 78,True,True
+finqa_test_finqa665,wrong_row_literal (control),True,False,False,False,False,result = (83 - 80.0) / 78,False,False
+finqa_test_finqa267,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa267,scale_up_x1000,True,False,False,True,False,"result = 574 + 173
+result = result * 1000",True,True
+finqa_test_finqa267,scale_down_div1000,True,False,False,False,False,"result = 574 + 173
+result = result / 1000",False,False
+finqa_test_finqa267,ungrounded_literal,True,False,False,False,False,result = 786.38 + 173,False,False
+finqa_test_finqa267,wrong_row_literal (control),True,False,False,False,False,result = 557.0 + 173,False,False
+finqa_test_finqa899,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa899,scale_up_x1000,True,False,False,True,False,"result = (11589 - 55509) / 55509
+result = result * 1000",True,True
+finqa_test_finqa899,scale_down_div1000,True,False,False,False,False,"result = (11589 - 55509) / 55509
+result = result / 1000",False,False
+finqa_test_finqa899,pct_unnormalised_x100,False,False,False,True,False,"result = (11589 - 55509) / 55509
+result = result * 100",True,True
+finqa_test_finqa899,drop_division,True,False,False,True,True,result = 11589 - 55509,True,True
+finqa_test_finqa899,swap_operands,True,False,False,False,False,result = 55509 / (11589 - 55509),False,False
+finqa_test_finqa899,ungrounded_literal,True,False,True,False,False,result = (11589 - 76047.33) / 55509,True,True
+finqa_test_finqa899,wrong_row_literal (control),True,False,False,False,False,result = (11589 - 61592.0) / 55509,False,False
+finqa_test_finqa1001,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1001,scale_up_x1000,True,False,False,True,False,"result = (4425 - 4277) / 4277
+result = result * 1000",True,True
+finqa_test_finqa1001,scale_down_div1000,True,False,False,False,False,"result = (4425 - 4277) / 4277
+result = result / 1000",False,False
+finqa_test_finqa1001,pct_unnormalised_x100,False,False,False,False,False,"result = (4425 - 4277) / 4277
+result = result * 100",False,False
+finqa_test_finqa1001,drop_division,True,False,False,True,True,result = 4425 - 4277,True,True
+finqa_test_finqa1001,swap_operands,True,False,False,True,False,result = 4277 / (4425 - 4277),True,True
+finqa_test_finqa1001,ungrounded_literal,True,False,True,False,False,result = (4425 - 5859.49) / 4277,True,True
+finqa_test_finqa1001,wrong_row_literal (control),True,False,False,False,False,result = (4425 - 4357.0) / 4277,False,False
+finqa_test_finqa704,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa704,scale_up_x1000,True,False,False,True,False,"result = 849 / 5424
+result = result * 1000",True,True
+finqa_test_finqa704,scale_down_div1000,True,False,False,False,False,"result = 849 / 5424
+result = result / 1000",False,False
+finqa_test_finqa704,pct_unnormalised_x100,False,False,False,True,False,"result = 849 / 5424
+result = result * 100",True,True
+finqa_test_finqa704,drop_division,True,False,False,True,True,result = 849,True,True
+finqa_test_finqa704,swap_operands,True,False,False,True,False,result = 5424 / 849,True,True
+finqa_test_finqa704,ungrounded_literal,True,False,True,False,False,result = 1163.13 / 5424,True,True
+finqa_test_finqa704,wrong_row_literal (control),True,False,False,False,False,result = 595.0 / 5424,False,False
+finqa_test_finqa1010,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1010,scale_up_x1000,True,False,False,True,False,"# Employee separations liability: Dec 31, 2004 balance = 665; Dec 31, 2005 balance = 301 (in thousands)
+start_2005 = 665
+end_2005 = 301
+result = end_2005 - start_2005  # -364 (thousands)
+result = result * 1000",True,True
+finqa_test_finqa1010,scale_down_div1000,True,False,False,False,False,"# Employee separations liability: Dec 31, 2004 balance = 665; Dec 31, 2005 balance = 301 (in thousands)
+start_2005 = 665
+end_2005 = 301
+result = end_2005 - start_2005  # -364 (thousands)
+result = result / 1000",False,False
+finqa_test_finqa1010,swap_operands,True,False,False,False,False,"start_2005 = 665
+end_2005 = 301
+result = start_2005 - end_2005",False,False
+finqa_test_finqa1010,ungrounded_literal,True,False,False,False,False,"start_2005 = 911.05
+end_2005 = 301
+result = end_2005 - start_2005",False,False
+finqa_test_finqa1010,wrong_row_literal (control),True,False,False,False,False,"start_2005 = 692.0
+end_2005 = 301
+result = end_2005 - start_2005",False,False
+finqa_test_finqa903,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa903,scale_up_x1000,True,False,False,True,False,"result = 3189 / 500
+result = result * 1000",True,True
+finqa_test_finqa903,scale_down_div1000,True,False,False,False,False,"result = 3189 / 500
+result = result / 1000",False,False
+finqa_test_finqa903,drop_division,True,False,False,False,True,result = 3189,True,True
+finqa_test_finqa903,swap_operands,True,False,False,False,False,result = 500 / 3189,False,False
+finqa_test_finqa903,ungrounded_literal,True,False,True,False,False,result = 4368.93 / 500,True,True
+finqa_test_finqa903,wrong_row_literal (control),True,False,False,False,False,result = 3262.0 / 500,False,False
+finqa_test_finqa1046,none (correct program),False,False,False,False,True,,True,True
+finqa_test_finqa1046,scale_up_x1000,True,False,False,False,True,"result = 326.5 - 328.4
+result = result * 1000",True,True
+finqa_test_finqa1046,scale_down_div1000,True,False,False,False,False,"result = 326.5 - 328.4
+result = result / 1000",False,False
+finqa_test_finqa1046,swap_operands,True,False,False,False,True,result = 328.4 - 326.5,True,True
+finqa_test_finqa1046,ungrounded_literal,True,False,True,False,True,result = 447.305 - 328.4,True,True
+finqa_test_finqa1046,wrong_row_literal (control),True,False,False,False,True,result = 328.4 - 328.4,True,True
+finqa_test_finqa705,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa705,scale_up_x1000,True,False,False,True,False,"result = (33.93 - 24.98) / 24.98
+result = result * 1000",True,True
+finqa_test_finqa705,scale_down_div1000,True,False,False,False,False,"result = (33.93 - 24.98) / 24.98
+result = result / 1000",False,False
+finqa_test_finqa705,drop_division,True,False,False,False,True,result = 33.93 - 24.98,True,True
+finqa_test_finqa705,swap_operands,True,False,False,False,False,result = 24.98 / (33.93 - 24.98),False,False
+finqa_test_finqa705,ungrounded_literal,True,False,True,False,False,result = (33.93 - 34.2226) / 24.98,True,True
+finqa_test_finqa705,wrong_row_literal (control),True,False,False,False,False,result = (33.93 - 23.5) / 24.98,False,False
+finqa_test_finqa476,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa476,scale_up_x1000,True,False,False,True,False,"result = 574 / 1407
+result = result * 1000",True,True
+finqa_test_finqa476,scale_down_div1000,True,False,False,False,False,"result = 574 / 1407
+result = result / 1000",False,False
+finqa_test_finqa476,pct_unnormalised_x100,False,False,False,True,False,"result = 574 / 1407
+result = result * 100",True,True
+finqa_test_finqa476,drop_division,True,False,False,True,True,result = 574,True,True
+finqa_test_finqa476,swap_operands,True,False,False,False,False,result = 1407 / 574,False,False
+finqa_test_finqa476,ungrounded_literal,True,False,False,False,False,result = 786.38 / 1407,False,False
+finqa_test_finqa476,wrong_row_literal (control),True,False,False,False,False,result = 570.0 / 1407,False,False
+finqa_test_finqa755,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa755,scale_up_x1000,True,False,False,True,False,"result = (86069 - 88215) / 88215
+result = result * 1000",True,True
+finqa_test_finqa755,scale_down_div1000,True,False,False,False,False,"result = (86069 - 88215) / 88215
+result = result / 1000",False,False
+finqa_test_finqa755,pct_unnormalised_x100,False,False,False,False,False,"result = (86069 - 88215) / 88215
+result = result * 100",False,False
+finqa_test_finqa755,drop_division,True,False,False,True,True,result = 86069 - 88215,True,True
+finqa_test_finqa755,swap_operands,True,False,False,True,False,result = 88215 / (86069 - 88215),True,True
+finqa_test_finqa755,ungrounded_literal,True,False,False,False,False,result = (86069 - 120854.55) / 88215,False,False
+finqa_test_finqa755,wrong_row_literal (control),True,False,False,False,False,result = (86069 - 86069.0) / 88215,False,False
+finqa_test_finqa96,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa96,scale_up_x1000,True,False,False,True,False,"result = (121.48 - 100.00) / 100.00
+result = result * 1000",True,True
+finqa_test_finqa96,scale_down_div1000,True,False,False,False,False,"result = (121.48 - 100.00) / 100.00
+result = result / 1000",False,False
+finqa_test_finqa96,drop_division,True,False,False,False,True,result = 121.48 - 100.0,True,True
+finqa_test_finqa96,swap_operands,True,False,False,False,False,result = 100.0 / (121.48 - 100.0),False,False
+finqa_test_finqa96,ungrounded_literal,True,False,True,False,False,result = (166.4276 - 100.0) / 100.0,True,True
+finqa_test_finqa96,wrong_row_literal (control),True,False,False,False,False,result = (123.7 - 100.0) / 100.0,False,False
+finqa_test_finqa110,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa110,scale_up_x1000,True,False,False,True,False,"result = (108.11 - 118.09) / 118.09
+result = result * 1000",True,True
+finqa_test_finqa110,scale_down_div1000,True,False,False,False,False,"result = (108.11 - 118.09) / 118.09
+result = result / 1000",False,False
+finqa_test_finqa110,drop_division,True,False,False,False,True,result = 108.11 - 118.09,True,True
+finqa_test_finqa110,swap_operands,True,False,False,False,False,result = 118.09 / (108.11 - 118.09),False,False
+finqa_test_finqa110,ungrounded_literal,True,False,True,False,False,result = (108.11 - 161.7833) / 118.09,True,True
+finqa_test_finqa110,wrong_row_literal (control),True,False,False,False,False,result = (108.11 - 113.63) / 118.09,False,False
+finqa_test_finqa254,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa254,scale_up_x1000,True,False,False,True,False,"result = (23778 - 21376) / 21376
+result = result * 1000",True,True
+finqa_test_finqa254,scale_down_div1000,True,False,False,False,False,"result = (23778 - 21376) / 21376
+result = result / 1000",False,False
+finqa_test_finqa254,pct_unnormalised_x100,False,False,False,True,False,"result = (23778 - 21376) / 21376
+result = result * 100",True,True
+finqa_test_finqa254,drop_division,True,False,False,True,True,result = 23778 - 21376,True,True
+finqa_test_finqa254,swap_operands,True,False,False,True,False,result = 21376 / (23778 - 21376),True,True
+finqa_test_finqa254,ungrounded_literal,True,False,True,False,False,result = (23778 - 29285.12) / 21376,True,True
+finqa_test_finqa254,wrong_row_literal (control),True,False,False,False,False,result = (23778 - 23778.0) / 21376,False,False
+finqa_test_finqa875,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa875,scale_up_x1000,True,False,False,True,False,"result = 1014 / 5993
+result = result * 1000",True,True
+finqa_test_finqa875,scale_down_div1000,True,False,False,False,False,"result = 1014 / 5993
+result = result / 1000",False,False
+finqa_test_finqa875,pct_unnormalised_x100,False,False,False,True,False,"result = 1014 / 5993
+result = result * 100",True,True
+finqa_test_finqa875,drop_division,True,False,False,True,True,result = 1014,True,True
+finqa_test_finqa875,swap_operands,True,False,False,True,False,result = 5993 / 1014,True,True
+finqa_test_finqa875,ungrounded_literal,True,False,True,False,False,result = 1389.18 / 5993,True,True
+finqa_test_finqa875,wrong_row_literal (control),True,False,False,False,False,result = 1024.0 / 5993,False,False
+finqa_test_finqa447,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa447,scale_up_x1000,True,False,False,True,False,"result = (802 - 711) / 802
+result = result * 1000",True,True
+finqa_test_finqa447,scale_down_div1000,True,False,False,False,False,"result = (802 - 711) / 802
+result = result / 1000",False,False
+finqa_test_finqa447,drop_division,True,False,False,False,True,result = 802 - 711,True,True
+finqa_test_finqa447,swap_operands,True,False,False,False,False,result = 802 / (802 - 711),False,False
+finqa_test_finqa447,ungrounded_literal,True,False,True,False,False,result = (1098.74 - 711) / 802,True,True
+finqa_test_finqa447,wrong_row_literal (control),True,False,False,False,False,result = (807.0 - 711) / 802,False,False
+finqa_test_finqa613,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa613,scale_up_x1000,True,False,False,True,False,"result = (35.1 - 32.8) / 32.8
+result = result * 1000",True,True
+finqa_test_finqa613,scale_down_div1000,True,False,False,False,False,"result = (35.1 - 32.8) / 32.8
+result = result / 1000",False,False
+finqa_test_finqa613,pct_unnormalised_x100,False,False,False,True,False,"result = (35.1 - 32.8) / 32.8
+result = result * 100",True,True
+finqa_test_finqa613,drop_division,True,False,False,False,True,result = 35.1 - 32.8,True,True
+finqa_test_finqa613,swap_operands,True,False,False,True,False,result = 32.8 / (35.1 - 32.8),True,True
+finqa_test_finqa613,ungrounded_literal,True,False,True,False,False,result = (35.1 - 44.936) / 32.8,True,True
+finqa_test_finqa613,wrong_row_literal (control),True,False,False,False,False,result = (35.1 - 32.0) / 32.8,False,False
+finqa_test_finqa783,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa783,scale_up_x1000,True,False,False,True,False,"result = (328.4 - 339.9) / 339.9
+result = result * 1000",True,True
+finqa_test_finqa783,scale_down_div1000,True,False,False,False,False,"result = (328.4 - 339.9) / 339.9
+result = result / 1000",False,False
+finqa_test_finqa783,pct_unnormalised_x100,False,False,False,False,False,"result = (328.4 - 339.9) / 339.9
+result = result * 100",False,False
+finqa_test_finqa783,drop_division,True,False,False,True,True,result = 328.4 - 339.9,True,True
+finqa_test_finqa783,swap_operands,True,False,False,True,False,result = 339.9 / (328.4 - 339.9),True,True
+finqa_test_finqa783,ungrounded_literal,True,False,True,False,False,result = (328.4 - 465.663) / 339.9,True,True
+finqa_test_finqa783,wrong_row_literal (control),True,False,False,False,False,result = (328.4 - 335.9) / 339.9,False,False
+finqa_test_finqa396,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa396,scale_up_x1000,True,False,False,True,False,"result = 239.5 / 802.6
+result = result * 1000",True,True
+finqa_test_finqa396,scale_down_div1000,True,False,False,False,False,"result = 239.5 / 802.6
+result = result / 1000",False,False
+finqa_test_finqa396,pct_unnormalised_x100,False,False,False,True,False,"result = 239.5 / 802.6
+result = result * 100",True,True
+finqa_test_finqa396,drop_division,True,False,False,True,True,result = 239.5,True,True
+finqa_test_finqa396,swap_operands,True,False,False,False,False,result = 802.6 / 239.5,False,False
+finqa_test_finqa396,ungrounded_literal,True,False,True,False,False,result = 328.115 / 802.6,True,True
+finqa_test_finqa396,wrong_row_literal (control),True,False,False,False,False,result = 250.0 / 802.6,False,False
+finqa_test_finqa46,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa46,scale_up_x1000,True,False,False,True,False,"result = (1909 - 1336) / 1336
+result = result * 1000",True,True
+finqa_test_finqa46,scale_down_div1000,True,False,False,False,False,"result = (1909 - 1336) / 1336
+result = result / 1000",False,False
+finqa_test_finqa46,pct_unnormalised_x100,False,False,False,True,False,"result = (1909 - 1336) / 1336
+result = result * 100",True,True
+finqa_test_finqa46,drop_division,True,False,False,True,True,result = 1909 - 1336,True,True
+finqa_test_finqa46,swap_operands,True,False,False,False,False,result = 1336 / (1909 - 1336),False,False
+finqa_test_finqa46,ungrounded_literal,True,False,False,False,False,result = (1909 - 1830.32) / 1336,False,False
+finqa_test_finqa46,wrong_row_literal (control),True,False,False,False,False,result = (1909 - 1343.0) / 1336,False,False
+finqa_test_finqa134,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa134,scale_up_x1000,True,False,False,True,False,"result = 217692 / 139255
+result = result * 1000",True,True
+finqa_test_finqa134,scale_down_div1000,True,False,False,False,False,"result = 217692 / 139255
+result = result / 1000",False,False
+finqa_test_finqa134,drop_division,True,False,False,False,False,result = 217692,False,False
+finqa_test_finqa134,swap_operands,True,False,False,False,False,result = 139255 / 217692,False,False
+finqa_test_finqa134,ungrounded_literal,True,False,True,False,False,result = 298238.04 / 139255,True,True
+finqa_test_finqa134,wrong_row_literal (control),True,False,False,False,False,result = 232091.0 / 139255,False,False
+finqa_test_finqa527,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa527,scale_up_x1000,True,False,False,True,False,"result = 56616 / 146915
+result = result * 1000",True,True
+finqa_test_finqa527,scale_down_div1000,True,False,False,False,False,"result = 56616 / 146915
+result = result / 1000",False,False
+finqa_test_finqa527,drop_division,True,False,False,False,False,result = 56616,False,False
+finqa_test_finqa527,swap_operands,True,False,False,False,False,result = 146915 / 56616,False,False
+finqa_test_finqa527,ungrounded_literal,True,False,True,False,False,result = 77563.92 / 146915,True,True
+finqa_test_finqa527,wrong_row_literal (control),True,False,False,False,False,result = 59584.0 / 146915,False,False
+finqa_test_finqa624,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa624,scale_up_x1000,True,False,False,True,False,"result = (306222 - 278395) / 278395
+result = result * 1000",True,True
+finqa_test_finqa624,scale_down_div1000,True,False,False,False,False,"result = (306222 - 278395) / 278395
+result = result / 1000",False,False
+finqa_test_finqa624,pct_unnormalised_x100,False,False,False,True,False,"result = (306222 - 278395) / 278395
+result = result * 100",True,True
+finqa_test_finqa624,drop_division,True,False,False,True,True,result = 306222 - 278395,True,True
+finqa_test_finqa624,swap_operands,False,False,False,True,False,result = 278395 / (306222 - 278395),True,True
+finqa_test_finqa624,ungrounded_literal,True,False,False,False,False,result = (306222 - 381401.15) / 278395,False,False
+finqa_test_finqa624,wrong_row_literal (control),True,False,False,False,False,result = (306222 - 283016.0) / 278395,False,False
+finqa_test_finqa224,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa224,scale_up_x1000,True,False,False,True,False,"result = round(13536 / 16594, 4)
+result = result * 1000",True,True
+finqa_test_finqa224,scale_down_div1000,True,False,False,False,False,"result = round(13536 / 16594, 4)
+result = result / 1000",False,False
+finqa_test_finqa224,pct_unnormalised_x100,False,False,False,True,False,"result = round(13536 / 16594, 4)
+result = result * 100",True,True
+finqa_test_finqa224,drop_division,True,False,False,True,True,"result = round(13536, 4)",True,True
+finqa_test_finqa224,swap_operands,True,False,False,False,False,"result = round(16594 / 13536, 4)",False,False
+finqa_test_finqa224,ungrounded_literal,True,False,True,False,False,"result = round(18544.32 / 16594, 4)",True,True
+finqa_test_finqa224,wrong_row_literal (control),True,False,False,False,False,"result = round(16594.0 / 16594, 4)",False,False
+finqa_test_finqa843,none (correct program),False,False,True,False,False,,True,True
+finqa_test_finqa843,scale_up_x1000,True,False,True,False,False,"result = 375 * 0.06
+result = result * 1000",True,True
+finqa_test_finqa843,scale_down_div1000,True,False,True,False,False,"result = 375 * 0.06
+result = result / 1000",True,True
+finqa_test_finqa843,ungrounded_literal,True,False,True,False,False,result = 513.75 * 0.06,True,True
+finqa_test_finqa843,wrong_row_literal (control),True,False,True,False,False,result = 353.0 * 0.06,True,True
+finqa_test_finqa312,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa312,scale_up_x1000,True,False,False,False,False,"result = 74 - 110
+result = result * 1000",False,False
+finqa_test_finqa312,scale_down_div1000,True,False,False,False,False,"result = 74 - 110
+result = result / 1000",False,False
+finqa_test_finqa312,swap_operands,True,False,False,False,False,result = 110 - 74,False,False
+finqa_test_finqa312,ungrounded_literal,True,False,True,False,False,result = 101.38 - 110,True,True
+finqa_test_finqa312,wrong_row_literal (control),True,False,False,False,False,result = 74.83 - 110,False,False
+finqa_test_finqa978,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa978,scale_up_x1000,True,False,False,True,False,"result = 253907 / 3543016
+result = result * 1000",True,True
+finqa_test_finqa978,scale_down_div1000,True,False,False,False,False,"result = 253907 / 3543016
+result = result / 1000",False,False
+finqa_test_finqa978,drop_division,True,False,False,False,False,result = 253907,False,False
+finqa_test_finqa978,swap_operands,True,False,False,False,False,result = 3543016 / 253907,False,False
+finqa_test_finqa978,ungrounded_literal,True,False,True,False,False,result = 347852.59 / 3543016,True,True
+finqa_test_finqa978,wrong_row_literal (control),True,False,False,False,False,result = 338501.0 / 3543016,False,False
+finqa_test_finqa1055,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1055,scale_up_x1000,True,False,False,True,False,"result = (534648 - 419651) / 419651
+result = result * 1000",True,True
+finqa_test_finqa1055,scale_down_div1000,True,False,False,False,False,"result = (534648 - 419651) / 419651
+result = result / 1000",False,False
+finqa_test_finqa1055,drop_division,True,False,False,False,True,result = 534648 - 419651,True,True
+finqa_test_finqa1055,swap_operands,True,False,False,False,False,result = 419651 / (534648 - 419651),False,False
+finqa_test_finqa1055,ungrounded_literal,True,False,True,False,False,result = (534648 - 574921.87) / 419651,True,True
+finqa_test_finqa1055,wrong_row_literal (control),True,False,False,False,False,result = (534648 - 489390.0) / 419651,False,False
+finqa_test_finqa904,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa904,scale_up_x1000,True,False,False,True,False,"result = 2793 / 62.2
+result = result * 1000",True,True
+finqa_test_finqa904,scale_down_div1000,True,False,False,False,False,"result = 2793 / 62.2
+result = result / 1000",False,False
+finqa_test_finqa904,drop_division,True,False,False,False,True,result = 2793,True,True
+finqa_test_finqa904,swap_operands,True,False,False,False,False,result = 62.2 / 2793,False,False
+finqa_test_finqa904,ungrounded_literal,True,False,True,False,False,result = 3826.41 / 62.2,True,True
+finqa_test_finqa904,wrong_row_literal (control),True,False,False,False,False,result = 2454.0 / 62.2,False,False
+finqa_test_finqa902,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa902,scale_up_x1000,True,False,False,True,False,"result = 69800 / 172099
+result = result * 1000",True,True
+finqa_test_finqa902,scale_down_div1000,True,False,False,False,False,"result = 69800 / 172099
+result = result / 1000",False,False
+finqa_test_finqa902,pct_unnormalised_x100,False,False,False,True,False,"result = 69800 / 172099
+result = result * 100",True,True
+finqa_test_finqa902,drop_division,True,False,False,True,True,result = 69800,True,True
+finqa_test_finqa902,swap_operands,True,False,False,False,False,result = 172099 / 69800,False,False
+finqa_test_finqa902,ungrounded_literal,True,False,True,False,False,result = 95626.0 / 172099,True,True
+finqa_test_finqa902,wrong_row_literal (control),True,False,False,False,False,result = 70842.0 / 172099,False,False
+finqa_test_finqa519,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa519,scale_up_x1000,True,False,False,True,False,"result = 10000 / 30000
+result = result * 1000",True,True
+finqa_test_finqa519,scale_down_div1000,True,False,False,False,False,"result = 10000 / 30000
+result = result / 1000",False,False
+finqa_test_finqa519,pct_unnormalised_x100,False,False,False,True,False,"result = 10000 / 30000
+result = result * 100",True,True
+finqa_test_finqa519,drop_division,True,False,False,True,True,result = 10000,True,True
+finqa_test_finqa519,swap_operands,True,False,False,False,False,result = 30000 / 10000,False,False
+finqa_test_finqa519,ungrounded_literal,True,False,True,False,False,result = 13700.0 / 30000,True,True
+finqa_test_finqa519,wrong_row_literal (control),True,False,False,False,False,result = 10202.0 / 30000,False,False
+finqa_test_finqa963,none (correct program),False,False,True,False,False,,True,True
+finqa_test_finqa963,scale_up_x1000,True,False,False,False,False,"result = 6569200 * 4.55 / 1000000
+result = result * 1000",False,False
+finqa_test_finqa963,scale_down_div1000,True,False,False,False,False,"result = 6569200 * 4.55 / 1000000
+result = result / 1000",False,False
+finqa_test_finqa963,drop_division,True,False,False,False,False,result = 6569200 * 4.55,False,False
+finqa_test_finqa963,swap_operands,True,False,True,False,False,result = 1000000 / (6569200 * 4.55),True,True
+finqa_test_finqa963,ungrounded_literal,True,False,True,False,False,result = 6569200 * 4.55 / 1370000.0,True,True
+finqa_test_finqa963,wrong_row_literal (control),True,False,False,False,False,result = 6569200 * 4.55 / 953350.0,False,False
+finqa_test_finqa668,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa668,scale_up_x1000,True,False,False,True,False,"result = (99 - 89) / 99
+result = result * 1000",True,True
+finqa_test_finqa668,scale_down_div1000,True,False,False,False,False,"result = (99 - 89) / 99
+result = result / 1000",False,False
+finqa_test_finqa668,pct_unnormalised_x100,False,False,False,True,False,"result = (99 - 89) / 99
+result = result * 100",True,True
+finqa_test_finqa668,drop_division,True,False,False,True,True,result = 99 - 89,True,True
+finqa_test_finqa668,swap_operands,True,False,False,True,False,result = 99 / (99 - 89),True,True
+finqa_test_finqa668,ungrounded_literal,True,False,True,False,False,result = (135.63 - 89) / 99,True,True
+finqa_test_finqa668,wrong_row_literal (control),True,False,False,False,False,result = (106.0 - 89) / 99,False,False
+finqa_test_finqa36,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa36,scale_up_x1000,True,False,False,True,False,"result = 165000 / 254000
+result = result * 1000",True,True
+finqa_test_finqa36,scale_down_div1000,True,False,False,False,False,"result = 165000 / 254000
+result = result / 1000",False,False
+finqa_test_finqa36,pct_unnormalised_x100,False,False,False,True,False,"result = 165000 / 254000
+result = result * 100",True,True
+finqa_test_finqa36,drop_division,True,False,False,True,True,result = 165000,True,True
+finqa_test_finqa36,swap_operands,True,False,False,False,False,result = 254000 / 165000,False,False
+finqa_test_finqa36,ungrounded_literal,True,False,True,False,False,result = 226050.0 / 254000,True,True
+finqa_test_finqa36,wrong_row_literal (control),True,False,False,False,False,result = 166000.0 / 254000,False,False
+finqa_test_finqa725,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa725,scale_up_x1000,True,False,False,False,False,"result = (30.56 + 35.61) / 2
+result = result * 1000",False,False
+finqa_test_finqa725,scale_down_div1000,True,False,False,False,False,"result = (30.56 + 35.61) / 2
+result = result / 1000",False,False
+finqa_test_finqa725,drop_division,True,False,False,False,True,result = 30.56 + 35.61,True,True
+finqa_test_finqa725,swap_operands,True,False,False,False,False,result = 2 / (30.56 + 35.61),False,False
+finqa_test_finqa725,ungrounded_literal,True,False,False,False,False,result = (41.8672 + 35.61) / 2,False,False
+finqa_test_finqa725,wrong_row_literal (control),True,False,False,False,False,result = (31.0 + 35.61) / 2,False,False
+finqa_test_finqa775,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa775,scale_up_x1000,True,False,False,True,False,"result = (5058 - 4523) / 4523
+result = result * 1000",True,True
+finqa_test_finqa775,scale_down_div1000,True,False,False,False,False,"result = (5058 - 4523) / 4523
+result = result / 1000",False,False
+finqa_test_finqa775,pct_unnormalised_x100,False,False,False,True,False,"result = (5058 - 4523) / 4523
+result = result * 100",True,True
+finqa_test_finqa775,drop_division,True,False,False,True,True,result = 5058 - 4523,True,True
+finqa_test_finqa775,swap_operands,True,False,False,True,False,result = 4523 / (5058 - 4523),True,True
+finqa_test_finqa775,ungrounded_literal,True,False,True,False,False,result = (5058 - 6196.51) / 4523,True,True
+finqa_test_finqa775,wrong_row_literal (control),True,False,False,False,False,result = (5058 - 4180.0) / 4523,False,False
+finqa_test_finqa1101,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1101,scale_up_x1000,True,False,False,True,False,"result = (4535 - 4180) / 4180
+result = result * 1000",True,True
+finqa_test_finqa1101,scale_down_div1000,True,False,False,False,False,"result = (4535 - 4180) / 4180
+result = result / 1000",False,False
+finqa_test_finqa1101,drop_division,True,False,False,False,True,result = 4535 - 4180,True,True
+finqa_test_finqa1101,swap_operands,True,False,False,False,False,result = 4180 / (4535 - 4180),False,False
+finqa_test_finqa1101,ungrounded_literal,True,False,True,False,False,result = (4535 - 5726.6) / 4180,True,True
+finqa_test_finqa1101,wrong_row_literal (control),True,False,False,False,False,result = (4535 - 4523.0) / 4180,False,False
+finqa_test_finqa766,none (correct program),False,False,True,False,False,,True,True
+finqa_test_finqa766,scale_up_x1000,True,False,True,True,False,"result = round(3465 / 28809, 4)
+result = result * 1000",True,True
+finqa_test_finqa766,scale_down_div1000,True,False,True,False,False,"result = round(3465 / 28809, 4)
+result = result / 1000",True,True
+finqa_test_finqa766,pct_unnormalised_x100,False,False,True,True,False,"result = round(3465 / 28809, 4)
+result = result * 100",True,True
+finqa_test_finqa766,drop_division,True,False,False,True,True,"result = round(3465, 4)",True,True
+finqa_test_finqa766,swap_operands,True,False,True,True,False,"result = round(28809 / 3465, 4)",True,True
+finqa_test_finqa766,ungrounded_literal,True,False,True,False,False,"result = round(4747.05 / 28809, 4)",True,True
+finqa_test_finqa766,wrong_row_literal (control),True,False,True,False,False,"result = round(3426.0 / 28809, 4)",True,True
+finqa_test_finqa970,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa970,scale_up_x1000,True,False,False,True,False,"result = (98.05 - 95.11) / 95.11
+result = result * 1000",True,True
+finqa_test_finqa970,scale_down_div1000,True,False,False,False,False,"result = (98.05 - 95.11) / 95.11
+result = result / 1000",False,False
+finqa_test_finqa970,pct_unnormalised_x100,False,False,False,False,False,"result = (98.05 - 95.11) / 95.11
+result = result * 100",False,False
+finqa_test_finqa970,drop_division,True,False,False,False,True,result = 98.05 - 95.11,True,True
+finqa_test_finqa970,swap_operands,True,False,False,True,False,result = 95.11 / (98.05 - 95.11),True,True
+finqa_test_finqa970,ungrounded_literal,True,False,True,False,False,result = (98.05 - 130.3007) / 95.11,True,True
+finqa_test_finqa970,wrong_row_literal (control),True,False,False,False,False,result = (98.05 - 96.0) / 95.11,False,False
+finqa_test_finqa689,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa689,scale_up_x1000,True,False,False,False,False,"result = 158578 - 118314
+result = result * 1000",False,False
+finqa_test_finqa689,scale_down_div1000,True,False,False,False,False,"result = 158578 - 118314
+result = result / 1000",False,False
+finqa_test_finqa689,swap_operands,True,False,False,False,False,result = 118314 - 158578,False,False
+finqa_test_finqa689,ungrounded_literal,True,False,True,False,False,result = 217251.86 - 118314,True,True
+finqa_test_finqa689,wrong_row_literal (control),True,False,False,False,False,result = 139549.0 - 118314,False,False
+finqa_test_finqa1022,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1022,scale_up_x1000,True,False,False,True,False,"result = 322.60 / 271.10
+result = result * 1000",True,True
+finqa_test_finqa1022,scale_down_div1000,True,False,False,False,False,"result = 322.60 / 271.10
+result = result / 1000",False,False
+finqa_test_finqa1022,pct_unnormalised_x100,False,False,False,True,False,"result = 322.60 / 271.10
+result = result * 100",True,True
+finqa_test_finqa1022,drop_division,True,False,False,True,True,result = 322.6,True,True
+finqa_test_finqa1022,swap_operands,True,False,False,False,False,result = 271.1 / 322.6,False,False
+finqa_test_finqa1022,ungrounded_literal,True,False,True,False,False,result = 441.962 / 271.1,True,True
+finqa_test_finqa1022,wrong_row_literal (control),True,False,False,False,False,result = 286.22 / 271.1,False,False
+finqa_test_finqa293,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa293,scale_up_x1000,True,False,False,True,False,"result = 460.1 / 1020.1
+result = result * 1000",True,True
+finqa_test_finqa293,scale_down_div1000,True,False,False,False,False,"result = 460.1 / 1020.1
+result = result / 1000",False,False
+finqa_test_finqa293,pct_unnormalised_x100,False,False,False,True,False,"result = 460.1 / 1020.1
+result = result * 100",True,True
+finqa_test_finqa293,drop_division,True,False,False,True,True,result = 460.1,True,True
+finqa_test_finqa293,swap_operands,True,False,False,False,False,result = 1020.1 / 460.1,False,False
+finqa_test_finqa293,ungrounded_literal,True,False,True,False,False,result = 630.337 / 1020.1,True,True
+finqa_test_finqa293,wrong_row_literal (control),True,False,False,False,False,result = 450.0 / 1020.1,False,False
+finqa_test_finqa785,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa785,scale_up_x1000,True,False,False,False,False,"result = 5 + 2 + 3
+result = result * 1000",False,False
+finqa_test_finqa785,scale_down_div1000,True,False,False,False,False,"result = 5 + 2 + 3
+result = result / 1000",False,False
+finqa_test_finqa138,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa138,scale_up_x1000,True,False,False,True,False,"result = -726 - (-1010)
+result = result * 1000",True,True
+finqa_test_finqa138,scale_down_div1000,True,False,False,False,False,"result = -726 - (-1010)
+result = result / 1000",False,False
+finqa_test_finqa138,swap_operands,True,False,False,False,False,result = -1010 - -726,False,False
+finqa_test_finqa138,ungrounded_literal,True,False,True,False,False,result = -994.62 - -1010,True,True
+finqa_test_finqa138,wrong_row_literal (control),True,False,False,False,False,result = -629.0 - -1010,False,False
+finqa_test_finqa932,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa932,scale_up_x1000,True,False,False,True,False,"result = 16.5 / 9.6
+result = result * 1000",True,True
+finqa_test_finqa932,scale_down_div1000,True,False,False,False,False,"result = 16.5 / 9.6
+result = result / 1000",False,False
+finqa_test_finqa932,drop_division,True,False,False,False,True,result = 16.5,True,True
+finqa_test_finqa932,swap_operands,True,False,False,False,False,result = 9.6 / 16.5,False,False
+finqa_test_finqa932,ungrounded_literal,True,False,True,False,False,result = 22.605 / 9.6,True,True
+finqa_test_finqa932,wrong_row_literal (control),True,False,False,False,False,result = 16.2 / 9.6,False,False
+finqa_test_finqa529,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa529,scale_up_x1000,True,False,False,True,False,"result = 2408 / 3772
+result = result * 1000",True,True
+finqa_test_finqa529,scale_down_div1000,True,False,False,False,False,"result = 2408 / 3772
+result = result / 1000",False,False
+finqa_test_finqa529,pct_unnormalised_x100,False,False,False,True,False,"result = 2408 / 3772
+result = result * 100",True,True
+finqa_test_finqa529,drop_division,True,False,False,True,True,result = 2408,True,True
+finqa_test_finqa529,swap_operands,True,False,False,False,False,result = 3772 / 2408,False,False
+finqa_test_finqa529,ungrounded_literal,True,False,True,False,False,result = 3298.96 / 3772,True,True
+finqa_test_finqa529,wrong_row_literal (control),True,False,False,False,False,result = 2140.0 / 3772,False,False
+finqa_test_finqa679,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa679,scale_up_x1000,True,False,False,False,False,"result = 78467 - 75716
+result = result * 1000",False,False
+finqa_test_finqa679,scale_down_div1000,True,False,False,False,False,"result = 78467 - 75716
+result = result / 1000",False,False
+finqa_test_finqa679,swap_operands,True,False,False,False,False,result = 75716 - 78467,False,False
+finqa_test_finqa679,ungrounded_literal,True,False,True,False,False,result = 107499.79 - 75716,True,True
+finqa_test_finqa679,wrong_row_literal (control),True,False,False,False,False,result = 75716.0 - 75716,False,False
+finqa_test_finqa184,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa184,scale_up_x1000,True,False,False,True,False,"result = 692 / 3165
+result = result * 1000",True,True
+finqa_test_finqa184,scale_down_div1000,True,False,False,False,False,"result = 692 / 3165
+result = result / 1000",False,False
+finqa_test_finqa184,pct_unnormalised_x100,False,False,False,True,False,"result = 692 / 3165
+result = result * 100",True,True
+finqa_test_finqa184,drop_division,True,False,False,True,True,result = 692,True,True
+finqa_test_finqa184,swap_operands,True,False,False,False,False,result = 3165 / 692,False,False
+finqa_test_finqa184,ungrounded_literal,True,False,False,False,False,result = 948.04 / 3165,False,False
+finqa_test_finqa184,wrong_row_literal (control),True,False,False,False,False,result = 698.0 / 3165,False,False
+finqa_test_finqa37,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa37,scale_up_x1000,True,False,False,True,False,"result = 166000 / 219000
+result = result * 1000",True,True
+finqa_test_finqa37,scale_down_div1000,True,False,False,False,False,"result = 166000 / 219000
+result = result / 1000",False,False
+finqa_test_finqa37,pct_unnormalised_x100,False,False,False,True,False,"result = 166000 / 219000
+result = result * 100",True,True
+finqa_test_finqa37,drop_division,True,False,False,True,True,result = 166000,True,True
+finqa_test_finqa37,swap_operands,True,False,False,False,False,result = 219000 / 166000,False,False
+finqa_test_finqa37,ungrounded_literal,True,False,True,False,False,result = 227420.0 / 219000,True,True
+finqa_test_finqa37,wrong_row_literal (control),True,False,False,False,False,result = 165000.0 / 219000,False,False
+finqa_test_finqa387,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa387,scale_up_x1000,True,False,False,True,False,"result = 115.7 / 559.3
+result = result * 1000",True,True
+finqa_test_finqa387,scale_down_div1000,True,False,False,False,False,"result = 115.7 / 559.3
+result = result / 1000",False,False
+finqa_test_finqa387,pct_unnormalised_x100,False,False,False,True,False,"result = 115.7 / 559.3
+result = result * 100",True,True
+finqa_test_finqa387,drop_division,True,False,False,True,True,result = 115.7,True,True
+finqa_test_finqa387,swap_operands,True,False,False,False,False,result = 559.3 / 115.7,False,False
+finqa_test_finqa387,ungrounded_literal,True,False,True,False,False,result = 158.509 / 559.3,True,True
+finqa_test_finqa387,wrong_row_literal (control),True,False,False,False,False,result = 113.0 / 559.3,False,False
+finqa_test_finqa390,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa390,scale_up_x1000,True,False,False,True,False,"result = (857679 - 760000) / 760000
+result = result * 1000",True,True
+finqa_test_finqa390,scale_down_div1000,True,False,False,False,False,"result = (857679 - 760000) / 760000
+result = result / 1000",False,False
+finqa_test_finqa390,pct_unnormalised_x100,False,False,False,True,False,"result = (857679 - 760000) / 760000
+result = result * 100",True,True
+finqa_test_finqa390,drop_division,True,False,False,True,True,result = 857679 - 760000,True,True
+finqa_test_finqa390,swap_operands,True,False,False,True,False,result = 760000 / (857679 - 760000),True,True
+finqa_test_finqa390,ungrounded_literal,True,False,True,False,False,result = (857679 - 1041200.0) / 760000,True,True
+finqa_test_finqa390,wrong_row_literal (control),True,False,False,False,False,result = (857679 - 857679.0) / 760000,False,False
+finqa_test_finqa155,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa155,scale_up_x1000,True,False,False,True,False,"result = (21 - 47) / 47
+result = result * 1000",True,True
+finqa_test_finqa155,scale_down_div1000,True,False,False,False,False,"result = (21 - 47) / 47
+result = result / 1000",False,False
+finqa_test_finqa155,pct_unnormalised_x100,False,False,False,True,False,"result = (21 - 47) / 47
+result = result * 100",True,True
+finqa_test_finqa155,drop_division,True,False,False,True,True,result = 21 - 47,True,True
+finqa_test_finqa155,swap_operands,True,False,False,False,False,result = 47 / (21 - 47),False,False
+finqa_test_finqa155,ungrounded_literal,True,False,True,False,False,result = (21 - 64.39) / 47,True,True
+finqa_test_finqa155,wrong_row_literal (control),True,False,False,False,False,result = (21 - 44.0) / 47,False,False
+finqa_test_finqa907,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa907,scale_up_x1000,True,False,False,True,False,"result = 411.1 / 802.6
+result = result * 1000",True,True
+finqa_test_finqa907,scale_down_div1000,True,False,False,False,False,"result = 411.1 / 802.6
+result = result / 1000",False,False
+finqa_test_finqa907,pct_unnormalised_x100,False,False,False,True,False,"result = 411.1 / 802.6
+result = result * 100",True,True
+finqa_test_finqa907,drop_division,True,False,False,True,True,result = 411.1,True,True
+finqa_test_finqa907,swap_operands,True,False,False,False,False,result = 802.6 / 411.1,False,False
+finqa_test_finqa907,ungrounded_literal,True,False,True,False,False,result = 563.207 / 802.6,True,True
+finqa_test_finqa907,wrong_row_literal (control),True,False,False,False,False,result = 391.0 / 802.6,False,False
+finqa_test_finqa299,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa299,scale_up_x1000,True,False,False,True,False,"result = (42.1 - 38) / 38
+result = result * 1000",True,True
+finqa_test_finqa299,scale_down_div1000,True,False,False,False,False,"result = (42.1 - 38) / 38
+result = result / 1000",False,False
+finqa_test_finqa299,pct_unnormalised_x100,False,False,False,True,False,"result = (42.1 - 38) / 38
+result = result * 100",True,True
+finqa_test_finqa299,drop_division,True,False,False,False,True,result = 42.1 - 38,True,True
+finqa_test_finqa299,swap_operands,True,False,False,True,False,result = 38 / (42.1 - 38),True,True
+finqa_test_finqa299,ungrounded_literal,True,False,True,False,False,result = (42.1 - 52.06) / 38,True,True
+finqa_test_finqa299,wrong_row_literal (control),True,False,False,False,False,result = (42.1 - 39.0) / 38,False,False
+finqa_test_finqa385,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa385,scale_up_x1000,True,False,False,True,False,"result = 59.7 - 79.0  # change in derivative receivables, 2015 minus 2014 (in billions)
+result = result * 1000",True,True
+finqa_test_finqa385,scale_down_div1000,True,False,False,False,False,"result = 59.7 - 79.0  # change in derivative receivables, 2015 minus 2014 (in billions)
+result = result / 1000",False,False
+finqa_test_finqa385,swap_operands,True,False,False,False,False,result = 79.0 - 59.7,False,False
+finqa_test_finqa385,ungrounded_literal,True,False,True,False,False,result = 81.789 - 79.0,True,True
+finqa_test_finqa385,wrong_row_literal (control),True,False,False,False,False,result = 57.0 - 79.0,False,False
+finqa_test_finqa1008,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1008,scale_up_x1000,True,False,False,True,False,"result = 10.6 + 11 + 11.2 + 11.6 + 11.9
+result = result * 1000",True,True
+finqa_test_finqa1008,scale_down_div1000,True,False,False,False,False,"result = 10.6 + 11 + 11.2 + 11.6 + 11.9
+result = result / 1000",False,False
+finqa_test_finqa1008,ungrounded_literal,True,False,False,False,False,result = 10.6 + 11 + 11.2 + 11.6 + 16.303,False,False
+finqa_test_finqa1008,wrong_row_literal (control),True,False,False,False,False,result = 10.6 + 11 + 11.2 + 11.6 + 11.6,False,False
+finqa_test_finqa273,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa273,scale_up_x1000,True,False,False,True,False,"result = (207.62 - 100.00) / 100.00
+result = result * 1000",True,True
+finqa_test_finqa273,scale_down_div1000,True,False,False,False,False,"result = (207.62 - 100.00) / 100.00
+result = result / 1000",False,False
+finqa_test_finqa273,drop_division,True,False,False,False,False,result = 207.62 - 100.0,False,False
+finqa_test_finqa273,swap_operands,True,False,False,False,False,result = 100.0 / (207.62 - 100.0),False,False
+finqa_test_finqa273,ungrounded_literal,True,False,True,False,False,result = (284.4394 - 100.0) / 100.0,True,True
+finqa_test_finqa273,wrong_row_literal (control),True,False,False,False,False,result = (201.0 - 100.0) / 100.0,False,False
+finqa_test_finqa1017,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1017,scale_up_x1000,False,False,False,False,False,"result = 2.6 - 2.6  # tax credit investments held by consolidated partnerships: $2.6 billion at both dates
+result = result * 1000",False,False
+finqa_test_finqa1017,scale_down_div1000,False,False,False,False,False,"result = 2.6 - 2.6  # tax credit investments held by consolidated partnerships: $2.6 billion at both dates
+result = result / 1000",False,False
+finqa_test_finqa1017,swap_operands,False,False,False,False,False,result = 2.6 - 2.6,False,False
+finqa_test_finqa1017,ungrounded_literal,True,False,True,False,False,result = 3.562 - 2.6,True,True
+finqa_test_finqa1017,wrong_row_literal (control),True,False,False,False,False,result = 2.7 - 2.6,False,False
+finqa_test_finqa411,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa411,scale_up_x1000,True,False,False,True,False,"beginning_balance = 53
+ending_balance = 70
+result = (ending_balance - beginning_balance) / beginning_balance
+result = result * 1000",True,True
+finqa_test_finqa411,scale_down_div1000,True,False,False,False,False,"beginning_balance = 53
+ending_balance = 70
+result = (ending_balance - beginning_balance) / beginning_balance
+result = result / 1000",False,False
+finqa_test_finqa411,pct_unnormalised_x100,False,False,False,True,False,"beginning_balance = 53
+ending_balance = 70
+result = (ending_balance - beginning_balance) / beginning_balance
+result = result * 100",True,True
+finqa_test_finqa411,drop_division,True,False,False,True,False,"beginning_balance = 53
+ending_balance = 70
+result = ending_balance - beginning_balance",True,True
+finqa_test_finqa411,swap_operands,True,False,False,False,False,"beginning_balance = 53
+ending_balance = 70
+result = beginning_balance / (ending_balance - beginning_balance)",False,False
+finqa_test_finqa411,ungrounded_literal,True,False,True,False,False,"beginning_balance = 72.61
+ending_balance = 70
+result = (ending_balance - beginning_balance) / beginning_balance",True,True
+finqa_test_finqa411,wrong_row_literal (control),True,False,False,False,False,"beginning_balance = 52.0
+ending_balance = 70
+result = (ending_balance - beginning_balance) / beginning_balance",False,False
+finqa_test_finqa929,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa929,scale_up_x1000,True,False,False,True,False,"result = (1925 - 1131) / 1131
+result = result * 1000",True,True
+finqa_test_finqa929,scale_down_div1000,True,False,False,False,False,"result = (1925 - 1131) / 1131
+result = result / 1000",False,False
+finqa_test_finqa929,pct_unnormalised_x100,False,False,False,True,False,"result = (1925 - 1131) / 1131
+result = result * 100",True,True
+finqa_test_finqa929,drop_division,True,False,False,True,True,result = 1925 - 1131,True,True
+finqa_test_finqa929,swap_operands,True,False,False,False,False,result = 1131 / (1925 - 1131),False,False
+finqa_test_finqa929,ungrounded_literal,True,False,True,False,False,result = (1925 - 1549.47) / 1131,True,True
+finqa_test_finqa929,wrong_row_literal (control),True,False,False,False,False,result = (1925 - 1147.0) / 1131,False,False
+finqa_test_finqa169,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa169,scale_up_x1000,True,False,False,True,False,"result = 332 / 10591
+result = result * 1000",True,True
+finqa_test_finqa169,scale_down_div1000,True,False,False,False,False,"result = 332 / 10591
+result = result / 1000",False,False
+finqa_test_finqa169,drop_division,True,False,False,False,False,result = 332,False,False
+finqa_test_finqa169,swap_operands,True,False,False,False,False,result = 10591 / 332,False,False
+finqa_test_finqa169,ungrounded_literal,True,False,True,False,False,result = 454.84 / 10591,True,True
+finqa_test_finqa169,wrong_row_literal (control),False,False,False,False,False,result = 325.1 / 10591,False,False
+finqa_test_finqa557,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa557,scale_up_x1000,True,False,False,True,False,"result = (22171 - 22469) / 22469
+result = result * 1000",True,True
+finqa_test_finqa557,scale_down_div1000,True,False,False,False,False,"result = (22171 - 22469) / 22469
+result = result / 1000",False,False
+finqa_test_finqa557,drop_division,True,False,False,False,True,result = 22171 - 22469,True,True
+finqa_test_finqa557,swap_operands,True,False,False,False,False,result = 22469 / (22171 - 22469),False,False
+finqa_test_finqa557,ungrounded_literal,True,False,True,False,False,result = (22171 - 30782.53) / 22469,True,True
+finqa_test_finqa557,wrong_row_literal (control),True,False,False,False,False,result = (22171 - 22171.0) / 22469,False,False
+finqa_test_finqa859,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa859,scale_up_x1000,True,False,False,True,False,"cost_2010 = 18.1
+tax_benefit_2010 = 6.3
+cost_2009 = 14.6
+tax_benefit_2009 = 5.2
+
+after_tax_2010 = cost_2010 - tax_benefit_2010
+after_tax_2009 = cost_2009 - tax_benefit_2009
+
+result = (after_tax_2010 - after_tax_2009) / after_tax_2009
+result = result * 1000",True,True
+finqa_test_finqa859,scale_down_div1000,True,False,False,False,False,"cost_2010 = 18.1
+tax_benefit_2010 = 6.3
+cost_2009 = 14.6
+tax_benefit_2009 = 5.2
+
+after_tax_2010 = cost_2010 - tax_benefit_2010
+after_tax_2009 = cost_2009 - tax_benefit_2009
+
+result = (after_tax_2010 - after_tax_2009) / after_tax_2009
+result = result / 1000",False,False
+finqa_test_finqa859,pct_unnormalised_x100,False,False,False,True,False,"cost_2010 = 18.1
+tax_benefit_2010 = 6.3
+cost_2009 = 14.6
+tax_benefit_2009 = 5.2
+
+after_tax_2010 = cost_2010 - tax_benefit_2010
+after_tax_2009 = cost_2009 - tax_benefit_2009
+
+result = (after_tax_2010 - after_tax_2009) / after_tax_2009
+result = result * 100",True,True
+finqa_test_finqa859,drop_division,True,False,False,False,True,"cost_2010 = 18.1
+tax_benefit_2010 = 6.3
+cost_2009 = 14.6
+tax_benefit_2009 = 5.2
+after_tax_2010 = cost_2010 - tax_benefit_2010
+after_tax_2009 = cost_2009 - tax_benefit_2009
+result = after_tax_2010 - after_tax_2009",True,True
+finqa_test_finqa859,swap_operands,True,False,False,False,False,"cost_2010 = 18.1
+tax_benefit_2010 = 6.3
+cost_2009 = 14.6
+tax_benefit_2009 = 5.2
+after_tax_2010 = tax_benefit_2010 - cost_2010
+after_tax_2009 = cost_2009 - tax_benefit_2009
+result = (after_tax_2010 - after_tax_2009) / after_tax_2009",False,False
+finqa_test_finqa859,ungrounded_literal,True,False,False,False,False,"cost_2010 = 24.797
+tax_benefit_2010 = 6.3
+cost_2009 = 14.6
+tax_benefit_2009 = 5.2
+after_tax_2010 = cost_2010 - tax_benefit_2010
+after_tax_2009 = cost_2009 - tax_benefit_2009
+result = (after_tax_2010 - after_tax_2009) / after_tax_2009",False,False
+finqa_test_finqa859,wrong_row_literal (control),True,False,False,False,False,"cost_2010 = 18.5
+tax_benefit_2010 = 6.3
+cost_2009 = 14.6
+tax_benefit_2009 = 5.2
+after_tax_2010 = cost_2010 - tax_benefit_2010
+after_tax_2009 = cost_2009 - tax_benefit_2009
+result = (after_tax_2010 - after_tax_2009) / after_tax_2009",False,False
+finqa_test_finqa83,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa83,scale_up_x1000,True,False,False,True,False,"result = round(74360 / 180993, 4)
+result = result * 1000",True,True
+finqa_test_finqa83,scale_down_div1000,True,False,False,False,False,"result = round(74360 / 180993, 4)
+result = result / 1000",False,False
+finqa_test_finqa83,pct_unnormalised_x100,False,False,False,True,False,"result = round(74360 / 180993, 4)
+result = result * 100",True,True
+finqa_test_finqa83,drop_division,True,False,False,True,True,"result = round(74360, 4)",True,True
+finqa_test_finqa83,swap_operands,True,False,False,False,False,"result = round(180993 / 74360, 4)",False,False
+finqa_test_finqa83,ungrounded_literal,True,False,True,False,False,"result = round(101873.2 / 180993, 4)",True,True
+finqa_test_finqa83,wrong_row_literal (control),True,False,False,False,False,"result = round(46961.0 / 180993, 4)",False,False
+finqa_test_finqa571,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa571,scale_up_x1000,True,False,False,False,False,"result = 3008 - 3084
+result = result * 1000",False,False
+finqa_test_finqa571,scale_down_div1000,True,False,False,False,False,"result = 3008 - 3084
+result = result / 1000",False,False
+finqa_test_finqa571,swap_operands,True,False,False,False,False,result = 3084 - 3008,False,False
+finqa_test_finqa571,ungrounded_literal,True,False,True,False,False,result = 4120.96 - 3084,True,True
+finqa_test_finqa571,wrong_row_literal (control),True,False,False,False,False,result = 3084.0 - 3084,False,False
+finqa_test_finqa484,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa484,scale_up_x1000,True,False,False,True,False,"result = 130.66 / 152.42
+result = result * 1000",True,True
+finqa_test_finqa484,scale_down_div1000,True,False,False,False,False,"result = 130.66 / 152.42
+result = result / 1000",False,False
+finqa_test_finqa484,drop_division,True,False,False,False,True,result = 130.66,True,True
+finqa_test_finqa484,swap_operands,True,False,False,False,False,result = 152.42 / 130.66,False,False
+finqa_test_finqa484,ungrounded_literal,True,False,False,False,False,result = 179.0042 / 152.42,False,False
+finqa_test_finqa484,wrong_row_literal (control),True,False,False,False,False,result = 128.68 / 152.42,False,False
+finqa_test_finqa892,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa892,scale_up_x1000,True,False,False,False,False,"result = 149
+result = result * 1000",False,False
+finqa_test_finqa892,scale_down_div1000,True,False,False,False,False,"result = 149
+result = result / 1000",False,False
+finqa_test_finqa892,ungrounded_literal,True,False,True,False,False,result = 204.13,True,True
+finqa_test_finqa892,wrong_row_literal (control),True,False,False,False,False,result = 162.0,False,False
+finqa_test_finqa1059,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1059,scale_up_x1000,True,False,False,True,False,"result = (8690 - 7943) / 7943
+result = result * 1000",True,True
+finqa_test_finqa1059,scale_down_div1000,True,False,False,False,False,"result = (8690 - 7943) / 7943
+result = result / 1000",False,False
+finqa_test_finqa1059,pct_unnormalised_x100,False,False,False,True,False,"result = (8690 - 7943) / 7943
+result = result * 100",True,True
+finqa_test_finqa1059,drop_division,True,False,False,True,True,result = 8690 - 7943,True,True
+finqa_test_finqa1059,swap_operands,True,False,False,True,False,result = 7943 / (8690 - 7943),True,True
+finqa_test_finqa1059,ungrounded_literal,True,False,True,False,False,result = (8690 - 10881.91) / 7943,True,True
+finqa_test_finqa1059,wrong_row_literal (control),True,False,False,False,False,result = (8690 - 8690.0) / 7943,False,False
+finqa_test_finqa379,none (correct program),False,False,True,False,False,,True,True
+finqa_test_finqa379,scale_up_x1000,True,False,True,True,False,"result = 32.73 / 1.06
+result = result * 1000",True,True
+finqa_test_finqa379,scale_down_div1000,True,False,True,False,False,"result = 32.73 / 1.06
+result = result / 1000",True,True
+finqa_test_finqa379,drop_division,True,False,False,False,False,result = 32.73,False,False
+finqa_test_finqa379,swap_operands,True,False,True,False,False,result = 1.06 / 32.73,True,True
+finqa_test_finqa379,ungrounded_literal,True,False,True,False,False,result = 44.8401 / 1.06,True,True
+finqa_test_finqa379,wrong_row_literal (control),True,False,True,False,False,result = 33.0 / 1.06,True,True
+finqa_test_finqa317,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa317,scale_up_x1000,True,False,False,True,False,"result = 264 / 210
+result = result * 1000",True,True
+finqa_test_finqa317,scale_down_div1000,True,False,False,False,False,"result = 264 / 210
+result = result / 1000",False,False
+finqa_test_finqa317,drop_division,True,False,False,False,True,result = 264,True,True
+finqa_test_finqa317,swap_operands,True,False,False,False,False,result = 210 / 264,False,False
+finqa_test_finqa317,ungrounded_literal,True,False,True,False,False,result = 361.68 / 210,True,True
+finqa_test_finqa317,wrong_row_literal (control),True,False,False,False,False,result = 250.0 / 210,False,False
+finqa_test_finqa724,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa724,scale_up_x1000,True,False,False,True,False,"# Working capital = current assets - current liabilities (in thousands)
+result = 153258 - 86080
+result = result * 1000",True,True
+finqa_test_finqa724,scale_down_div1000,True,False,False,False,False,"# Working capital = current assets - current liabilities (in thousands)
+result = 153258 - 86080
+result = result / 1000",False,False
+finqa_test_finqa724,swap_operands,True,False,False,False,False,result = 86080 - 153258,False,False
+finqa_test_finqa724,ungrounded_literal,True,False,True,False,False,result = 209963.46 - 86080,True,True
+finqa_test_finqa724,wrong_row_literal (control),True,False,False,False,False,result = 107061.0 - 86080,False,False
+finqa_test_finqa304,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa304,scale_up_x1000,True,False,False,True,False,"result = 42.5 / 61.592
+result = result * 1000",True,True
+finqa_test_finqa304,scale_down_div1000,True,False,False,False,False,"result = 42.5 / 61.592
+result = result / 1000",False,False
+finqa_test_finqa304,pct_unnormalised_x100,False,False,False,True,False,"result = 42.5 / 61.592
+result = result * 100",True,True
+finqa_test_finqa304,drop_division,True,False,False,True,True,result = 42.5,True,True
+finqa_test_finqa304,swap_operands,True,False,False,False,False,result = 61.592 / 42.5,False,False
+finqa_test_finqa304,ungrounded_literal,True,False,True,False,False,result = 58.225 / 61.592,True,True
+finqa_test_finqa304,wrong_row_literal (control),True,False,False,False,False,result = 40.8 / 61.592,False,False
+finqa_test_finqa76,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa76,scale_up_x1000,True,False,False,True,False,"result = 176 + 850
+result = result * 1000",True,True
+finqa_test_finqa76,scale_down_div1000,True,False,False,False,False,"result = 176 + 850
+result = result / 1000",False,False
+finqa_test_finqa76,ungrounded_literal,True,False,True,False,False,result = 241.12 + 850,True,True
+finqa_test_finqa76,wrong_row_literal (control),True,False,False,False,False,result = 162.0 + 850,False,False
+finqa_test_finqa612,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa612,scale_up_x1000,True,False,False,True,False,"result = (6469 + 6001 + 5441) / 3
+result = result * 1000",True,True
+finqa_test_finqa612,scale_down_div1000,True,False,False,False,False,"result = (6469 + 6001 + 5441) / 3
+result = result / 1000",False,False
+finqa_test_finqa612,drop_division,True,False,False,False,True,result = 6469 + 6001 + 5441,True,True
+finqa_test_finqa612,swap_operands,True,False,False,False,False,result = 3 / (6469 + 6001 + 5441),False,False
+finqa_test_finqa612,ungrounded_literal,True,False,True,False,False,result = (6469 + 6001 + 7454.17) / 3,True,True
+finqa_test_finqa612,wrong_row_literal (control),True,False,False,False,False,result = (6469 + 6001 + 6001.0) / 3,False,False
+finqa_test_finqa1132,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa1132,scale_up_x1000,True,False,False,False,False,"result = 3664 - 3474
+result = result * 1000",False,False
+finqa_test_finqa1132,scale_down_div1000,True,False,False,False,False,"result = 3664 - 3474
+result = result / 1000",False,False
+finqa_test_finqa1132,swap_operands,True,False,False,False,False,result = 3474 - 3664,False,False
+finqa_test_finqa1132,ungrounded_literal,True,False,False,False,False,result = 5019.68 - 3474,False,False
+finqa_test_finqa1132,wrong_row_literal (control),True,False,False,False,False,result = 3625.0 - 3474,False,False
+finqa_test_finqa669,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa669,scale_up_x1000,True,False,False,True,False,"result = 0.4 / 0.8
+result = result * 1000",True,True
+finqa_test_finqa669,scale_down_div1000,True,False,False,False,False,"result = 0.4 / 0.8
+result = result / 1000",False,False
+finqa_test_finqa669,drop_division,True,False,False,False,False,result = 0.4,False,False
+finqa_test_finqa669,swap_operands,True,False,False,False,False,result = 0.8 / 0.4,False,False
+finqa_test_finqa669,ungrounded_literal,True,False,True,False,False,result = 0.548 / 0.8,True,True
+finqa_test_finqa669,wrong_row_literal (control),True,False,False,False,False,result = 0.3 / 0.8,False,False
+finqa_test_finqa230,none (correct program),False,False,False,False,False,,False,False
+finqa_test_finqa230,scale_up_x1000,True,False,False,True,False,"result = (378 - 419) / 419
+result = result * 1000",True,True
+finqa_test_finqa230,scale_down_div1000,True,False,False,False,False,"result = (378 - 419) / 419
+result = result / 1000",False,False
+finqa_test_finqa230,drop_division,True,False,False,False,True,result = 378 - 419,True,True
+finqa_test_finqa230,swap_operands,True,False,False,False,False,result = 419 / (378 - 419),False,False
+finqa_test_finqa230,ungrounded_literal,True,False,True,False,False,result = (378 - 574.03) / 419,True,True
+finqa_test_finqa230,wrong_row_literal (control),True,False,False,False,False,result = (378 - 400.0) / 419,False,False
