@@ -1,0 +1,12 @@
+# API keys & environment secrets
+.env
+
+# Python virtual environments & cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Large dataset/model caches & temporary logs
+*.csv
+.cache/
