@@ -70,7 +70,9 @@ def main():
     # sanity: paper setting must reproduce the logged V_evid
     logged = np.array([f.get("V_evid", False) for f in flags])
     paper = np.array([ex[i] and v_evid(test.code_h[i], nums[i], 0.75, 0.005, EXEMPT["paper"]) for i in range(len(test))])
-    print(f"reproduces logged V_evid on {(paper == logged)[ex].sum()}/{ex.sum()} runnable programs")
+    n_rep, n_ex = int((paper == logged)[ex].sum()), int(ex.sum())
+    print(f"reproduces logged V_evid on {n_rep}/{n_ex} runnable programs")
+    (OUT / "a4b_v_evid_reproduction.txt").write_text(f"{n_rep} {n_ex}\n", newline="\n")
 
     rows = []
     for thr, tol, ex_name in product(THRESHOLDS, TOLERANCES, EXEMPT):
@@ -87,7 +89,9 @@ def main():
                      "escalation_pct": e.mean() * 100, "accuracy_pct": acc.mean() * 100})
     t = pd.DataFrame(rows)
     t.to_csv(OUT / "a4b_v_evid_ablation.csv", index=False, lineterminator="\n")
-    print(t.round(2).to_string(index=False))
+    show = t.copy()
+    show["tolerance"] = (show.tolerance * 100).map("{:.1f}%".format)
+    print(show.round(2).to_string(index=False))
 
 
 if __name__ == "__main__":

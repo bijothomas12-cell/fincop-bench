@@ -9,8 +9,11 @@ spend), with thresholds set on the dev split and frozen for test.
 Routers
   random      expected accuracy of escalating a random p% (closed form)
   oracle      escalate exactly the queries Haiku got wrong (upper bound)
-  routellm    RouteLLM BERT router (pip install "routellm[serve,eval]"); local
-              model, no OpenAI key needed. Scores the question text.
+  routellm    RouteLLM BERT router, checkpoint routellm/bert_gpt4_augmented.
+              Install with `pip install routellm` (no extras: the [serve,eval]
+              extras pull in sglang/uvloop, which do not build on Windows).
+              Local model; RouteLLM builds an OpenAI client at import time, so a
+              placeholder OPENAI_API_KEY is set, but the BERT router never calls it.
   selfconf    FrugalGPT-style scorer: Haiku rates its own answer (needs
               ANTHROPIC_API_KEY and FINCOP_* env vars, see common.py).
 
@@ -94,21 +97,29 @@ helpful = wrong & (test.acc_s_hyb == 1).values
 rows.append(summary(f"Oracle (escalate only where Sonnet fixes it, {helpful.mean()*100:.1f}%)", test, helpful, ref))
 
 
+ROUTELLM_BERT_CHECKPOINT = "routellm/bert_gpt4_augmented"  # RouteLLM's default (routellm/controller.py)
+
+
 def routellm_scores(questions):
+    import os
+    os.environ.setdefault("OPENAI_API_KEY", "placeholder-not-used-by-bert-router")
     try:
         from routellm.routers.routers import ROUTER_CLS
-    except ImportError:
-        sys.exit("pip install 'routellm[serve,eval]' first (check the import path against your installed version)")
-    router = ROUTER_CLS["bert"]()
-    return np.array([router.calculate_strong_win_rate(q) for q in questions])
+    except Exception as exc:  # show the real cause, not just "install it"
+        sys.exit(f"Could not import RouteLLM ({type(exc).__name__}: {exc}). "
+                 "Install with `pip install routellm` (without the [serve,eval] extras).")
+    router = ROUTER_CLS["bert"](checkpoint_path=ROUTELLM_BERT_CHECKPOINT)
+    return np.array([float(router.calculate_strong_win_rate(q)) for q in questions])
 
 
 if args.routellm:
     s_dev, s_test = routellm_scores(dev.question), routellm_scores(test.question)
     for label, e in fincop_rates.items():
-        _, thr = escalate_top(s_dev, rate=np.mean((dev.pass_4d_h == 0) if "4D" in label else (dev.exec_only_h == 0)))
+        # Equal-spend comparison: the threshold is the dev-score quantile that escalates FinCop's
+        # test escalation rate (an operating point, not test labels); then applied unchanged to test.
+        _, thr = escalate_top(s_dev, rate=e.mean())
         e_r, _ = escalate_top(s_test, threshold=thr)
-        rows.append(summary(f"RouteLLM-BERT, dev-calibrated to {label}", test, e_r, ref))
+        rows.append(summary(f"RouteLLM-BERT, threshold set on dev for {label}", test, e_r, ref))
     pd.DataFrame({"qid": test.qid, "routellm_bert": s_test}).to_csv(OUT / "router_scores_routellm.csv", index=False, lineterminator="\n")
 
 if args.selfconf:
@@ -133,11 +144,10 @@ if args.selfconf:
         return np.array(sc), np.array(co)
     c_dev, _ = conf(dev, ctx_dev)
     c_test, cc_test = conf(test, ctx_test)
-    for label in fincop_rates:
-        rate = np.mean((dev.pass_4d_h == 0) if "4D" in label else (dev.exec_only_h == 0))
-        _, thr = escalate_top(-c_dev, rate=rate)          # low confidence = escalate
+    for label, e in fincop_rates.items():
+        _, thr = escalate_top(-c_dev, rate=e.mean())      # low confidence = escalate
         e_s, _ = escalate_top(-c_test, threshold=thr)
-        r = summary(f"Self-confidence (FrugalGPT-style), dev-calibrated to {label}", test, e_s, ref)
+        r = summary(f"Self-confidence (FrugalGPT-style), threshold set on dev for {label}", test, e_s, ref)
         r["cost_per_1k_logged"] += cc_test.mean() * 1000  # scorer calls are not free
         rows.append(r)
     pd.DataFrame({"qid": test.qid, "selfconf": c_test, "scorer_cost": cc_test}).to_csv(OUT / "router_scores_selfconf.csv", index=False, lineterminator="\n")

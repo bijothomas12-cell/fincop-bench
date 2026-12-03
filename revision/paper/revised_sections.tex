@@ -121,9 +121,10 @@ change measured accuracy on this benchmark.
 logged programs under alternative settings (our reimplementation reproduces the logged gate on all 300 queries).
 Removing any single check, or moving the percentage cap between 2 and 100, leaves accuracy at \fqFullFourAcc\% and
 changes only escalation and cost; a cap of 1.0 costs one correct answer. No setting raises static-flag precision above
-50\%. A sweep of the $V_\mathrm{evid}$ grounding threshold, tolerance and exempt-constant set is provided as
-\texttt{revision/experiments/v\_evid\_ablation.py}.
-% TODO(author): run v_evid_ablation.py (needs Hugging Face access, no API key) and add one sentence with its result.
+50\%. Sweeping $V_\mathrm{evid}$ itself over \evidSettings\ settings (grounding threshold 0.5--1.0, numeric
+tolerance 0.1--1\%, and three exempt-constant sets) also leaves accuracy at \evidAcc\%; static-flag precision ranges
+from \evidPrecMin\% to \evidPrecMax\% and escalation from \evidEscMin\% to \evidEscMax\%. The rebuilt contexts reproduce the
+logged $V_\mathrm{evid}$ result on \evidRep\ of \evidRepOf\ runnable programs.
 
 \begin{table}[t]\centering\small
 \caption{Static-check ablation on FinQA ($n=300$). Recall is over errors in runnable programs.}\label{tab:ablation}
@@ -148,7 +149,9 @@ replaying its decisions. At FinCop's escalation rates, random escalation would r
 72.1\% (10.3\%) in expectation, against \routerFinCopThree\% and 73.3\% for FinCop's gates (no Tier~1 in either). An
 oracle that escalates only the queries the frontier model fixes reaches \routerOracleAcc\% at \routerOracleEsc\%
 escalation. \texttt{revision/experiments/router\_baselines.py} adds RouteLLM's BERT router and a FrugalGPT-style
-self-confidence scorer, both calibrated on the dev split to the same escalation rates.
+self-confidence scorer. For each, the threshold is the dev-split score quantile that escalates the same share of
+queries as FinCop does on test, and is then applied unchanged to the test split. The realised test escalation rate
+is reported alongside accuracy, because a router's rate can drift between splits.
 % TODO(author): run with --routellm (local model, no API key) and --selfconf (API), then report both here.
 
 % ===== New subsection (checklist item 4, M5): FinanceBench =====

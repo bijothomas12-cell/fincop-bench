@@ -40,7 +40,7 @@ Items marked **Fixed in revision/** have replacement text or code ready.
 | Script | Needs | Fills |
 | --- | --- | --- |
 | `revision/experiments/v_evid_ablation.py` | Hugging Face access only | One sentence in the ablation paragraph |
-| `revision/experiments/router_baselines.py --routellm` | `pip install "routellm[serve,eval]"`; local model, no API key | Router subsection |
+| `revision/experiments/router_baselines.py --routellm` | `pip install routellm`; local model, no API key | Router subsection |
 | `revision/experiments/router_baselines.py --selfconf` | API key, about 400 short Haiku calls | Router subsection |
 | `revision/experiments/financebench_multifiling.py` | API key, FinanceBench PDFs; about 150 × 2 conditions × 2 models | FinanceBench subsection |
 | `revision/build_audit_chain_v2.py` with `FINCOP_AUDIT_HMAC_KEY` set | Your signing key | Signed release log |
