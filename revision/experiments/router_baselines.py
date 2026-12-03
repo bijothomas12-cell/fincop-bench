@@ -109,7 +109,7 @@ if args.routellm:
         _, thr = escalate_top(s_dev, rate=np.mean((dev.pass_4d_h == 0) if "4D" in label else (dev.exec_only_h == 0)))
         e_r, _ = escalate_top(s_test, threshold=thr)
         rows.append(summary(f"RouteLLM-BERT, dev-calibrated to {label}", test, e_r, ref))
-    pd.DataFrame({"qid": test.qid, "routellm_bert": s_test}).to_csv(OUT / "router_scores_routellm.csv", index=False)
+    pd.DataFrame({"qid": test.qid, "routellm_bert": s_test}).to_csv(OUT / "router_scores_routellm.csv", index=False, lineterminator="\n")
 
 if args.selfconf:
     sys.path.insert(0, str(Path(__file__).parent))
@@ -140,9 +140,9 @@ if args.selfconf:
         r = summary(f"Self-confidence (FrugalGPT-style), dev-calibrated to {label}", test, e_s, ref)
         r["cost_per_1k_logged"] += cc_test.mean() * 1000  # scorer calls are not free
         rows.append(r)
-    pd.DataFrame({"qid": test.qid, "selfconf": c_test, "scorer_cost": cc_test}).to_csv(OUT / "router_scores_selfconf.csv", index=False)
+    pd.DataFrame({"qid": test.qid, "selfconf": c_test, "scorer_cost": cc_test}).to_csv(OUT / "router_scores_selfconf.csv", index=False, lineterminator="\n")
 
 t = pd.DataFrame(rows)
-t.to_csv(OUT / "router_baselines.csv", index=False)
+t.to_csv(OUT / "router_baselines.csv", index=False, lineterminator="\n")
 pd.set_option("display.width", 200)
 print(t.round(3).to_string(index=False))

@@ -197,7 +197,7 @@ def a1_noninferiority(fq, cv):
                 r["diff"] *= 100; r["lo90"] *= 100; r["hi90"] *= 100
                 rows.append(r)
     t = pd.DataFrame(rows)
-    t.to_csv(OUT / "a1_noninferiority.csv", index=False)
+    t.to_csv(OUT / "a1_noninferiority.csv", index=False, lineterminator="\n")
 
     lines = [r"\begin{tabular}{llrrrrrr}", r"\toprule",
              r"Dataset & Configuration vs.\ reference & Acc. & $\Delta$ (pp) & 90\% CI (pp) & TOST $\pm$2 & TOST $\pm$3 & TOST $\pm$5 \\",
@@ -207,7 +207,7 @@ def a1_noninferiority(fq, cv):
         lines.append(f"{r.dataset} & {r.config} vs.\\ {ref_short} & {r.acc:.1f} & {r.diff:+.2f} & "
                      f"[{r.lo90:+.2f}, {r.hi90:+.2f}] & {fmt_p(r.tost_2pp)} & {fmt_p(r.tost_3pp)} & {fmt_p(r.tost_5pp)} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
-    (OUT / "a1_noninferiority.tex").write_text("\n".join(lines) + "\n")
+    (OUT / "a1_noninferiority.tex").write_text("\n".join(lines) + "\n", newline="\n")
     return t
 
 
@@ -237,7 +237,7 @@ def a2_traps(adv):
                      "all_flags": n_all, "all_tp": tp_all, "all_precision": p_all,
                      "errors_missed": int((g.wrong & ~g.flag).sum())})
     t = pd.DataFrame(rows)
-    t.to_csv(OUT / "a2_per_trap.csv", index=False)
+    t.to_csv(OUT / "a2_per_trap.csv", index=False, lineterminator="\n")
     lines = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
              r"Trap (5 fixed questions $\times$ 10 calls) & SLM correct & Runtime flags (TP) & Static flags (TP/FP) & Static prec.\ (\%) & All-flag prec.\ (\%) & Errors missed \\",
              r"\midrule"]
@@ -248,7 +248,7 @@ def a2_traps(adv):
         lines.append(f"{trap} & {r.slm_correct}/{r.calls} & {r.runtime_flags} ({r.runtime_tp}) & "
                      f"{r.static_flags} ({r.static_tp}/{r.static_fp}) & {sp} & {ap} & {r.errors_missed} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
-    (OUT / "a2_per_trap.tex").write_text("\n".join(lines) + "\n")
+    (OUT / "a2_per_trap.tex").write_text("\n".join(lines) + "\n", newline="\n")
     return t
 
 
@@ -274,26 +274,26 @@ def a3_tiers(fq, cv):
                              "haiku_cost_per_1k_logged": p["cost_h"][m].sum() / len(df) * 1000,
                              "sonnet_cost_per_1k_logged": p["cost_s"][m].sum() / len(df) * 1000})
     t = pd.DataFrame(rows)
-    t.to_csv(OUT / "a3_per_tier.csv", index=False)
+    t.to_csv(OUT / "a3_per_tier.csv", index=False, lineterminator="\n")
     tl = [r"\begin{tabular}{llrrrr}", r"\toprule",
           r"Dataset & Policy / tier & Queries & Correct & Haiku \$/1k & Sonnet \$/1k \\", r"\midrule"]
     for r in t.itertuples():
         tl.append(f"{r.dataset} & {r.config} / {r.tier.replace('_', ' ')} & {r.queries} & {r.correct} & "
                   f"{r.haiku_cost_per_1k_logged:.2f} & {r.sonnet_cost_per_1k_logged:.2f} \\\\")
-    (OUT / "a3_per_tier.tex").write_text("\n".join(tl + [r"\bottomrule", r"\end{tabular}"]) + "\n")
+    (OUT / "a3_per_tier.tex").write_text("\n".join(tl + [r"\bottomrule", r"\end{tabular}"]) + "\n", newline="\n")
 
     # Row 5 vs Row 6b: they differ only on Tier-1 boolean queries
     p5, p6 = policy(fq, "pass_4d_h", tier1=False), policy(fq, "pass_4d_h")
     diff = np.where(np.array(p5["tier"]) != np.array(p6["tier"]))[0]
     detail = fq.iloc[diff][["qid", "question", "acc_h_dir", "acc_h_sbx", "acc_s_hyb", "pass_4d_h",
                             "cost_h_dir", "cost_h_sbx", "cost_s_hyb"]]
-    detail.to_csv(OUT / "a3_row5_vs_row6b.csv", index=False)
+    detail.to_csv(OUT / "a3_row5_vs_row6b.csv", index=False, lineterminator="\n")
     note = (f"Row 5 and Row 6b differ on {len(diff)} of {len(fq)} queries (the Tier-1 boolean ones). "
             f"Accuracy {p5['acc'].sum():.0f} vs {p6['acc'].sum():.0f}; "
             f"cost/1k (logged) {cost_per_1k(p5,'logged'):.4f} vs {cost_per_1k(p6,'logged'):.4f}; "
             f"escalation {p5['esc'].mean()*100:.2f}% vs {p6['esc'].mean()*100:.2f}%. "
             "The difference is below the 2-decimal rounding in Table II.")
-    (OUT / "a3_row5_vs_row6b.txt").write_text(note + "\n")
+    (OUT / "a3_row5_vs_row6b.txt").write_text(note + "\n", newline="\n")
     return t, note
 
 
@@ -351,7 +351,7 @@ def a4_ablation(fq, cv):
                          "cost_per_1k_logged": cost_per_1k(p, "logged"),
                          "cost_per_1k_paper_rates": cost_per_1k(p, "paper_4_5_rates")})
     t = pd.DataFrame(rows)
-    t.to_csv(OUT / "a4_static_check_ablation.csv", index=False)
+    t.to_csv(OUT / "a4_static_check_ablation.csv", index=False, lineterminator="\n")
     lines = [r"\begin{tabular}{lrrrrr}", r"\toprule",
              r"Variant (FinQA, $n=300$) & Static flags & Prec.\ (\%) & Recall (\%) & Acc.\ (\%) & Esc.\ (\%) \\",
              r"\midrule"]
@@ -361,7 +361,7 @@ def a4_ablation(fq, cv):
         lines.append(f"{variant} & {r.static_flags} & {pr} & "
                      f"{r.static_recall_runnable_errors:.1f} & {r.accuracy_pct:.1f} & {r.escalation_pct:.1f} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
-    (OUT / "a4_static_check_ablation.tex").write_text("\n".join(lines) + "\n")
+    (OUT / "a4_static_check_ablation.tex").write_text("\n".join(lines) + "\n", newline="\n")
     return t, checks
 
 
@@ -390,9 +390,9 @@ def a5_materiality(fq, dev, cv):
             r["mcnemar_p"] = stats.binomtest(min(w, l), w + l).pvalue if w + l else 1.0
         rows.append(r)
         df_hits = df.loc[exp & ~cur, ["qid", "question"]]
-        df_hits.to_csv(OUT / f"a5_new_hits_{ds.replace(' ', '_').lower()}.csv", index=False)
+        df_hits.to_csv(OUT / f"a5_new_hits_{ds.replace(' ', '_').lower()}.csv", index=False, lineterminator="\n")
     t = pd.DataFrame(rows)
-    t.to_csv(OUT / "a5_materiality_coverage.csv", index=False)
+    t.to_csv(OUT / "a5_materiality_coverage.csv", index=False, lineterminator="\n")
     return t
 
 
@@ -423,14 +423,14 @@ def a6_costs(fq, cv):
                 r[f"saving_pct_{sch}"] = (1 - c / cr) * 100
             rows.append(r)
     t = pd.DataFrame(rows)
-    t.to_csv(OUT / "a6_costs_two_schedules.csv", index=False)
+    t.to_csv(OUT / "a6_costs_two_schedules.csv", index=False, lineterminator="\n")
     cl = [r"\begin{tabular}{llrrrrrr}", r"\toprule",
           r"Dataset & Configuration & Acc.\ (\%) & Esc.\ (\%) & \$/1k (logged) & Saving (\%) & \$/1k (rescaled) & Saving (\%) \\",
           r"\midrule"]
     for r in t.itertuples():
         cl.append(f"{r.dataset} & {r.config} & {r.acc_pct:.1f} & {r.esc_pct:.1f} & {r.cost_1k_logged:.2f} & "
                   f"{r.saving_pct_logged:.1f} & {r.cost_1k_paper_4_5_rates:.2f} & {r.saving_pct_paper_4_5_rates:.1f} \\\\")
-    (OUT / "a6_costs.tex").write_text("\n".join(cl + [r"\bottomrule", r"\end{tabular}"]) + "\n")
+    (OUT / "a6_costs.tex").write_text("\n".join(cl + [r"\bottomrule", r"\end{tabular}"]) + "\n", newline="\n")
     return t
 
 
@@ -465,7 +465,7 @@ def a7_consistency(fq, cv, a1, a6):
          round(a6[(a6.dataset == "FinQA") & (a6.config == "6a Exec-Only")].saving_pct_paper_4_5_rates.iloc[0], 1)),
     ]
     t = pd.DataFrame(rows, columns=["dataset", "quantity", "paper", "repository"])
-    t.to_csv(OUT / "a7_paper_vs_repo.csv", index=False)
+    t.to_csv(OUT / "a7_paper_vs_repo.csv", index=False, lineterminator="\n")
     return t
 
 
@@ -481,7 +481,7 @@ def a8_mutation_table():
         lines.append(f"{name} & {r.n} & {ev} & {un} & {se} & {an} " + ROW_END)
     head = [r"\begin{tabular}{lrrrrr}", r"\toprule",
             r"Mutation & $n$ & $V_\mathrm{evid}$ & $V_\mathrm{unit}$ & $V_\mathrm{sem}$ & Any static \\", r"\midrule"]
-    (OUT / "a8_mutation.tex").write_text("\n".join(head + lines + [r"\bottomrule", r"\end{tabular}"]) + "\n")
+    (OUT / "a8_mutation.tex").write_text("\n".join(head + lines + [r"\bottomrule", r"\end{tabular}"]) + "\n", newline="\n")
     return mu
 
 

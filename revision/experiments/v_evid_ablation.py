@@ -86,7 +86,7 @@ def main():
                      "static_recall": tp / max(int((ex & ~ok).sum()), 1) * 100,
                      "escalation_pct": e.mean() * 100, "accuracy_pct": acc.mean() * 100})
     t = pd.DataFrame(rows)
-    t.to_csv(OUT / "a4b_v_evid_ablation.csv", index=False)
+    t.to_csv(OUT / "a4b_v_evid_ablation.csv", index=False, lineterminator="\n")
     print(t.round(2).to_string(index=False))
 
 

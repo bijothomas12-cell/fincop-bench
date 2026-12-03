@@ -65,7 +65,7 @@ def test_detects_edit(tmp_path):
     log, anchor = _chain(tmp_path, s)
     lines = log.read_text().splitlines()
     lines[2] = lines[2].replace("result = 2", "result = 3")
-    log.write_text("\n".join(lines) + "\n")
+    log.write_text("\n".join(lines) + "\n", newline="\n")
     assert not verify_chain(str(log), s, str(anchor))["ok"]
 
 

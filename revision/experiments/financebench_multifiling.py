@@ -157,10 +157,10 @@ def main():
                 "exec_only_h": int(h["flags"]["V_exec"]), "pass_4d_h": int(all(h["flags"].values())),
             })
         if (qi + 1) % 10 == 0:
-            pd.DataFrame(rows).to_csv(out / "financebench_rows.csv", index=False)
+            pd.DataFrame(rows).to_csv(out / "financebench_rows.csv", index=False, lineterminator="\n")
             print(f"  {qi + 1}/{len(qs)}")
     df = pd.DataFrame(rows)
-    df.to_csv(out / "financebench_rows.csv", index=False)
+    df.to_csv(out / "financebench_rows.csv", index=False, lineterminator="\n")
     chain.anchor(str(out / "audit_v2.anchor.json"))
 
     summ = []
@@ -173,7 +173,7 @@ def main():
             summ.append({"mode": mode, "config": name, "n": len(g), "acc_pct": np.mean(a) * 100,
                          "cost_per_1k": np.mean(c) * 1000, "escalation_pct": float(esc) * 100,
                          "recall_doc@5": g["recall_doc@5"].mean() * 100, "recall_page@5": g["recall_page@5"].mean() * 100})
-    pd.DataFrame(summ).to_csv(out / "financebench_summary.csv", index=False)
+    pd.DataFrame(summ).to_csv(out / "financebench_summary.csv", index=False, lineterminator="\n")
     print(pd.DataFrame(summ).round(2).to_string(index=False))
 
 
