@@ -489,6 +489,42 @@ def a9_dev_tuning(dev):
     return t
 
 
+# ====================================================================== A10
+def a10_routellm(fq):
+    """RouteLLM-BERT vs FinCop on the same queries (needs revision/out/router_scores_routellm.csv).
+
+    router_baselines.py escalates the top-k test scores (threshold set on dev); the realised k is
+    read back from router_baselines.csv so this paired comparison uses exactly the same queries."""
+    from sklearn.metrics import roc_auc_score
+    sc_path, rb_path = OUT / "router_scores_routellm.csv", OUT / "router_baselines.csv"
+    if not sc_path.exists() or not rb_path.exists():
+        return None
+    sc, rb = pd.read_csv(sc_path), pd.read_csv(rb_path)
+    if list(sc.qid) != list(fq.qid):
+        raise SystemExit("router_scores_routellm.csv does not match the FinQA test order")
+    order = np.argsort(-sc.routellm_bert.values, kind="stable")
+    wrong = (fq.acc_h_sbx == 0).values
+    rows = []
+    for label, gate in (("exec-only", "exec_only_h"), ("full 4D", "pass_4d_h")):
+        row = rb[rb.router.str.startswith("RouteLLM") & rb.router.str.contains(label, regex=False)]
+        if row.empty:
+            continue
+        k = int(round(row.escalation_pct.iloc[0] / 100 * len(fq)))
+        e = np.zeros(len(fq), bool); e[order[:k]] = True
+        fin_e = (fq[gate] == 0).values
+        r = np.where(e, fq.acc_s_hyb, fq.acc_h_sbx); f = np.where(fin_e, fq.acc_s_hyb, fq.acc_h_sbx)
+        b, c = int(((f == 1) & (r == 0)).sum()), int(((f == 0) & (r == 1)).sum())
+        rows.append({"operating_point": label, "fincop_escalated": int(fin_e.sum()),
+                     "fincop_escalated_errors": int((fin_e & wrong).sum()), "fincop_correct": int(f.sum()),
+                     "routellm_escalated": k, "routellm_escalated_errors": int((e & wrong).sum()),
+                     "routellm_correct": int(r.sum()), "fincop_wins": b, "routellm_wins": c,
+                     "mcnemar_p": stats.binomtest(min(b, c), b + c).pvalue if b + c else 1.0,
+                     "auroc_routellm_vs_haiku_error": roc_auc_score(wrong.astype(int), sc.routellm_bert)})
+    t = pd.DataFrame(rows)
+    t.to_csv(OUT / "a10_routellm_vs_fincop.csv", index=False, lineterminator="\n")
+    return t
+
+
 # ======================================================================= A8
 def a8_mutation_table():
     mu = pd.read_csv(ROOT / "mutation_summary.csv")
@@ -523,6 +559,9 @@ def main():
     print("\n== A7 paper vs repository\n", a7_consistency(fq, cv, a1, a6).to_string(index=False))
     a8_mutation_table()
     print("\n== A9 dev tuning\n", a9_dev_tuning(dev).round(2).to_string(index=False))
+    a10 = a10_routellm(fq)
+    if a10 is not None:
+        print("\n== A10 RouteLLM vs FinCop (paired)\n", a10.round(3).to_string(index=False))
 
 
 if __name__ == "__main__":

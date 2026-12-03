@@ -148,11 +148,18 @@ Because every logged FinQA query has both the small-model and the frontier outco
 replaying its decisions. At FinCop's escalation rates, random escalation would reach \routerRandomThree\% (3.0\%) and
 72.1\% (10.3\%) in expectation, against \routerFinCopThree\% and 73.3\% for FinCop's gates (no Tier~1 in either). An
 oracle that escalates only the queries the frontier model fixes reaches \routerOracleAcc\% at \routerOracleEsc\%
-escalation. \texttt{revision/experiments/router\_baselines.py} adds RouteLLM's BERT router and a FrugalGPT-style
-self-confidence scorer. For each, the threshold is the dev-split score quantile that escalates the same share of
-queries as FinCop does on test, and is then applied unchanged to the test split. The realised test escalation rate
-is reported alongside accuracy, because a router's rate can drift between splits.
-% TODO(author): run with --routellm (local model, no API key) and --selfconf (API), then report both here.
+escalation.
+
+We also compare RouteLLM's BERT router (checkpoint \texttt{routellm/bert\_gpt4\_augmented}), trained on Chatbot Arena
+preferences. Its threshold is the dev-split score quantile that escalates the same share of queries as FinCop does on
+test, applied unchanged to the test split. RouteLLM's score barely predicts \SLMname's errors (AUROC \rlAuroc), and its
+realised escalation fell slightly below the target. At the lower operating point it escalated \rlLowK\ queries
+(\rlLowEsc\%), \rlLowErr\ of them small-model errors, and reached \rlLowAcc\%; FinCop's crash gate escalated
+\rlLowFinK, all \rlLowFinErr\ of them errors. At the higher point RouteLLM escalated \rlHighK\ (\rlHighErr\ errors)
+and reached \rlHighAcc\%, against \rlHighFinK\ (\rlHighFinErr\ errors) for full validation. Neither difference from
+FinCop is significant (paired McNemar $p=\rlLowP$ and \rlHighP), but a general-purpose preference router trained on
+chat data transfers poorly to financial PoT errors, whereas a runtime crash is a direct error signal.
+% TODO(author): run router_baselines.py --selfconf (API key) and add the self-confidence result here.
 
 % ===== New subsection (checklist item 4, M5): FinanceBench =====
 \subsection{Multi-Filing Retrieval on FinanceBench}\label{sec:financebench}
