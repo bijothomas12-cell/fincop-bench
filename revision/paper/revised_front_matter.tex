@@ -37,7 +37,8 @@ evaluation and of unsigned hash chains.
 \begin{itemize}
   \item \textbf{Execution-gated escalation.} A cascade that escalates crashed PoT programs ($V_\mathrm{exec}=0$) to a
   frontier model. On FinQA it matches always-frontier accuracy within $\pm$3~pp at \fqExecOnlySave\% lower logged cost,
-  and beats random escalation at the same rate (\routerFinCopThree\% vs.\ \routerRandomThree\% expected, both without Tier~1). An oracle router reaches
+  and beats random escalation at the same rate (\routerFinCopThree\% vs.\ \routerRandomThree\% expected, both without Tier~1). Neither a chat-preference router (RouteLLM, AUROC \rlAuroc) nor the small model's own stated confidence
+  (AUROC \scAuroc\ on runnable programs) is a better escalation signal. An oracle router reaches
   \routerOracleAcc\% while escalating only \routerOracleEsc\% of queries, which bounds the headroom for better signals.
   \item \textbf{A disaggregated evaluation of static program checks.} Three AST checks evaluated separately on natural
   errors, a five-trap adversarial suite and a mutation suite. They are reliable guards against scale, missing-division

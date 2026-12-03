@@ -59,24 +59,8 @@ def replay(df, escalate):
     return acc, cost
 
 
-def escalate_top(scores, rate=None, threshold=None, tie_frac=1.0, seed=42):
-    """Escalate queries whose 'needs frontier' score is highest.
-
-    Calibration (rate given): threshold = k-th highest score; tie_frac = share of the queries tied
-    at the threshold that must be escalated to hit exactly k. Application (threshold given): escalate
-    every score above the threshold and a seeded random tie_frac of those equal to it. Without this,
-    a scorer with few distinct values (e.g. self-reported confidence) escalates every tied query."""
-    s = np.asarray(scores, float)
-    if threshold is None:
-        k = int(round(rate * len(s)))
-        if k == 0:
-            return np.zeros(len(s), bool), (np.inf, 0.0)
-        threshold = np.sort(s)[::-1][k - 1]
-        above, tied = int((s > threshold).sum()), int((s == threshold).sum())
-        tie_frac = (k - above) / tied
-    tied_mask = s == threshold
-    pick = np.random.default_rng(seed).random(len(s)) < tie_frac
-    return (s > threshold) | (tied_mask & pick), (threshold, tie_frac)
+sys.path.insert(0, str(Path(__file__).parent))
+from routing import escalate_top, parse_confidence, selfconf_scores  # noqa: E402
 
 
 def summary(name, df, e, ref_acc):
@@ -164,14 +148,7 @@ if args.selfconf:
         sc = pd.DataFrame(recs)
         sc.to_csv(cache, index=False, lineterminator="\n")
 
-    def parse(raw):
-        """Confidence in [0, 1]; crashed programs and unparseable replies get NaN (handled below)."""
-        if raw == "CRASHED":
-            return -1.0  # crashed programs are escalated first, as in FinCop
-        m = re.search(r"(?<![\d.])(?:0?\.\d+|1(?:\.0+)?|0)(?![\d.])", str(raw))
-        return float(m.group()) if m else np.nan
-
-    sc["conf"] = sc.raw.map(parse)
+    sc["conf"] = sc.raw.map(parse_confidence)
     bad = sc.conf.isna()
     print(f"Self-confidence replies: {len(sc)}; unparseable {int(bad.sum())}; distinct values "
           f"{sc.conf[~bad & (sc.conf >= 0)].nunique()}")
@@ -182,10 +159,7 @@ if args.selfconf:
             print(sc.loc[bad, "stop_reason"].value_counts().to_string())
         sys.exit(f"{int(bad.sum())} of {int(scored.sum())} replies have no readable confidence, so no self-confidence "
                  f"rows are reported. Delete {cache.name} and rerun after fixing the cause.")
-    sc.loc[bad, "conf"] = 0.5  # neutral; at most 5% of replies, reported above
-    c_dev = sc[sc.split == "dev"].set_index("qid").loc[dev.qid, "conf"].values
-    test_sc = sc[sc.split == "test"].set_index("qid").loc[test.qid]
-    c_test, cc_test = test_sc.conf.values, test_sc.scorer_cost.values
+    c_dev, c_test, cc_test, _ = selfconf_scores(sc.drop(columns="conf"), dev.qid, test.qid)
     for label, e in fincop_rates.items():
         _, (thr, tf) = escalate_top(-c_dev, rate=e.mean())   # low confidence = escalate
         e_s, _ = escalate_top(-c_test, threshold=thr, tie_frac=tf)

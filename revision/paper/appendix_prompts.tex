@@ -36,6 +36,22 @@ Context:
 
 Question: {question}
 \end{verbatim}}
+\paragraph{Self-confidence baseline (Section~\ref{sec:routers}).}
+{\scriptsize\begin{verbatim}
+Context:
+{context}
+
+Question: {question}
+
+Candidate program:
+```python
+{program}
+```
+Candidate answer: {answer}
+
+How likely is the candidate answer to be exactly correct?
+Reply with ONLY a number between 0 and 1.
+\end{verbatim}}
 \noindent (Line breaks inside sentences are added here for width; the prompts send each sentence, and the Tier~1
 instruction with its question, on one line.) The program is taken from the first \texttt{```python} block and executed with \texttt{python -I} in a child
 process with a 2-second timeout and a restricted set of built-ins (\texttt{abs}, \texttt{round}, \texttt{min},

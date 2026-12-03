@@ -160,7 +160,19 @@ realised escalation fell slightly below the target. At the lower operating point
 and reached \rlHighAcc\%, against \rlHighFinK\ (\rlHighFinErr\ errors) for full validation. Neither difference from
 FinCop is significant (paired McNemar $p=\rlLowP$ and \rlHighP), but a general-purpose preference router trained on
 chat data transfers poorly to financial PoT errors, whereas a runtime crash is a direct error signal.
-% TODO(author): run router_baselines.py --selfconf (API key) and add the self-confidence result here.
+
+Finally, a FrugalGPT-style scorer asks \SLMname\ how likely its own answer is to be correct (prompt in
+Appendix~\ref{app:prompts}); crashed programs receive the lowest score, so they are escalated first, as in FinCop.
+Of the 387 scored replies (one per non-crashed dev and test program), \scUnread\ gave no readable number,
+mostly because the model used its 512-token output budget on reasoning before answering; these were scored
+neutrally (0.5). On the 291 runnable test
+programs the stated confidence carries no information about errors (AUROC \scAuroc) and is underconfident (mean
+\scMeanConf\% against \scAccRun\% actual accuracy; five-bin expected calibration error \scEce). At the lower operating
+point it escalated \scLowK\ queries, all of them crashed programs, i.e.\ a subset of FinCop's gate, reaching
+\scLowAcc\%. At the higher point it escalated \scHighK\ (\scHighEsc\%): the \scHighCrash\ crashes plus \scHighRun\
+runnable programs, of which \scHighRunErr\ were wrong, no better than the \scRunErrRate\% base error rate, and reached
+\scHighAcc\% (paired McNemar against FinCop $p=\scHighP$). Each query also needs an extra model call. Neither a
+chat-preference router nor the model's own confidence improves on the crash signal.
 
 % ===== New subsection (checklist item 4, M5): FinanceBench =====
 \subsection{Multi-Filing Retrieval on FinanceBench}\label{sec:financebench}

@@ -525,6 +525,50 @@ def a10_routellm(fq):
     return t
 
 
+# ====================================================================== A11
+def a11_selfconf(fq, dev):
+    """Self-confidence router vs FinCop on the same queries, plus how well the confidence predicts
+    and is calibrated to small-model errors on runnable programs (crashes are trivially errors)."""
+    from sklearn.metrics import roc_auc_score
+    sys.path.insert(0, str(ROOT / "revision" / "experiments"))
+    from routing import escalate_top, selfconf_scores
+    cache = OUT / "router_scores_selfconf.csv"
+    if not cache.exists():
+        return None, None
+    sc = pd.read_csv(cache, keep_default_na=False)
+    if "raw" not in sc.columns:
+        return None, None
+    c_dev, c_test, _, n_bad = selfconf_scores(sc, dev.qid, fq.qid)
+    wrong = (fq.acc_h_sbx == 0).values
+    runnable = (fq.exec_only_h == 1).values
+    rows = []
+    for label, gate in (("exec-only", "exec_only_h"), ("full 4D", "pass_4d_h")):
+        fin_e = (fq[gate] == 0).values
+        _, (thr, tf) = escalate_top(-c_dev, rate=fin_e.mean())
+        e, _ = escalate_top(-c_test, threshold=thr, tie_frac=tf)
+        r = np.where(e, fq.acc_s_hyb, fq.acc_h_sbx); f = np.where(fin_e, fq.acc_s_hyb, fq.acc_h_sbx)
+        b, c = int(((f == 1) & (r == 0)).sum()), int(((f == 0) & (r == 1)).sum())
+        rows.append({"operating_point": label, "fincop_escalated": int(fin_e.sum()),
+                     "fincop_escalated_errors": int((fin_e & wrong).sum()), "fincop_correct": int(f.sum()),
+                     "selfconf_escalated": int(e.sum()), "selfconf_escalated_errors": int((e & wrong).sum()),
+                     "selfconf_correct": int(r.sum()), "selfconf_escalated_crashed": int((e & ~runnable).sum()),
+                     "selfconf_escalated_runnable": int((e & runnable).sum()),
+                     "selfconf_escalated_runnable_errors": int((e & runnable & wrong).sum()),
+                     "fincop_wins": b, "selfconf_wins": c,
+                     "mcnemar_p": stats.binomtest(min(b, c), b + c).pvalue if b + c else 1.0})
+    t = pd.DataFrame(rows)
+    conf_r, wrong_r = c_test[runnable], wrong[runnable]
+    bins = np.clip((conf_r * 5).astype(int), 0, 4)
+    ece = sum(abs(conf_r[bins == k].mean() - (1 - wrong_r[bins == k]).mean()) * (bins == k).mean()
+              for k in range(5) if (bins == k).any())
+    cal = {"runnable_programs": int(runnable.sum()), "unreadable_replies_all_splits": n_bad,
+           "auroc_low_conf_vs_error": roc_auc_score(wrong_r.astype(int), -conf_r),
+           "mean_confidence": conf_r.mean(), "actual_accuracy": 1 - wrong_r.mean(), "ece_5bin": ece}
+    t.to_csv(OUT / "a11_selfconf_vs_fincop.csv", index=False, lineterminator="\n")
+    pd.DataFrame([cal]).to_csv(OUT / "a11_selfconf_calibration.csv", index=False, lineterminator="\n")
+    return t, cal
+
+
 # ======================================================================= A8
 def a8_mutation_table():
     mu = pd.read_csv(ROOT / "mutation_summary.csv")
@@ -562,6 +606,10 @@ def main():
     a10 = a10_routellm(fq)
     if a10 is not None:
         print("\n== A10 RouteLLM vs FinCop (paired)\n", a10.round(3).to_string(index=False))
+    a11, cal = a11_selfconf(fq, dev)
+    if a11 is not None:
+        print("\n== A11 self-confidence vs FinCop (paired)\n", a11.round(3).to_string(index=False))
+        print("   calibration on runnable test programs:", {k: round(v, 3) for k, v in cal.items()})
 
 
 if __name__ == "__main__":

@@ -1,0 +1,3 @@
+operating_point,fincop_escalated,fincop_escalated_errors,fincop_correct,selfconf_escalated,selfconf_escalated_errors,selfconf_correct,selfconf_escalated_crashed,selfconf_escalated_runnable,selfconf_escalated_runnable_errors,fincop_wins,selfconf_wins,mcnemar_p
+exec-only,9,9,220,6,6,219,6,0,0,1,0,1.0
+full 4D,31,16,220,21,12,221,9,12,3,1,2,1.0
