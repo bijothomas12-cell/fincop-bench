@@ -59,13 +59,24 @@ def replay(df, escalate):
     return acc, cost
 
 
-def escalate_top(scores, rate=None, threshold=None):
-    """Escalate queries whose 'needs frontier' score is highest."""
+def escalate_top(scores, rate=None, threshold=None, tie_frac=1.0, seed=42):
+    """Escalate queries whose 'needs frontier' score is highest.
+
+    Calibration (rate given): threshold = k-th highest score; tie_frac = share of the queries tied
+    at the threshold that must be escalated to hit exactly k. Application (threshold given): escalate
+    every score above the threshold and a seeded random tie_frac of those equal to it. Without this,
+    a scorer with few distinct values (e.g. self-reported confidence) escalates every tied query."""
     s = np.asarray(scores, float)
     if threshold is None:
         k = int(round(rate * len(s)))
-        threshold = np.inf if k == 0 else np.sort(s)[::-1][k - 1]
-    return s >= threshold, threshold
+        if k == 0:
+            return np.zeros(len(s), bool), (np.inf, 0.0)
+        threshold = np.sort(s)[::-1][k - 1]
+        above, tied = int((s > threshold).sum()), int((s == threshold).sum())
+        tie_frac = (k - above) / tied
+    tied_mask = s == threshold
+    pick = np.random.default_rng(seed).random(len(s)) < tie_frac
+    return (s > threshold) | (tied_mask & pick), (threshold, tie_frac)
 
 
 def summary(name, df, e, ref_acc):
@@ -117,40 +128,58 @@ if args.routellm:
     for label, e in fincop_rates.items():
         # Equal-spend comparison: the threshold is the dev-score quantile that escalates FinCop's
         # test escalation rate (an operating point, not test labels); then applied unchanged to test.
-        _, thr = escalate_top(s_dev, rate=e.mean())
-        e_r, _ = escalate_top(s_test, threshold=thr)
+        _, (thr, tf) = escalate_top(s_dev, rate=e.mean())
+        e_r, _ = escalate_top(s_test, threshold=thr, tie_frac=tf)
         rows.append(summary(f"RouteLLM-BERT, threshold set on dev for {label}", test, e_r, ref))
     pd.DataFrame({"qid": test.qid, "routellm_bert": s_test}).to_csv(OUT / "router_scores_routellm.csv", index=False, lineterminator="\n")
 
 if args.selfconf:
     sys.path.insert(0, str(Path(__file__).parent))
     import re
-    from common import CONFIDENCE_PROMPT, call, client, models  # noqa: E402
-    slm, _ = models()
-    cl = client()
-    # Context text was not logged in the v2 CSVs; rebuild it (needs Hugging Face access)
-    from contexts import finqa_contexts  # noqa: E402
-    ctx_dev, ctx_test = finqa_contexts(dev, test)
+    cache = OUT / "router_scores_selfconf.csv"
+    if cache.exists() and {"split", "raw"} <= set(pd.read_csv(cache, nrows=1).columns):
+        sc = pd.read_csv(cache, keep_default_na=False)
+        print(f"Using cached self-confidence scores from {cache.name} (delete it to re-query the API)")
+    else:
+        from common import CONFIDENCE_PROMPT, call, client, models  # noqa: E402
+        from contexts import finqa_contexts  # noqa: E402  (needs Hugging Face access)
+        slm, _ = models()
+        cl = client()
+        ctx_dev, ctx_test = finqa_contexts(dev, test)
+        recs = []
+        for split, df, ctxs in (("dev", dev, ctx_dev), ("test", test, ctx_test)):
+            for r, ctx in zip(df.itertuples(), ctxs):
+                if not isinstance(r.code_h, str) or r.exec_only_h == 0:
+                    recs.append({"split": split, "qid": r.qid, "raw": "CRASHED", "scorer_cost": 0.0})
+                    continue
+                res = call(cl, slm, CONFIDENCE_PROMPT.format(context=ctx, question=r.question, program=r.code_h,
+                                                             answer=r.pred_h_sbx), 16)
+                recs.append({"split": split, "qid": r.qid, "raw": res["text"].strip(), "scorer_cost": res["cost"]})
+        sc = pd.DataFrame(recs)
+        sc.to_csv(cache, index=False, lineterminator="\n")
 
-    def conf(df, ctxs):
-        sc, co = [], []
-        for r, ctx in zip(df.itertuples(), ctxs):
-            if not isinstance(r.code_h, str) or r.exec_only_h == 0:
-                sc.append(0.0); co.append(0.0); continue  # crashed programs: escalate first
-            res = call(cl, slm, CONFIDENCE_PROMPT.format(context=ctx, question=r.question, program=r.code_h,
-                                                         answer=r.pred_h_sbx), 8)
-            m = re.search(r"[01](?:\.\d+)?", res["text"])
-            sc.append(float(m.group()) if m else 0.0); co.append(res["cost"])
-        return np.array(sc), np.array(co)
-    c_dev, _ = conf(dev, ctx_dev)
-    c_test, cc_test = conf(test, ctx_test)
+    def parse(raw):
+        """Confidence in [0, 1]; crashed programs and unparseable replies get NaN (handled below)."""
+        if raw == "CRASHED":
+            return -1.0  # crashed programs are escalated first, as in FinCop
+        m = re.search(r"(?<![\d.])(?:0?\.\d+|1(?:\.0+)?|0)(?![\d.])", str(raw))
+        return float(m.group()) if m else np.nan
+
+    sc["conf"] = sc.raw.map(parse)
+    bad = sc.conf.isna()
+    print(f"Self-confidence replies: {len(sc)}; unparseable {int(bad.sum())}; distinct values "
+          f"{sc.conf[~bad & (sc.conf >= 0)].nunique()}")
+    print(sc.conf[~bad].value_counts().sort_index().to_string())
+    sc.loc[bad, "conf"] = 0.5  # neutral, and reported above
+    c_dev = sc[sc.split == "dev"].set_index("qid").loc[dev.qid, "conf"].values
+    test_sc = sc[sc.split == "test"].set_index("qid").loc[test.qid]
+    c_test, cc_test = test_sc.conf.values, test_sc.scorer_cost.values
     for label, e in fincop_rates.items():
-        _, thr = escalate_top(-c_dev, rate=e.mean())      # low confidence = escalate
-        e_s, _ = escalate_top(-c_test, threshold=thr)
+        _, (thr, tf) = escalate_top(-c_dev, rate=e.mean())   # low confidence = escalate
+        e_s, _ = escalate_top(-c_test, threshold=thr, tie_frac=tf)
         r = summary(f"Self-confidence (FrugalGPT-style), threshold set on dev for {label}", test, e_s, ref)
         r["cost_per_1k_logged"] += cc_test.mean() * 1000  # scorer calls are not free
         rows.append(r)
-    pd.DataFrame({"qid": test.qid, "selfconf": c_test, "scorer_cost": cc_test}).to_csv(OUT / "router_scores_selfconf.csv", index=False, lineterminator="\n")
 
 t = pd.DataFrame(rows)
 t.to_csv(OUT / "router_baselines.csv", index=False, lineterminator="\n")
