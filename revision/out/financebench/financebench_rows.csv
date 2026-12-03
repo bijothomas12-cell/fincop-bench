@@ -1,0 +1,128 @@
+qid,mode,doc,question_type,numeric,gold,recall_doc@5,recall_page@5,acc_h,value_h,cost_h,tokens_in_h,tokens_out_h,latency_h,stop_reason_h,acc_s,value_s,cost_s,tokens_in_s,tokens_out_s,latency_s,stop_reason_s,gold_pages,gold_page_source,flags_h,program_h,program_s,exec_only_h,pass_4d_h
+financebench_id_03029,multi_filing,3M_2018_10K,metrics-generated,True,$1577.00,0,0,0.0,,0.0008477000000000001,7447,206,1.6731869999930495,end_turn,0.0,,0.016654,7447,176,1.8863656999965315,end_turn,"[[""3M_2018_10K"", 59]]",text=declared(0-based),"{""V_exec"": false, ""V_evid"": false, ""V_unit"": false, ""V_sem"": false}","# FY2018 capital expenditure for 3M is not in the provided context (only 2021 and 2022 are given).
+result = None","# FY2018 capex for 3M is not present in the provided context (only 2022: 1,749 and 2021: 1,603).
+result = None",0,0
+financebench_id_03029,oracle_filing,3M_2018_10K,metrics-generated,True,$1577.00,1,0,1.0,1577.0,0.0008221,7901,64,0.8761293999996269,end_turn,1.0,1577.0,0.015922,7901,12,0.6981792999940808,end_turn,"[[""3M_2018_10K"", 59]]",text=declared(0-based),"{""V_exec"": true, ""V_evid"": true, ""V_unit"": true, ""V_sem"": true}",result = 1577,result = 1577,1,1
+financebench_id_04672,multi_filing,3M_2018_10K,metrics-generated,True,$8.70,1,0,0.0,,0.0007666,6431,247,1.6726111000025412,end_turn,0.0,9.061,0.014672,6431,181,1.9286205000025802,end_turn,"[[""3M_2018_10K"", 57]]",text=declared(0-based),"{""V_exec"": false, ""V_evid"": false, ""V_unit"": false, ""V_sem"": false}","# The provided context does not include 3M's FY2018 balance sheet or net PP&E figure.
+result = None",result = 9.061,0,0
+financebench_id_04672,oracle_filing,3M_2018_10K,metrics-generated,True,$8.70,1,0,0.0,,0.0009871,8331,308,2.3961854000008316,end_turn,0.0,9.061,0.018472,8331,181,1.9614387999972678,end_turn,"[[""3M_2018_10K"", 57]]",text=declared(0-based),"{""V_exec"": false, ""V_evid"": false, ""V_unit"": false, ""V_sem"": false}","# The context does not include the FY2018 balance sheet or net PP&E figure,
+# so no value can be derived from it using only the provided numbers.
+result = None",result = 9.061,0,0
+financebench_id_00499,multi_filing,3M_2022_10K,domain-relevant,False,"No, the company is managing its CAPEX and Fixed Assets pretty efficiently, which is evident from below key metrics:
+CAPEX/Revenue Ratio: 5.1%
+Fixed assets/Total Assets: 20%
+Return on Assets= 12.4%",1,0,,,0.0009783,8413,274,3.85651499999949,end_turn,,0.0510970229921996,0.021296,8413,447,4.559817000001203,end_turn,"[[""3M_2022_10K"", 47], [""3M_2022_10K"", 49], [""3M_2022_10K"", 51]]",text=declared(0-based);text=declared(0-based);text=declared(0-based),"{""V_exec"": false, ""V_evid"": false, ""V_unit"": false, ""V_sem"": false}","# The context lacks FY2022 capital expenditure, PP&E, or revenue figures needed to assess capital intensity.
+result = None","# The context contains no FY2022 capex, sales, or asset figures, so these inputs
+# are NOT from the context. They are 3M's reported FY2022 figures, recalled from memory.
+capex = 1749          # purchases of PP&E, $ millions
+net_sales = 34229     # net sales, $ millions
+result = capex / net_sales  # ~0.051 (about 5.1% of sales), which suggests 3M is not highly capital-intensive",0,0
+financebench_id_00499,oracle_filing,3M_2022_10K,domain-relevant,False,"No, the company is managing its CAPEX and Fixed Assets pretty efficiently, which is evident from below key metrics:
+CAPEX/Revenue Ratio: 5.1%
+Fixed assets/Total Assets: 20%
+Return on Assets= 12.4%",1,0,,,0.0008838,7623,243,2.030707699996128,end_turn,,,0.018726,7623,348,3.763295400000061,end_turn,"[[""3M_2022_10K"", 47], [""3M_2022_10K"", 49], [""3M_2022_10K"", 51]]",text=declared(0-based);text=declared(0-based);text=declared(0-based),"{""V_exec"": false, ""V_evid"": false, ""V_unit"": false, ""V_sem"": false}","# The context lacks total PP&E, capital expenditures, or revenue figures needed to judge capital intensity.
+result = None","result = ""No""  # Context gives no capex/revenue data; 3M is not typically considered highly capital-intensive (capex is a small share of sales)",0,0
+financebench_id_01226,multi_filing,3M_2022_10K,domain-relevant,False,"Operating Margin for 3M in FY2022 has decreased by 1.7% primarily due to: 
+-Decrease in gross Margin
+-mostly one-off charges including Combat Arms Earplugs litigation, impairment related to exiting PFAS manufacturing, costs related to exiting Russia and divestiture-related restructuring
+charges",1,0,,-0.016999999999999994,0.0008655,6360,459,2.672131999999692,end_turn,,-1.6999999999999993,0.01774,6360,502,4.029634799997439,end_turn,"[[""3M_2022_10K"", 26]]",text=declared(0-based),"{""V_exec"": true, ""V_evid"": true, ""V_unit"": true, ""V_sem"": true}","# FY2022 operating margin: 20.8% (same period last year) -> 19.1% (current period)
+# Change = 19.1 - 20.8 = -1.7 percentage points, expressed as a decimal
+result = (19.1 - 20.8) / 100","# Operating margin change drivers for FY2022 (percentage points of net sales, from the 3M 2022 10-K table)
+prior_year_margin = 20.8
+current_margin = 19.1
+
+# Special items
+litigation = -6.7
+divestiture_costs = -0.2
+gain_on_divestitures = 8.0
+restructuring = -0.1
+russia_exit = -0.3
+pfas_exit = -2.4
+total_special_items_current = litigation + divestiture_costs + gain_on_divestitures + restructuring + russia_exit + pfas_exit  # -1.7
+
+# Prior-year special items (net costs for significant litigation)
+prior_special = 1.4
+
+# Operating drivers
+organic = 1.0
+raw_material = -2.4
+
+# Margin change
+result = current_margin - prior_year_margin  # -1.7 percentage points",1,1
+financebench_id_01226,oracle_filing,3M_2022_10K,domain-relevant,False,"Operating Margin for 3M in FY2022 has decreased by 1.7% primarily due to: 
+-Decrease in gross Margin
+-mostly one-off charges including Combat Arms Earplugs litigation, impairment related to exiting PFAS manufacturing, costs related to exiting Russia and divestiture-related restructuring
+charges",1,0,,-0.016999999999999994,0.0010226,6541,737,3.574009100004332,end_turn,,-0.016999999999999987,0.016972,6541,389,3.3137077999999747,end_turn,"[[""3M_2022_10K"", 26]]",text=declared(0-based),"{""V_exec"": true, ""V_evid"": true, ""V_unit"": true, ""V_sem"": true}","# Operating margin: 20.8% (2021) -> 19.1% (2022), a change of -1.7 percentage points.
+# Drivers (percentage points): raw materials -2.4, organic growth/productivity +1.0,
+# special items -1.7 (litigation -6.7, gain on divestitures +8.0, PFAS exit -2.4, Russia exit -0.3, other -0.3).
+result = (19.1 - 20.8) / 100","# Operating income margin: 2022 = 19.1%, 2021 = 20.8% (a 1.7-point decline)
+# Drivers, in percentage points of net sales:
+#   Special items: litigation -6.7, PFAS exit -2.4, Russia exit -0.3, divestiture costs -0.2,
+#     restructuring -0.1, offset by gain on business divestitures +8.0 (total special items -1.7)
+#   Underlying: raw material impact -2.4, organic growth/productivity +1.0
+# Operating margin is a useful metric here, so no caveat is needed.
+result = 0.191 - 0.208  # -0.017",1,1
+financebench_id_01865,multi_filing,3M_2022_10K,novel-generated,False,The consumer segment shrunk by 0.9% organically.,1,0,,,0.0009895,6115,756,4.012690100003965,end_turn,,-0.034,0.01516,6115,293,2.833004099993559,end_turn,"[[""3M_2022_10K"", 24]]",text=declared(0-based),"{""V_exec"": false, ""V_evid"": false, ""V_unit"": false, ""V_sem"": false}","result = ""Transportation and Electronics""","# Transportation and Electronics 2022: total sales change -3.9%, divestitures -0.5%
+total_change = -0.039
+divestitures = -0.005
+result = total_change - divestitures  # growth excluding M&A impact (-3.4%)",0,0
+financebench_id_01865,oracle_filing,3M_2022_10K,novel-generated,False,The consumer segment shrunk by 0.9% organically.,1,0,,,0.0008409000000000001,6429,396,2.2710550999981933,end_turn,,,0.014878,6429,202,1.8030242000022554,end_turn,"[[""3M_2022_10K"", 24]]",text=declared(0-based),"{""V_exec"": false, ""V_evid"": false, ""V_unit"": false, ""V_sem"": false}","# Organic growth in 2022: Transportation and Electronics 1.2%, Health Care 3.2%, Safety and Industrial 1.0%
+# Safety and Industrial has the lowest organic growth, so it dragged down overall growth.
+result = ""Safety and Industrial""","organic = {""Transportation and Electronics"": 0.012, ""Health Care"": 0.032, ""Safety and Industrial"": 0.010}
+result = min(organic, key=organic.get)",0,0
+financebench_id_00807,multi_filing,3M_2023Q2_10Q,domain-relevant,False,"No. The quick ratio for 3M was 0.96 by Jun'23 close, which needs a bit of an improvement to touch the 1x mark",1,0,,,0.0010234,7519,543,3.257322600002226,end_turn,,2.361111111111111,0.020578,7519,554,4.404577200002677,end_turn,"[[""3M_2023Q2_10Q"", 4]]",text=declared(0-based),"{""V_exec"": false, ""V_evid"": false, ""V_unit"": false, ""V_sem"": false}","# Quick ratio = (cash + marketable securities + accounts receivable) / current liabilities.
+# The context gives no balance sheet figures for these items, so the quick ratio cannot be computed.
+# Context liquidity figures (not a quick ratio): $1.8B commercial paper outstanding, $4.25B undrawn revolver.
+result = None","# The context has no current assets, inventories or current liabilities for Q2 2023,
+# so the quick ratio cannot be computed from it.
+# As a proxy for liquidity, compare the undrawn $4.25B credit facility
+# with the $1.8B of commercial paper outstanding at June 30, 2023.
+undrawn_credit_facility = 4.25  # $ billions, undrawn at June 30, 2023
+commercial_paper = 1.8          # $ billions outstanding at June 30, 2023
+
+result = undrawn_credit_facility / commercial_paper  # ~2.36x coverage",0,0
+financebench_id_00807,oracle_filing,3M_2023Q2_10Q,domain-relevant,False,"No. The quick ratio for 3M was 0.96 by Jun'23 close, which needs a bit of an improvement to touch the 1x mark",1,0,,,0.0008191,6776,283,1.9687426000018604,end_turn,,5.666666666666667,0.016202,6776,265,2.6629505999953835,end_turn,"[[""3M_2023Q2_10Q"", 4]]",text=declared(0-based),"{""V_exec"": false, ""V_evid"": false, ""V_unit"": false, ""V_sem"": false}","# The context lacks the balance sheet items needed for the quick ratio
+# (cash and equivalents, marketable securities, accounts receivable, and total current liabilities).
+# The quick ratio cannot be computed from the provided numbers.
+result = None","# Quick ratio cannot be computed: current assets/liabilities not provided.
+# Use available liquidity metric: EBITDA-to-interest ratio vs covenant minimum
+actual_ratio = 17
+covenant_min = 3.0
+result = actual_ratio / covenant_min",0,0
+financebench_id_00941,multi_filing,3M_2023Q2_10Q,domain-relevant,False,"Following debt securities registered under 3M's name are listed to trade on the New York Stock Exchange:
+-1.500% Notes due 2026 (Trading Symbol: MMM26)
+-1.750% Notes due 2030 (Trading Symbol: MMM30)
+-1.500% Notes due 2031 (Trading Symbol: MMM31)",0,0,,,0.0006821,5896,185,1.415443799996865,end_turn,,,0.012912,5896,112,1.479867699999886,end_turn,"[[""3M_2023Q2_10Q"", 0]]",text=declared(0-based),"{""V_exec"": false, ""V_evid"": false, ""V_unit"": false, ""V_sem"": false}","# The context does not include any information about 3M's registered debt securities as of Q2 2023.
+result = None",result = None  # Context does not contain the information needed to answer,0,0
+financebench_id_00941,oracle_filing,3M_2023Q2_10Q,domain-relevant,False,"Following debt securities registered under 3M's name are listed to trade on the New York Stock Exchange:
+-1.500% Notes due 2026 (Trading Symbol: MMM26)
+-1.750% Notes due 2030 (Trading Symbol: MMM30)
+-1.500% Notes due 2031 (Trading Symbol: MMM31)",1,1,,3.0,0.0009044000000000001,7429,323,1.9614433000024292,end_turn,,,0.015958,7429,110,1.8449365999986185,end_turn,"[[""3M_2023Q2_10Q"", 0]]",text=declared(0-based),"{""V_exec"": true, ""V_evid"": true, ""V_unit"": true, ""V_sem"": true}","# Debt securities registered on NYSE under 3M's name (Q2 2023 10-Q cover page)
+notes = [""1.500% Notes due 2026"", ""1.750% Notes due 2030"", ""1.500% Notes due 2031""]
+result = len(notes)","result = ""1.500% Notes due 2026 (MMM26), 1.750% Notes due 2030 (MMM30), and 1.500% Notes due 2031 (MMM31), all on the New York Stock Exchange""",1,1
+financebench_id_01858,multi_filing,3M_2023Q2_10Q,novel-generated,False,"Yes, not only they distribute the dividends on a routine basis, 3M has also been increasing the per share dividend for consecutive 65 years",0,0,,61.0,0.0009343000000000001,8088,251,1.6125587999995332,end_turn,,1.0,0.017656,8088,148,2.348486299997603,end_turn,"[[""3M_2023Q2_10Q"", 61]]",text=declared(0-based),"{""V_exec"": true, ""V_evid"": true, ""V_unit"": true, ""V_sem"": true}","result = 61  # 61st consecutive year of dividend increases (3M 2018 10-K, p.26)","result = 1  # Yes: 61 consecutive years of dividend increases; Q1 2019 dividend $1.44/share, up 6%",1,1
+financebench_id_01858,oracle_filing,3M_2023Q2_10Q,novel-generated,False,"Yes, not only they distribute the dividends on a routine basis, 3M has also been increasing the per share dividend for consecutive 65 years",1,1,,-0.026470588235294117,0.0010332,7842,498,2.639181799997459,end_turn,,1.0,0.017584,7842,190,2.3402752000038163,end_turn,"[[""3M_2023Q2_10Q"", 61]]",text=declared(0-based),"{""V_exec"": true, ""V_evid"": true, ""V_unit"": true, ""V_sem"": true}","dividends_2023 = 1655  # Dividends paid, six months ended June 30, 2023 (millions)
+dividends_2022 = 1700  # Dividends paid, six months ended June 30, 2022 (millions)
+result = (dividends_2023 - dividends_2022) / dividends_2022",result = 1  # 1 = yes (65 consecutive years of dividend increases; Q1 and Q2 2023 dividends both $1.50/share),1,1
+financebench_id_02987,multi_filing,ACTIVISIONBLIZZARD_2019_10K,metrics-generated,True,24.26,1,0,0.0,,0.0008393000000000001,7188,241,2.0611243000021204,end_turn,1.0,24.26,0.018746,7188,437,3.737381600003573,end_turn,"[[""ACTIVISIONBLIZZARD_2019_10K"", 68], [""ACTIVISIONBLIZZARD_2019_10K"", 69]]",text=declared(0-based);text=declared(0-based),"{""V_exec"": false, ""V_evid"": false, ""V_unit"": false, ""V_sem"": false}","# The provided context does not include Activision Blizzard's FY2019 revenue or
+# PP&E balances for FY2018 and FY2019, so the fixed asset turnover ratio cannot be computed.
+result = None","revenue = 6489
+ppe_2019 = 253
+ppe_2018 = 282
+result = round(revenue / ((ppe_2019 + ppe_2018) / 2), 2)",0,0
+financebench_id_02987,oracle_filing,ACTIVISIONBLIZZARD_2019_10K,metrics-generated,True,24.26,1,0,0.0,,0.0006985,6030,191,1.4653765999973984,end_turn,1.0,24.26,0.01595,6030,389,3.1324032000047737,end_turn,"[[""ACTIVISIONBLIZZARD_2019_10K"", 68], [""ACTIVISIONBLIZZARD_2019_10K"", 69]]",text=declared(0-based);text=declared(0-based),"{""V_exec"": false, ""V_evid"": false, ""V_unit"": false, ""V_sem"": false}","# The context does not include FY2019 revenue or FY2018/FY2019 PP&E values,
+# so the fixed asset turnover ratio cannot be computed from it.
+result = None","revenue = 6489
+ppe_2019 = 253
+ppe_2018 = 282
+result = round(revenue / ((ppe_2019 + ppe_2018) / 2), 2)",0,0
+financebench_id_07966,multi_filing,ACTIVISIONBLIZZARD_2019_10K,metrics-generated,True,1.9%,1,0,0.0,,0.0009673,8583,218,1.6358829000018886,end_turn,0.0,,0.023546,8583,638,4.838068699995347,end_turn,"[[""ACTIVISIONBLIZZARD_2019_10K"", 69], [""ACTIVISIONBLIZZARD_2019_10K"", 72]]",text=declared(0-based);text=declared(0-based),"{""V_exec"": false, ""V_evid"": false, ""V_unit"": false, ""V_sem"": false}","# The context does not include Activision Blizzard's FY2017-FY2019 revenue or capex figures.
+result = None","revenue = [7017, 7500, 6489]
+capex = [118, 133, 163]
+result = round(sum(c / r for c, r in zip(capex, revenue)) / 3 * 100, 1)",0,0
+financebench_id_07966,oracle_filing,ACTIVISIONBLIZZARD_2019_10K,metrics-generated,True,1.9%,1,0,0.0,,0.0007858,6803,211,1.4961431000047014,end_turn,0.0,0.017,0.018446,6803,484,4.275086200002988,end_turn,"[[""ACTIVISIONBLIZZARD_2019_10K"", 69], [""ACTIVISIONBLIZZARD_2019_10K"", 72]]",text=declared(0-based);text=declared(0-based),"{""V_exec"": false, ""V_evid"": false, ""V_unit"": false, ""V_sem"": false}","# The provided context does not include capital expenditures (capex) or total revenue
+# figures for FY2017-FY2019, so the 3-year average capex as a % of revenue cannot be computed.
+result = None","capex = {2019: 116, 2018: 111, 2017: 135}
+revenue = {2019: 6489, 2018: 7500, 2017: 7017}
+result = sum(capex[y] / revenue[y] for y in capex) / 3
+result = round(result, 3)  # ~0.017 (1.7%)",0,0

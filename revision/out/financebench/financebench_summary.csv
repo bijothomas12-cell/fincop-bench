@@ -1,0 +1,9 @@
+mode,config,n,acc_pct,cost_per_1k,escalation_pct,recall_doc@5,recall_page@5
+multi_filing,SLM PoT,4,0.0,0.855225,0.0,75.0,0.0
+multi_filing,Frontier PoT,4,25.0,18.404500000000002,100.0,75.0,0.0
+multi_filing,FinCop exec-only,4,25.0,19.259725,100.0,75.0,0.0
+multi_filing,FinCop full 4D,4,25.0,19.259725,100.0,75.0,0.0
+oracle_filing,SLM PoT,4,25.0,0.823375,0.0,100.0,0.0
+oracle_filing,Frontier PoT,4,50.0,17.197499999999998,100.0,100.0,0.0
+oracle_filing,FinCop exec-only,4,50.0,14.040375,75.0,100.0,0.0
+oracle_filing,FinCop full 4D,4,50.0,14.040375,75.0,100.0,0.0
