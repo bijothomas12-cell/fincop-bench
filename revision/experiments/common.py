@@ -92,8 +92,13 @@ def call(cl, model: Model, prompt: str, max_tokens: int):
     lat = time.perf_counter() - t0
     text = "".join(b.text for b in resp.content if getattr(b, "type", None) == "text")
     tin, tout = resp.usage.input_tokens, resp.usage.output_tokens
+    stop = getattr(resp, "stop_reason", None)
+    blocks = ",".join(str(getattr(b, "type", "?")) for b in resp.content)
+    if not text.strip():
+        print(f"  WARNING: empty text from {model.model_id} (stop_reason={stop}, output_tokens={tout}, "
+              f"blocks=[{blocks}]); raise max_tokens if stop_reason is max_tokens", file=sys.stderr)
     return dict(text=text, tokens_in=tin, tokens_out=tout, cost=model.cost(tin, tout), latency=lat,
-                timestamp_utc=ts, model_id=model.model_id)
+                timestamp_utc=ts, model_id=model.model_id, stop_reason=stop, blocks=blocks)
 
 
 def extract_program(text):

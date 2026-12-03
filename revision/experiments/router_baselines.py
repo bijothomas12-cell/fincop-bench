@@ -152,9 +152,15 @@ if args.selfconf:
                 if not isinstance(r.code_h, str) or r.exec_only_h == 0:
                     recs.append({"split": split, "qid": r.qid, "raw": "CRASHED", "scorer_cost": 0.0})
                     continue
+                # 512, not 16: with a tiny budget the model can stop (stop_reason=max_tokens) before any text
                 res = call(cl, slm, CONFIDENCE_PROMPT.format(context=ctx, question=r.question, program=r.code_h,
-                                                             answer=r.pred_h_sbx), 16)
-                recs.append({"split": split, "qid": r.qid, "raw": res["text"].strip(), "scorer_cost": res["cost"]})
+                                                             answer=r.pred_h_sbx), 512)
+                recs.append({"split": split, "qid": r.qid, "raw": res["text"].strip(), "scorer_cost": res["cost"],
+                             "stop_reason": res["stop_reason"], "tokens_out": res["tokens_out"], "blocks": res["blocks"]})
+                answered = [x for x in recs if x["raw"] != "CRASHED"]
+                if len(answered) == 3 and all(not x["raw"] for x in answered):
+                    sys.exit(f"First replies are empty (stop_reason={res['stop_reason']}, blocks={res['blocks']}); "
+                             "stopping before spending more. Paste this line to get it fixed.")
         sc = pd.DataFrame(recs)
         sc.to_csv(cache, index=False, lineterminator="\n")
 
@@ -170,7 +176,13 @@ if args.selfconf:
     print(f"Self-confidence replies: {len(sc)}; unparseable {int(bad.sum())}; distinct values "
           f"{sc.conf[~bad & (sc.conf >= 0)].nunique()}")
     print(sc.conf[~bad].value_counts().sort_index().to_string())
-    sc.loc[bad, "conf"] = 0.5  # neutral, and reported above
+    scored = sc.raw != "CRASHED"
+    if bad.sum() > 0.05 * scored.sum():
+        if "stop_reason" in sc.columns:
+            print(sc.loc[bad, "stop_reason"].value_counts().to_string())
+        sys.exit(f"{int(bad.sum())} of {int(scored.sum())} replies have no readable confidence, so no self-confidence "
+                 f"rows are reported. Delete {cache.name} and rerun after fixing the cause.")
+    sc.loc[bad, "conf"] = 0.5  # neutral; at most 5% of replies, reported above
     c_dev = sc[sc.split == "dev"].set_index("qid").loc[dev.qid, "conf"].values
     test_sc = sc[sc.split == "test"].set_index("qid").loc[test.qid]
     c_test, cc_test = test_sc.conf.values, test_sc.scorer_cost.values
@@ -182,6 +194,14 @@ if args.selfconf:
         rows.append(r)
 
 t = pd.DataFrame(rows)
-t.to_csv(OUT / "router_baselines.csv", index=False, lineterminator="\n")
+# Merge with earlier runs: keep rows for routers not recomputed this time (e.g. RouteLLM rows survive a
+# --selfconf-only run), replace rows for routers that were.
+prev_path = OUT / "router_baselines.csv"
+if prev_path.exists():
+    prev = pd.read_csv(prev_path)
+    prev = prev[~prev.router.isin(t.router)]
+    prev = prev[prev.router.str.startswith(("RouteLLM", "Self-confidence"))]  # always recompute the rest
+    t = pd.concat([t, prev], ignore_index=True)
+t.to_csv(prev_path, index=False, lineterminator="\n")
 pd.set_option("display.width", 200)
 print(t.round(3).to_string(index=False))
