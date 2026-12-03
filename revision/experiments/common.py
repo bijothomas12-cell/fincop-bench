@@ -63,8 +63,20 @@ def models():
 
 
 def client():
+    """Anthropic client. Like the v2 run scripts, reads ANTHROPIC_API_KEY from the repository's .env
+    (python-dotenv), which takes precedence over a stale value in the shell."""
     from anthropic import Anthropic
-    return Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(Path(__file__).resolve().parents[2] / ".env", override=True)
+    except ImportError:
+        pass
+    key = os.environ.get("ANTHROPIC_API_KEY", "")
+    if not key.startswith("sk-ant-"):
+        sys.exit(f"ANTHROPIC_API_KEY is missing or not an Anthropic key (length {len(key)}, "
+                 "should start with 'sk-ant-'). Put it in .env as ANTHROPIC_API_KEY=sk-ant-... "
+                 "or set it in this shell.")
+    return Anthropic(api_key=key)
 
 
 def utc_now():
