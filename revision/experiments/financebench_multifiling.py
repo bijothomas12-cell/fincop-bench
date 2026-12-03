@@ -16,8 +16,11 @@ Evaluation
   * Non-numeric questions (free-text answers) are logged but not scored here;
     score them separately (human or LLM judge) and label them as such.
   * Configurations: SLM PoT, Frontier PoT, FinCop exec-only, FinCop full 4D,
-    each with (a) multi-filing BM25 over all pages and (b) an oracle-filing
-    filter (only pages of the gold doc) to separate retrieval from reasoning.
+    each with (a) multi-filing BM25 over all pages, (b) an oracle-filing
+    filter (only pages of the gold doc) and (c) the annotated evidence pages
+    given directly, to separate retrieval failure from reasoning failure.
+  * Abstentions (a program that sets `result = None`) are counted per model,
+    with how many of the small model's abstentions the gate escalated.
 
     pip install anthropic datasets rank_bm25 pypdf pandas scipy
     export ANTHROPIC_API_KEY=...  FINCOP_SLM_MODEL=...  FINCOP_SLM_PRICE=in,out  FINCOP_FRT_MODEL=...  FINCOP_FRT_PRICE=in,out
@@ -126,10 +129,19 @@ def evidence_pages(ev, pages_by_doc):
     return out, how
 
 
+def abstained(program):
+    """The model declined to compute (e.g. `result = None` with a comment that the figures are missing)."""
+    return isinstance(program, str) and re.search(r"^\s*result\s*=\s*None\s*$", program, re.M) is not None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdfs", required=True, type=Path)
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--modes", nargs="+", default=["multi_filing", "oracle_filing", "gold_pages"],
+                    choices=["multi_filing", "oracle_filing", "gold_pages"],
+                    help="multi_filing: BM25 over every page of every filing; oracle_filing: BM25 within the "
+                         "gold filing; gold_pages: the annotated evidence pages given directly")
     ap.add_argument("--max-tokens", type=int, default=4096,
                     help="output budget per PoT call; the models reason before answering, and 512 was too small "
                          "for 5-page contexts (stop_reason=max_tokens with no code)")
@@ -162,9 +174,16 @@ def main():
         gold_pages, how = evidence_pages(q.evidence, pages_by_doc)
         how_all += how
         scores = bm25.get_scores(q.question.lower().split())
-        for mode in ("multi_filing", "oracle_filing"):
-            s = scores if mode == "multi_filing" else np.where(docs == q.doc_name, scores, -np.inf)
-            idx = [int(i) for i in np.argsort(s)[::-1][:TOP_K] if np.isfinite(s[i])]
+        page_index = {(p["doc"], p["page"]): i for i, p in enumerate(pages)}
+        for mode in args.modes:
+            if mode == "gold_pages":
+                # Evidence given directly (reasoning only): the annotated evidence pages, in page order
+                idx = sorted(page_index[gp] for gp in gold_pages if gp in page_index)[:TOP_K]
+                if not idx:
+                    continue
+            else:
+                s = scores if mode == "multi_filing" else np.where(docs == q.doc_name, scores, -np.inf)
+                idx = [int(i) for i in np.argsort(s)[::-1][:TOP_K] if np.isfinite(s[i])]
             ctx = "\n---\n".join(pages[i]["text"] for i in idx)
             hit_doc = any(pages[i]["doc"] == q.doc_name for i in idx)
             hit_page = any((pages[i]["doc"], pages[i]["page"]) in gold_pages for i in idx)
@@ -197,6 +216,7 @@ def main():
                 "gold_pages": json.dumps(sorted(gold_pages)), "gold_page_source": ";".join(how),
                 "flags_h": json.dumps(h["flags"]), "program_h": h["program"], "program_s": f["program"],
                 "exec_only_h": int(h["flags"]["V_exec"]), "pass_4d_h": int(all(h["flags"].values())),
+                "abstain_h": int(abstained(h["program"])), "abstain_s": int(abstained(f["program"])),
             })
         if (qi + 1) % 10 == 0:
             pd.DataFrame(rows).to_csv(out / "financebench_rows.csv", index=False, lineterminator="\n")
@@ -219,7 +239,10 @@ def main():
         for name, (a, c, esc) in cfgs.items():
             summ.append({"mode": mode, "config": name, "n": len(g), "acc_pct": np.mean(a) * 100,
                          "cost_per_1k": np.mean(c) * 1000, "escalation_pct": float(esc) * 100,
-                         "recall_doc@5": g["recall_doc@5"].mean() * 100, "recall_page@5": g["recall_page@5"].mean() * 100})
+                         "recall_doc@5": g["recall_doc@5"].mean() * 100, "recall_page@5": g["recall_page@5"].mean() * 100,
+                         "slm_abstained": int(g.abstain_h.sum()), "frontier_abstained": int(g.abstain_s.sum()),
+                         "slm_abstentions_escalated": int((g.abstain_h.astype(bool) & e_x.values).sum())
+                         if name.startswith("FinCop") else np.nan})
     pd.DataFrame(summ).to_csv(out / "financebench_summary.csv", index=False, lineterminator="\n")
     print(pd.DataFrame(summ).round(2).to_string(index=False))
 
