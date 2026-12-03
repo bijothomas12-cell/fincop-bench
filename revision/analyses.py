@@ -29,6 +29,9 @@ ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith("--
 OUT = ROOT / "revision" / "out"
 OUT.mkdir(parents=True, exist_ok=True)
 
+# LaTeX fragments kept outside f-string expressions (backslashes there need Python 3.12+)
+TO_TEX, PCT_TEX, US_TEX, ROW_END = r"$\to$", r"\%", r"\_", "\\\\"
+
 BOOL_PREFIXES = ("did ", "was ", "were ", "is ", "are ", "does ", "do ", "has ", "have ")
 MARGINS = (0.02, 0.03, 0.05)
 
@@ -241,7 +244,8 @@ def a2_traps(adv):
     for r in t.itertuples():
         sp = "--" if r.static_precision != r.static_precision else f"{r.static_precision:.0f}"
         ap = "--" if r.all_precision != r.all_precision else f"{r.all_precision:.0f}"
-        lines.append(f"{r.trap.replace('->', r'$\to$')} & {r.slm_correct}/{r.calls} & {r.runtime_flags} ({r.runtime_tp}) & "
+        trap = r.trap.replace("->", TO_TEX)
+        lines.append(f"{trap} & {r.slm_correct}/{r.calls} & {r.runtime_flags} ({r.runtime_tp}) & "
                      f"{r.static_flags} ({r.static_tp}/{r.static_fp}) & {sp} & {ap} & {r.errors_missed} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     (OUT / "a2_per_trap.tex").write_text("\n".join(lines) + "\n")
@@ -353,7 +357,8 @@ def a4_ablation(fq, cv):
              r"\midrule"]
     for r in t.itertuples():
         pr = "--" if r.static_precision != r.static_precision else f"{r.static_precision:.1f}"
-        lines.append(f"{r.variant.replace('%', r'\%').replace('_', r'\_')} & {r.static_flags} & {pr} & "
+        variant = r.variant.replace("%", PCT_TEX).replace("_", US_TEX)
+        lines.append(f"{variant} & {r.static_flags} & {pr} & "
                      f"{r.static_recall_runnable_errors:.1f} & {r.accuracy_pct:.1f} & {r.escalation_pct:.1f} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     (OUT / "a4_static_check_ablation.tex").write_text("\n".join(lines) + "\n")
@@ -472,8 +477,8 @@ def a8_mutation_table():
     lines = []
     for r in mu.itertuples():
         name = r.operator.replace("_", r"\_")
-        lines.append(f"{name} & {r.n} & {pct(r.V_evid).replace('%', r'\%')} & {pct(r.V_unit).replace('%', r'\%')} & "
-                     f"{pct(r.V_sem).replace('%', r'\%')} & {pct(r.any_static).replace('%', r'\%')} \\\\")
+        ev, un, se, an = (pct(x).replace("%", PCT_TEX) for x in (r.V_evid, r.V_unit, r.V_sem, r.any_static))
+        lines.append(f"{name} & {r.n} & {ev} & {un} & {se} & {an} " + ROW_END)
     head = [r"\begin{tabular}{lrrrrr}", r"\toprule",
             r"Mutation & $n$ & $V_\mathrm{evid}$ & $V_\mathrm{unit}$ & $V_\mathrm{sem}$ & Any static \\", r"\midrule"]
     (OUT / "a8_mutation.tex").write_text("\n".join(head + lines + [r"\bottomrule", r"\end{tabular}"]) + "\n")

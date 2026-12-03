@@ -1,0 +1,4 @@
+# Keep data bytes identical on every OS so audit hashes reproduce
+*.csv -text
+*.jsonl -text
+*.json -text
