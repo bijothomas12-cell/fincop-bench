@@ -569,6 +569,62 @@ def a11_selfconf(fq, dev):
     return t, cal
 
 
+# ====================================================================== A12
+FB_MODES = (("gold_pages", "Evidence pages given"), ("oracle_filing", "BM25 within the gold filing"),
+            ("multi_filing", "BM25 across all filings"))
+
+
+def a12_financebench():
+    """FinanceBench (numeric-answer questions): FinCop vs frontier per retrieval condition, and whether
+    the small model's abstentions (result = None) coincide with the evidence page being absent."""
+    path = OUT / "financebench" / "financebench_rows.csv"
+    if not path.exists():
+        return None
+    r = pd.read_csv(path)
+    n = r[r.numeric]
+    rows = []
+    for mode, label in FB_MODES:
+        g = n[n["mode"] == mode]
+        if g.empty:
+            continue
+        for gate, gname in (("exec_only_h", "exec-only"), ("pass_4d_h", "full 4D")):
+            e = (g[gate] == 0).values
+            f = np.where(e, g.acc_s, g.acc_h); s = g.acc_s.values
+            cost_f = (g.cost_h + np.where(e, g.cost_s, 0)).mean() * 1000
+            b, c = int(((f == 1) & (s == 0)).sum()), int(((f == 0) & (s == 1)).sum())
+            hit = (g["recall_page@5"] == 1).values
+            ab = g.abstain_h.astype(bool).values
+            rows.append({
+                "mode": mode, "condition": label, "gate": gname, "n": len(g),
+                "slm_acc": g.acc_h.mean() * 100, "frontier_acc": s.mean() * 100, "fincop_acc": f.mean() * 100,
+                "fincop_correct": int(f.sum()), "frontier_correct": int(s.sum()),
+                "escalation_pct": e.mean() * 100, "slm_cost_1k": g.cost_h.mean() * 1000,
+                "frontier_cost_1k": g.cost_s.mean() * 1000, "fincop_cost_1k": cost_f,
+                "saving_vs_frontier_pct": (1 - cost_f / (g.cost_s.mean() * 1000)) * 100,
+                "fincop_wins": b, "frontier_wins": c,
+                "mcnemar_p": stats.binomtest(min(b, c), b + c).pvalue if b + c else 1.0,
+                "recall_doc5": g["recall_doc@5"].mean() * 100, "recall_page5": hit.mean() * 100,
+                "page_hits": int(hit.sum()), "page_misses": int((~hit).sum()),
+                "slm_abstain_when_hit": int((ab & hit).sum()), "slm_abstain_when_miss": int((ab & ~hit).sum()),
+                "slm_abstentions": int(ab.sum()), "abstentions_escalated": int((ab & e).sum()),
+                "frontier_abstentions": int(g.abstain_s.sum()),
+                "frontier_correct_without_gold_doc": int(((g["recall_doc@5"] == 0) & (g.acc_s == 1)).sum()),
+                "gold_doc_misses": int((g["recall_doc@5"] == 0).sum()),
+                "frontier_truncated": int((g.stop_reason_s == "max_tokens").sum()),
+            })
+    t = pd.DataFrame(rows)
+    t.to_csv(OUT / "a12_financebench.csv", index=False, lineterminator="\n")
+    ex = t[t.gate == "exec-only"]
+    lines = [r"\begin{tabular}{lrrrrrrr}", r"\toprule",
+             r"Condition ($n=" + str(int(ex.n.iloc[0])) + r"$ numeric) & Page R@5 & SLM & Frontier & FinCop & Esc.\ (\%) & FinCop \$/1k & Frontier \$/1k \\",
+             r"\midrule"]
+    for x in ex.itertuples():
+        lines.append(f"{x.condition} & {x.recall_page5:.1f} & {x.slm_acc:.1f} & {x.frontier_acc:.1f} & {x.fincop_acc:.1f} & "
+                     f"{x.escalation_pct:.1f} & {x.fincop_cost_1k:.2f} & {x.frontier_cost_1k:.2f} " + ROW_END)
+    (OUT / "a12_financebench.tex").write_text("\n".join(lines + [r"\bottomrule", r"\end{tabular}"]) + "\n", newline="\n")
+    return t
+
+
 # ======================================================================= A8
 def a8_mutation_table():
     mu = pd.read_csv(ROOT / "mutation_summary.csv")
@@ -610,6 +666,9 @@ def main():
     if a11 is not None:
         print("\n== A11 self-confidence vs FinCop (paired)\n", a11.round(3).to_string(index=False))
         print("   calibration on runnable test programs:", {k: round(v, 3) for k, v in cal.items()})
+    a12 = a12_financebench()
+    if a12 is not None:
+        print("\n== A12 FinanceBench (numeric questions)\n", a12.round(2).to_string(index=False))
 
 
 if __name__ == "__main__":

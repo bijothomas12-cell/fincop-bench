@@ -176,10 +176,40 @@ chat-preference router nor the model's own confidence improves on the crash sign
 
 % ===== New subsection (checklist item 4, M5): FinanceBench =====
 \subsection{Multi-Filing Retrieval on FinanceBench}\label{sec:financebench}
-% TODO(author): run revision/experiments/financebench_multifiling.py and fill this section.
-To test FinCop where retrieval can fail, we evaluate on the open FinanceBench sample with retrieval over every page of
-every referenced filing, and report recall@5 at document and page level, accuracy on numeric-answer questions, cost and
-escalation, alongside an oracle-filing condition that isolates reasoning from retrieval.
+To test FinCop where retrieval can fail, we use the open FinanceBench sample (150 questions over 84 10-K, 10-Q and 8-K
+filings, 11,948 pages) and score the \fbN\ questions whose gold answer is a single number, with the FinQA scorer.
+Each question is run under three conditions: BM25 over every page of every filing (top 5 pages), BM25 restricted to the
+gold filing, and the annotated evidence pages given directly, which removes retrieval altogether. Calls use the same
+PoT prompt with a 4,096-token output budget, because both models reason before answering (\fbTrunc\ frontier call
+still reached the limit).
+
+\begin{table}[t]\centering\small
+\caption{FinanceBench, numeric-answer questions: accuracy (\%), escalation and cost per 1,000 queries (logged
+prices) by retrieval condition. FinCop uses the execution gate; Page R@5 is evidence-page recall in the top 5.}
+\label{tab:financebench}
+\resizebox{\columnwidth}{!}{\input{revision/out/a12_financebench.tex}}
+\end{table}
+
+Table~\ref{tab:financebench} separates two questions. \emph{Given the evidence}, the cascade works as on FinQA:
+\SLMname\ alone scores \fbGoldSlmAcc\%, the frontier model \fbGoldFrtAcc\%, and FinCop \fbGoldFinAcc\% while escalating
+\fbGoldEsc\% of questions, at \$\fbGoldFinCost\ against \$\fbGoldFrtCost\ per 1,000 queries (\fbGoldSave\% lower; with
+full validation \fbGoldFinAccFour\% at \fbGoldEscFour\% escalation). \emph{Finding the evidence} is the bottleneck:
+BM25 places the evidence page in the top five for only \fbOraclePageR\% of questions within the gold filing and
+\fbMultiPageR\% across all filings, where it finds the right filing for \fbMultiDocR\%. In no condition does FinCop
+answer fewer questions correctly than the frontier model alone (\fbGoldWins, \fbOracleWins\ and \fbMultiWins\ paired
+wins against \fbGoldLosses, \fbOracleLosses\ and \fbMultiLosses\ losses).
+
+When the evidence is missing, \SLMname\ usually declines to compute: its program sets \texttt{result = None} with a
+comment that the figures are absent. This happened for \fbMultiAbstMiss\ of \fbMultiMisses\ questions whose evidence page
+was not retrieved across all filings and \fbOracleAbstMiss\ of \fbOracleMisses\ within the gold filing, and never when
+the page was retrieved (\fbOracleAbstHit\ and \fbMultiAbstHit). Because such a program assigns no numeric result, it
+fails $V_\mathrm{exec}$, and FinCop escalated every one of these abstentions (\fbMultiAbstEsc\ and \fbOracleAbstEsc). The
+execution gate therefore catches honest refusals as well as crashes. The frontier model declined far less often
+(\fbMultiFrtAbst\ times across all filings) and still answered \fbMultiFrtNoDoc\ of the \fbMultiDocMisses\ questions
+correctly without retrieving the gold filing, presumably from prior-year comparatives in the same company's other
+filings or from knowledge of these widely published filings; its accuracy without evidence should not be read as
+retrieval-robust reasoning. With \fbN\ questions, none of the FinCop--frontier differences is significant
+(smallest McNemar $p=\fbMinP$), so these results are indicative.
 
 % ===== Replaces Sec. VI first paragraph and Table V (checklist items 8 and 9) =====
 \section{Tamper-Evident Audit Records}
@@ -248,8 +278,13 @@ arrangements were at risk of lagging AI adoption~\cite{asic_rep798}.
   \item \textbf{Single run, non-deterministic decoding.} Each configuration was run once, and decoding cannot be fixed with
   a temperature setting, so run-to-run variance is unmeasured; differences of one or two queries should not be
   interpreted, and repeated runs are needed to quantify it.
-  \item \textbf{Easy retrieval.} Recall@5 is 96--99\% because each question's own excerpt competes with only 149--299
-  others. Results on FinanceBench (Section~\ref{sec:financebench}) test the harder setting.
+  \item \textbf{Retrieval.} On FinQA, recall@5 is 96--99\% because each question's own excerpt competes with only
+  149--299 others. On FinanceBench, page-level BM25 retrieval largely fails (\fbMultiPageR\% evidence-page recall across
+  filings), so end-to-end accuracy there is limited by retrieval, not by the cascade; a stronger retriever is needed
+  before FinCop's cost savings carry over to open-corpus question answering.
+  \item \textbf{Possible memorisation.} The frontier model answered some FinanceBench questions correctly without
+  retrieving the gold filing, which suggests prior knowledge of these public filings; benchmarks built from
+  unpublished or post-training documents would avoid this.
   \item \textbf{Regulatory-topic gate.} Only \gateHits\ of 300 FinQA questions (\gateHitsExpanded\ with an expanded
   list) contain a listed term, so the gate's effect cannot be estimated on this benchmark.
   \item \textbf{Audit trail.} The released FinQA log was generated after the run and is unsigned; signatures, live

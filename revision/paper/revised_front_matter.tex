@@ -23,6 +23,9 @@ On FinQA ($n=300$), FinCop reaches \fqFullFourAcc\% against 73.3\% for always-fr
 stronger frontier configuration, and is non-inferior to both within $\pm$3~pp (TOST $p=\fqFullFourTostThreeHy$ and
 \fqFullFourTostThreeBm), at \fqExecOnlySave\% lower logged cost with the execution-only gate. On ConvFinQA ($n=150$) accuracy is
 comparable (\cvFullFourAcc\% vs.\ 66.7\%) but non-inferiority is not established (TOST $p=\cvFullFourTostFive$ at $\pm$5~pp).
+On FinanceBench (\fbN\ numeric questions over 84 filings), FinCop matches the frontier model when given the evidence
+pages (\fbGoldFinAcc\% vs.\ \fbGoldFrtAcc\%) at \fbGoldSave\% lower cost, but page-level BM25 retrieval largely fails,
+and the small model then declines to answer; the execution gate escalates every such refusal.
 
 Disaggregating the checks shows that escalating crashed programs accounts for the entire accuracy gain over an
 unvalidated small model. On naturally occurring errors the static checks perform at chance (\fqStaticPrec\% precision)
