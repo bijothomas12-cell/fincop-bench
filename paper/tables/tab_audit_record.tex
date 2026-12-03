@@ -23,7 +23,7 @@ outcome.raw\_value & 12.299999999999997 \\
 outcome.display\_value & "12.3" \\
 chain.seq / prev & 0 / "0000\ldots0000" \\
 record\_sha256 & "bf21aad87b0ba8c32728be67fad05603\newline\phantom{"}a878b12798252f2e6cabe154271cf3f2" \\
-signature & none over record\_sha256 \\
+signature & HMAC-SHA256 over record\_sha256 \\
 \bottomrule
 \end{tabularx}
 \tabnote{Serialised with RFC~8785; \texttt{record\_sha256} covers every field except itself and the signature. Chain head after 300 records: \texttt{102293461bb78e60\ldots} (full value in \texttt{fincop\_audit\_v2\_finqa\_n300.anchor.json}).}
