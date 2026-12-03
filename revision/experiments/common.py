@@ -106,6 +106,6 @@ def extract_program(text):
     return m.group(1).strip() if m else None
 
 
-def generator(model: Model, kind: str):
+def generator(model: Model, kind: str, max_tokens: int | None = None):
     tmpl, ver, mt = {"pot": (POT_PROMPT, "pot-v1", 512), "direct": (DIRECT_PROMPT, "direct-v1", 150)}[kind]
-    return Generator(model.model_id, ver, tmpl, TEMPERATURE, mt)
+    return Generator(model.model_id, ver, tmpl, TEMPERATURE, max_tokens or mt)

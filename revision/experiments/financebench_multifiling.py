@@ -21,7 +21,7 @@ Evaluation
 
     pip install anthropic datasets rank_bm25 pypdf pandas scipy
     export ANTHROPIC_API_KEY=...  FINCOP_SLM_MODEL=...  FINCOP_SLM_PRICE=in,out  FINCOP_FRT_MODEL=...  FINCOP_FRT_PRICE=in,out
-    python -I revision/experiments/financebench_multifiling.py --pdfs /tmp/financebench/pdfs [--limit 20]
+    python -I revision/experiments/financebench_multifiling.py --pdfs /tmp/financebench/pdfs [--limit 20] [--max-tokens 4096]
 
 Check the Hugging Face column names against the dataset card before a full run;
 the script stops with a clear message if an expected column is missing.
@@ -86,20 +86,53 @@ def load_pages(pdf_dir: Path, doc_names):
     return pages
 
 
-def evidence_pages(ev):
-    out = set()
-    for e in (ev if isinstance(ev, (list, np.ndarray)) else []):
+def _norm(t):
+    return re.sub(r"[^a-z0-9]", "", str(t).lower())
+
+
+def evidence_items(ev):
+    if isinstance(ev, str):
+        try:
+            ev = json.loads(ev)
+        except ValueError:
+            return []
+    return [dict(e) for e in (ev if isinstance(ev, (list, tuple, np.ndarray)) else [])]
+
+
+def evidence_pages(ev, pages_by_doc):
+    """Gold (doc, page) pairs, located by TEXT: the page of the evidence doc whose text contains a
+    snippet of the evidence. This avoids guessing whether evidence_page_num is 0- or 1-based (pypdf
+    is 0-based); the declared number is only a fallback. Returns pages and how each was found."""
+    out, how = set(), []
+    for e in evidence_items(ev):
         d = e.get("evidence_doc_name") or e.get("doc_name")
         p = e.get("evidence_page_num", e.get("page_number"))
-        if d is not None and p is not None:
-            out.add((d, int(p)))
-    return out
+        snip = _norm(e.get("evidence_text", ""))
+        cands = pages_by_doc.get(d, {})
+        found = []
+        if len(snip) >= 40:
+            for key in (snip[:80], snip[len(snip) // 2: len(snip) // 2 + 80]):
+                found = [pg for pg, txt in cands.items() if key in txt]
+                if found:
+                    break
+        if found:
+            out.update((d, pg) for pg in found)
+            p0 = int(p) if p is not None else None
+            how.append("text" + ("=declared(0-based)" if p0 in found else "=declared+1(1-based)" if p0 is not None and p0 - 1 in found else ""))
+        elif d is not None and p is not None:
+            out.add((d, int(p))); how.append("declared-only")
+        else:
+            how.append("none")
+    return out, how
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdfs", required=True, type=Path)
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--max-tokens", type=int, default=4096,
+                    help="output budget per PoT call; the models reason before answering, and 512 was too small "
+                         "for 5-page contexts (stop_reason=max_tokens with no code)")
     args = ap.parse_args()
     out = REPO / "revision" / "out" / "financebench"
     out.mkdir(parents=True, exist_ok=True)
@@ -115,12 +148,19 @@ def main():
     print(f"{len(qs)} questions, {len(pages)} pages from {len({p['doc'] for p in pages})} filings")
     bm25 = BM25Okapi([p["text"].lower().split() for p in pages])
     docs = np.array([p["doc"] for p in pages])
+    pages_by_doc = {}
+    for p in pages:
+        pages_by_doc.setdefault(p["doc"], {})[p["page"]] = _norm(p["text"])
+    ev0 = evidence_items(qs.evidence.iloc[0])
+    print("evidence fields:", sorted(ev0[0].keys()) if ev0 else "none")
+    how_all = []
     chain = AuditChain(str(out / "audit_v2.jsonl"), signer_from_env())
 
     rows = []
     for qi, q in enumerate(qs.itertuples()):
         gold_num = parse_number(q.answer)
-        gold_pages = evidence_pages(q.evidence)
+        gold_pages, how = evidence_pages(q.evidence, pages_by_doc)
+        how_all += how
         scores = bm25.get_scores(q.question.lower().split())
         for mode in ("multi_filing", "oracle_filing"):
             s = scores if mode == "multi_filing" else np.where(docs == q.doc_name, scores, -np.inf)
@@ -130,7 +170,7 @@ def main():
             hit_page = any((pages[i]["doc"], pages[i]["page"]) in gold_pages for i in idx)
             res = {}
             for tag, m in (("h", slm), ("s", frt)):
-                r = call(cl, m, POT_PROMPT.format(context=ctx, question=q.question), 512)
+                r = call(cl, m, POT_PROMPT.format(context=ctx, question=q.question), args.max_tokens)
                 prog = extract_program(r["text"])
                 val, flags, lits = (None, {"V_exec": False, "V_evid": False, "V_unit": False, "V_sem": False}, [])
                 if prog:
@@ -146,13 +186,15 @@ def main():
                     query_id=f"financebench_{q.financebench_id if hasattr(q, 'financebench_id') else qi}|{mode}|{gate}",
                     timestamp_utc=use["timestamp_utc"], doc_indices=idx, passages=[pages[i]["text"] for i in idx],
                     literals=use["lits"], regulatory_topic_flag=0,
-                    generator=generator(slm if use is h else frt, "pot"), program=use["program"],
+                    generator=generator(slm if use is h else frt, "pot", args.max_tokens), program=use["program"],
                     validation=use["flags"], tier=tier, status=status, raw_value=use["value"]))
             rows.append({
                 "qid": getattr(q, "financebench_id", qi), "mode": mode, "doc": q.doc_name,
                 "question_type": getattr(q, "question_type", None), "numeric": gold_num is not None,
                 "gold": q.answer, "recall_doc@5": int(hit_doc), "recall_page@5": int(hit_page),
-                **{f"{k}_{t}": res[t][k] for t in ("h", "s") for k in ("acc", "value", "cost", "tokens_in", "tokens_out", "latency")},
+                **{f"{k}_{t}": res[t][k] for t in ("h", "s")
+                   for k in ("acc", "value", "cost", "tokens_in", "tokens_out", "latency", "stop_reason")},
+                "gold_pages": json.dumps(sorted(gold_pages)), "gold_page_source": ";".join(how),
                 "flags_h": json.dumps(h["flags"]), "program_h": h["program"], "program_s": f["program"],
                 "exec_only_h": int(h["flags"]["V_exec"]), "pass_4d_h": int(all(h["flags"].values())),
             })
@@ -161,6 +203,11 @@ def main():
             print(f"  {qi + 1}/{len(qs)}")
     df = pd.DataFrame(rows)
     df.to_csv(out / "financebench_rows.csv", index=False, lineterminator="\n")
+    print("gold-page location:", pd.Series(how_all).value_counts().to_dict())
+    for t in ("h", "s"):
+        n_trunc = int((df[f"stop_reason_{t}"] == "max_tokens").sum())
+        if n_trunc:
+            print(f"WARNING: {n_trunc} {'Haiku' if t == 'h' else 'Sonnet'} calls hit max_tokens; raise --max-tokens")
     chain.anchor(str(out / "audit_v2.anchor.json"))
 
     summ = []
