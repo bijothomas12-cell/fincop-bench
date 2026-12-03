@@ -34,7 +34,8 @@ To preview the revised sections: `pdflatex revision/paper/preview.tex` from the 
 
 ## New runs
 
-New experiments set `temperature=0`, log token counts and write live audit records. Set the models and prices you
+New experiments send no sampling parameters (the Claude 5.5 models reject `temperature`, `top_p` and `top_k`), log
+token counts and write live audit records. Set the models and prices you
 will report:
 
 ```bash
@@ -47,7 +48,8 @@ python revision/experiments/financebench_multifiling.py --pdfs /tmp/financebench
 
 ## Notes on the logged run
 
-- The v2 run scripts did not set the sampling temperature (API default) and logged per-call cost, not token counts.
+- The v2 run scripts sent no sampling parameters (the models do not accept them), so decoding used the model
+  default; they logged per-call cost, not token counts.
 - Costs were logged at the rates hard-coded in the scripts. `revision/analyses.py` reports them as logged and rescaled.
 - `fincop_audit_chain_finqa_n300.jsonl` and `revision/out/fincop_audit_v2_finqa_n300.jsonl` were generated after the
   run from the CSVs. They are not signed; sign with `FINCOP_AUDIT_HMAC_KEY=... python revision/build_audit_chain_v2.py .`

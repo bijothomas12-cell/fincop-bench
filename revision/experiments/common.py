@@ -1,7 +1,9 @@
 """Shared configuration for new FinCop runs (revision experiments).
 
 Fixes relative to the v2 run scripts:
-  * temperature is set explicitly (0.0) on every call;
+  * no sampling parameters are sent: the Claude 5.5 models (and API versions from
+    2026-10-21) reject temperature/top_p/top_k, so decoding is the model default and
+    is recorded as such in the audit records (temperature = null);
   * input/output token counts are logged, not only cost;
   * model IDs and prices come from one place, and the logged rows record them;
   * every call can write a live v2 audit record (timestamp, prompt hash,
@@ -24,7 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fincop_audit import Generator  # noqa: E402
 
-TEMPERATURE = 0.0
+TEMPERATURE = None  # not settable for these models; recorded as null (model default)
 
 POT_PROMPT = ("Write a concise Python snippet assigning the final numerical answer to `result` using ONLY numbers from the context.\n"
               "If the question asks for a percentage, express `result` as a decimal (e.g., 14.5% -> 0.145).\n"
@@ -73,7 +75,7 @@ def call(cl, model: Model, prompt: str, max_tokens: int):
     """One deterministic call. Returns text, input tokens, output tokens, cost, latency, timestamp."""
     ts = utc_now()
     t0 = time.perf_counter()
-    resp = cl.messages.create(model=model.model_id, max_tokens=max_tokens, temperature=TEMPERATURE,
+    resp = cl.messages.create(model=model.model_id, max_tokens=max_tokens,
                               messages=[{"role": "user", "content": prompt}])
     lat = time.perf_counter() - t0
     text = "".join(b.text for b in resp.content if getattr(b, "type", None) == "text")

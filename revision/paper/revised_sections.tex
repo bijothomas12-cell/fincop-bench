@@ -39,7 +39,8 @@ ten times to each model. The 50 calls therefore measure the consistency of model
 performance on 50 distinct instances.
 
 \textbf{Models, decoding and cost.} Tier~1 and Tier~2 use \SLMname\ and Tier~3 uses \FRTname, called through the
-Anthropic Messages API. The run scripts did not set the sampling temperature, so the API default applied; the
+Anthropic Messages API. No sampling parameters were sent: the Messages API no longer accepts temperature,
+top-$p$ or top-$k$ for these models, so decoding uses the model default and is not deterministic; the
 reported results are from a single run per configuration. Retrieval at Tiers~1 and~2 is BM25; Tier~3 uses hybrid retrieval
 (equal-weight BM25 and BGE-small-en-v1.5 dense scores). Cost is computed per call from the API's reported usage at
 the list prices recorded in the run scripts (\SLMname: \$0.10 / \$0.50, \FRTname: \$2 / \$10 per million input /
@@ -55,7 +56,7 @@ does not depend on the objective. Section~V-D explains why the entropy signal is
 \caption{Accuracy, escalation, cost per 1,000 queries and latency (mean / p95) at logged prices.}\label{tab:costs}
 \input{revision/out/a6_costs.tex}
 \end{table*} The new experiments in
-Sections~\ref{sec:financebench} and~\ref{sec:routers} set temperature to 0 and log token counts directly.
+Sections~\ref{sec:financebench} and~\ref{sec:routers} log token counts directly.
 
 % ===== Replaces the "Tier 3 Retrieval Choice" half of the last bullet in Sec. V-A (decision E9) =====
 \textbf{Tier~3 retrieval.} FinCop's Tier~3 uses hybrid retrieval. In the always-frontier configurations, however,
@@ -208,7 +209,7 @@ Field & Value \\\midrule
 \texttt{retrieval.doc\_indices} & \texttt{[0,58,34,127,216]} \\
 \texttt{extracted\_literals} & \texttt{[52.25,39.95]} \\
 \texttt{generator.model\_id} & \texttt{claude-haiku-5-5} \\
-\texttt{generator.temperature} & \texttt{null} (API default) \\
+\texttt{generator.temperature} & \texttt{null} (model default; not settable) \\
 \texttt{program} & \texttt{result = 52.25 - 39.95} \\
 \texttt{validation} & all four checks \texttt{true} \\
 \texttt{outcome.raw\_value} & \texttt{12.299999999999997} \\
@@ -232,8 +233,9 @@ arrangements were at risk of lagging AI adoption~\cite{asic_rep798}.
   checks; in a sample of 30, 53\% selected a plausible wrong row or year with the same units. The mutation suite
   confirms the checks cannot see this fault (\mutWrongRow\% detection, no higher than the false-alarm rate). A
   table-header verifier is the most direct next step.
-  \item \textbf{Single run, default temperature.} Each configuration was run once at the API's default temperature, so
-  run-to-run variance is unmeasured; differences of one or two queries should not be interpreted.
+  \item \textbf{Single run, non-deterministic decoding.} Each configuration was run once, and decoding cannot be fixed with
+  a temperature setting, so run-to-run variance is unmeasured; differences of one or two queries should not be
+  interpreted, and repeated runs are needed to quantify it.
   \item \textbf{Easy retrieval.} Recall@5 is 96--99\% because each question's own excerpt competes with only 149--299
   others. Results on FinanceBench (Section~\ref{sec:financebench}) test the harder setting.
   \item \textbf{Regulatory-topic gate.} Only \gateHits\ of 300 FinQA questions (\gateHitsExpanded\ with an expanded

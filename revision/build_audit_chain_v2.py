@@ -5,8 +5,9 @@
 These records are generated post hoc from logged outputs, so they say so:
 `generated_post_hoc` is true, `timestamp_utc` is null (no inference time was
 logged), and `passage_sha256` is null (passage text was not logged). Decoding
-temperature is recorded as null because the run scripts did not set it, so the
-API default applied. A live deployment fills all three at inference time.
+temperature is recorded as null because no sampling parameters were sent (the
+model default applied). A live deployment fills the timestamp and passage hashes
+at inference time.
 
 Set FINCOP_AUDIT_HMAC_KEY to sign records; otherwise they are unsigned and the
 script says so.

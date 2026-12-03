@@ -191,7 +191,7 @@ class Generator:
     model_id: str
     prompt_version: str
     prompt_template: str
-    temperature: float | None  # None = API default (not set in the request)
+    temperature: float | None  # None = model default (not sent; newer models reject sampling parameters)
     max_tokens: int
 
     def as_dict(self):
