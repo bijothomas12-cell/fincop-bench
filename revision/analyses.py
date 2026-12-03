@@ -158,14 +158,6 @@ def fmt_p(p):
     return "n/a" if p != p else (r"\ensuremath{<}0.0001" if p < 1e-4 else f"{p:.4f}")
 
 
-def bm25_tier3(df):
-    """The paper describes Tier 3 as BM25 + frontier PoT, but reproduce_paper_tables.py scores
-    Tier 3 with the hybrid-retrieval frontier columns. This swaps in the logged BM25 frontier run."""
-    d = df.copy()
-    d["acc_s_hyb"], d["cost_s_hyb"], d["lat_s_hyb"] = df.acc_s_bm25, df.cost_s_bm25, df.lat_s_bm25
-    return d
-
-
 # ======================================================================= A1
 def a1_noninferiority(fq, cv):
     cfg_fq = {
@@ -174,8 +166,6 @@ def a1_noninferiority(fq, cv):
         "6a FinCop Exec-Only": policy(fq, "exec_only_h"),
         "6b FinCop full 4D": policy(fq, "pass_4d_h"),
         "6c FinCop 4D + regulatory-topic gate": policy(fq, "pass_4d_h", materiality=True),
-        "6a' FinCop Exec-Only, Tier 3 BM25 (as described in paper)": policy(bm25_tier3(fq), "exec_only_h"),
-        "6b' FinCop full 4D, Tier 3 BM25 (as described in paper)": policy(bm25_tier3(fq), "pass_4d_h"),
     }
     refs_fq = {"Frontier+PoT (BM25)": fq.acc_s_bm25.values, "Frontier+PoT (hybrid)": fq.acc_s_hyb.values}
     cfg_cv = {
@@ -424,12 +414,12 @@ def a6_costs(fq, cv):
             rows.append(r)
     t = pd.DataFrame(rows)
     t.to_csv(OUT / "a6_costs_two_schedules.csv", index=False, lineterminator="\n")
-    cl = [r"\begin{tabular}{llrrrrrr}", r"\toprule",
-          r"Dataset & Configuration & Acc.\ (\%) & Esc.\ (\%) & \$/1k (logged) & Saving (\%) & \$/1k (rescaled) & Saving (\%) \\",
+    cl = [r"\begin{tabular}{llrrrrr}", r"\toprule",
+          r"Dataset & Configuration & Acc.\ (\%) & Esc.\ (\%) & \$/1k & Saving (\%) & Latency (s) \\",
           r"\midrule"]
     for r in t.itertuples():
         cl.append(f"{r.dataset} & {r.config} & {r.acc_pct:.1f} & {r.esc_pct:.1f} & {r.cost_1k_logged:.2f} & "
-                  f"{r.saving_pct_logged:.1f} & {r.cost_1k_paper_4_5_rates:.2f} & {r.saving_pct_paper_4_5_rates:.1f} \\\\")
+                  f"{r.saving_pct_logged:.1f} & {r.lat_mean:.2f} / {r.lat_p95:.2f} " + ROW_END)
     (OUT / "a6_costs.tex").write_text("\n".join(cl + [r"\bottomrule", r"\end{tabular}"]) + "\n", newline="\n")
     return t
 
@@ -469,6 +459,36 @@ def a7_consistency(fq, cv, a1, a6):
     return t
 
 
+# ======================================================================= A9
+TAU_GRID = (0.20, 0.35, 0.50, 0.65, 0.80, 1.00)  # grid stated in the paper
+
+
+def a9_dev_tuning(dev):
+    """Dev tuning with the reported routing (boolean-prefix Tier 1, full 4D gate, tau gates on U(q)).
+
+    Objective as stated in the paper: Acc(%) - 3.0 * Cost($/1k, logged prices)."""
+    rows = []
+    for tau in TAU_GRID:
+        a, c = [], []
+        for r in dev.itertuples():
+            u = min(1.0, r.ent + 0.25 * r.i_flag)
+            if is_boolean(r.question) and u <= tau and r.i_flag == 0:
+                a.append(r.acc_h_dir); c.append(r.cost_h_dir)
+            elif u <= tau:
+                ok = r.pass_4d_h == 1
+                a.append(r.acc_h_sbx if ok else r.acc_s_hyb); c.append(r.cost_h_sbx if ok else r.cost_h_sbx + r.cost_s_hyb)
+            else:
+                a.append(r.acc_s_hyb); c.append(r.cost_s_hyb)
+        acc, cost = np.mean(a) * 100, np.mean(c) * 1000
+        rows.append({"tau": tau, "dev_acc_pct": acc, "dev_cost_per_1k": cost, "objective": acc - 3.0 * cost})
+    t = pd.DataFrame(rows)
+    best = t.loc[t.objective.idxmax()]
+    t["selected"] = t.tau == best.tau
+    t["dominates_all"] = bool((t.dev_acc_pct <= best.dev_acc_pct).all() and (t.dev_cost_per_1k >= best.dev_cost_per_1k).all())
+    t.to_csv(OUT / "a9_dev_tuning.csv", index=False, lineterminator="\n")
+    return t
+
+
 # ======================================================================= A8
 def a8_mutation_table():
     mu = pd.read_csv(ROOT / "mutation_summary.csv")
@@ -502,6 +522,7 @@ def main():
     print("\n== A6 costs\n", a6.round(2).to_string(index=False))
     print("\n== A7 paper vs repository\n", a7_consistency(fq, cv, a1, a6).to_string(index=False))
     a8_mutation_table()
+    print("\n== A9 dev tuning\n", a9_dev_tuning(dev).round(2).to_string(index=False))
 
 
 if __name__ == "__main__":

@@ -40,22 +40,34 @@ performance on 50 distinct instances.
 
 \textbf{Models, decoding and cost.} Tier~1 and Tier~2 use \SLMname\ and Tier~3 uses \FRTname, called through the
 Anthropic Messages API. The run scripts did not set the sampling temperature, so the API default applied; the
-reported results are from a single run per configuration. Cost is computed per call from the logged input and output
-token counts at the list prices recorded in the run scripts (Table~\ref{tab:costs}, which also gives
-costs rescaled to the price schedule stated in the submitted version).
+reported results are from a single run per configuration. Retrieval at Tiers~1 and~2 is BM25; Tier~3 uses hybrid retrieval
+(equal-weight BM25 and BGE-small-en-v1.5 dense scores). Cost is computed per call from the API's reported usage at
+the list prices recorded in the run scripts (\SLMname: \$0.10 / \$0.50, \FRTname: \$2 / \$10 per million input /
+output tokens) and reported per 1,000 queries (Table~\ref{tab:costs}).
+
+\paragraph{Routing threshold.} The retrieval-entropy threshold $\tau$ was tuned on the 100 dev queries over
+$\tau\in\{0.20, 0.35, 0.50, 0.65, 0.80, 1.00\}$, maximising Acc(\%)~$-$~3.0~$\times$~Cost (\$/1k), and frozen before the
+test run. $\tau=\devTau$, which switches the entropy gate off, had both the highest dev accuracy (\devAcc\%) and the
+lowest dev cost (\$\devCost\ per 1,000 queries), so it is selected under any non-negative cost weight; the choice
+does not depend on the objective. Section~V-D explains why the entropy signal is uninformative here.
 
 \begin{table*}[t]\centering\small
-\caption{Accuracy, escalation and cost per 1,000 queries under the logged prices and the rescaled schedule.}\label{tab:costs}
+\caption{Accuracy, escalation, cost per 1,000 queries and latency (mean / p95) at logged prices.}\label{tab:costs}
 \input{revision/out/a6_costs.tex}
 \end{table*} The new experiments in
 Sections~\ref{sec:financebench} and~\ref{sec:routers} set temperature to 0 and log token counts directly.
 
+% ===== Replaces the "Tier 3 Retrieval Choice" half of the last bullet in Sec. V-A (decision E9) =====
+\textbf{Tier~3 retrieval.} FinCop's Tier~3 uses hybrid retrieval. In the always-frontier configurations, however,
+BM25 alone scores higher than hybrid retrieval (74.7\% vs.\ 73.3\%), because lexical recall@5 is already 96.0--99.3\%
+on these pools. Replacing the hybrid retriever at Tier~3 with BM25 would remove the dense-vector dependency; we leave
+that change, and its effect on the cascade, to future work.
+
 % ===== New subsection in Sec. V (checklist item 2, M3) =====
 \subsection{Non-Inferiority Against Both Frontier References}\label{sec:tost}
 Table~\ref{tab:tost} reports paired TOST tests at margins of $\pm$2, $\pm$3 and $\pm$5~pp against both frontier
-configurations: hybrid retrieval (73.3\%) and BM25 retrieval (74.7\%), the stronger of the two. The FinCop rows in
-Table~II score Tier~3 with the hybrid-retrieval frontier run; with BM25 at Tier~3, as Fig.~1 describes, the
-full-validation policy scores 73.3\% (rows marked \emph{as described} in Table~\ref{tab:tost}). Against the BM25 reference, FinCop's full-validation policy trails by \fqFullFourDiffBm~pp (90\% CI
+configurations: hybrid retrieval (73.3\%, the reference in Table~II and the retriever FinCop uses at Tier~3) and
+BM25 retrieval (74.7\%), the stronger of the two. Against the BM25 reference, FinCop's full-validation policy trails by \fqFullFourDiffBm~pp (90\% CI
 \fqFullFourCIBm) and is non-inferior at $\pm$5~pp ($p=\fqFullFourTostFiveBm$) and at $\pm$3~pp ($p=\fqFullFourTostThreeBm$),
 but not at $\pm$2~pp ($p=\fqFullFourTostTwoBm$). The unvalidated small model (Baseline~2) is non-inferior only at the
 $\pm$5~pp margin (hybrid reference $p=\fqBaseTwoTostFiveHy$; BM25 reference $p=\fqBaseTwoTostFiveBm$), and not at
