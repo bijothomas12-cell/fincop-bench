@@ -1,0 +1,52 @@
+% ---------------------------------------------------------------------------
+% FinCop revision: title, abstract, contributions (checklist item 1, M1)
+% Requires: \input{revision/paper/numbers.tex}
+% ---------------------------------------------------------------------------
+% Model names: set to the models the run scripts actually called
+% (fincop_v2_benchmark.py: claude-haiku-5-5, claude-sonnet-5-5). See CORRECTIONS.md, E1.
+\newcommand{\SLMname}{Claude Haiku 5.5}
+\newcommand{\FRTname}{Claude Sonnet 5.5}
+
+\title{FinCop: Cost-Efficient Financial RAG with Execution-Gated Escalation,\\
+Structural Validation Guards and Hash-Chained Audit Records}
+
+\begin{abstract}
+Deploying large language models (LLMs) in regulated finance means trading frontier API cost against silent numerical
+errors and audit requirements. Program-of-Thought (PoT) prompting moves arithmetic into a Python interpreter, but a
+program that runs is not necessarily financially correct. We present FinCop, a tiered retrieval-augmented generation
+(RAG) pipeline in which a small model (\SLMname) writes PoT programs and only programs that fail validation are sent to
+a larger model (\FRTname). Validation combines a runtime check ($V_\mathrm{exec}$) with three static abstract-syntax-tree
+(AST) checks: literal grounding ($V_\mathrm{evid}$), unit-scale consistency ($V_\mathrm{unit}$) and operation alignment
+($V_\mathrm{sem}$). Each answer can be logged as a canonical (RFC~8785), hash-chained and signed JSON audit record.
+
+On FinQA ($n=300$), FinCop reaches \fqFullFourAcc\% against 73.3\% for always-frontier inference and 74.7\% for the
+stronger frontier configuration, and is non-inferior to both within $\pm$3~pp (TOST $p=\fqFullFourTostThreeHy$ and
+\fqFullFourTostThreeBm), at \fqExecOnlySave\% lower logged cost with the execution-only gate. On ConvFinQA ($n=150$) accuracy is
+comparable (\cvFullFourAcc\% vs.\ 66.7\%) but non-inferiority is not established (TOST $p=\cvFullFourTostFive$ at $\pm$5~pp).
+
+Disaggregating the checks shows that escalating crashed programs accounts for the entire accuracy gain over an
+unvalidated small model. On naturally occurring errors the static checks perform at chance (\fqStaticPrec\% precision)
+and add cost without accuracy. Under controlled program mutation, however, they detect \mutScaleUp\% of injected
+$\times$1,000 scale errors, \mutDropDiv\% of dropped divisions and \mutUngrounded\% of ungrounded literals, with a
+\mutFalseAlarm\% false-alarm rate on correct programs, while missing wrong-row selections (\mutWrongRow\%), the dominant
+real error. We release code, logs, a mutation suite and the audit schema, and discuss the limits of single-sample
+evaluation and of unsigned hash chains.
+\end{abstract}
+
+\noindent This paper makes four contributions:
+\begin{itemize}
+  \item \textbf{Execution-gated escalation.} A cascade that escalates crashed PoT programs ($V_\mathrm{exec}=0$) to a
+  frontier model. On FinQA it matches always-frontier accuracy within $\pm$3~pp at \fqExecOnlySave\% lower logged cost,
+  and beats random escalation at the same rate (\routerFinCopThree\% vs.\ \routerRandomThree\% expected, both without Tier~1). An oracle router reaches
+  \routerOracleAcc\% while escalating only \routerOracleEsc\% of queries, which bounds the headroom for better signals.
+  \item \textbf{A disaggregated evaluation of static program checks.} Three AST checks evaluated separately on natural
+  errors, a five-trap adversarial suite and a mutation suite. They are reliable guards against scale, missing-division
+  and ungrounded-literal faults, and blind to same-unit wrong-row errors; we report this as a negative result for
+  general error detection.
+  \item \textbf{A tamper-evident audit record for model-risk review.} A canonical JSON schema (RFC~8785) linking
+  passage hashes, extracted literals, program, validation results, model and decoding provenance, with hash chaining,
+  per-record signatures and an external anchor. We show which attacks each layer does and does not detect.
+  \item \textbf{A reproducible statistical protocol.} Dev-frozen thresholds, paired TOST at $\pm$2/3/5~pp against both
+  frontier references, McNemar tests and a static-check ablation, plus negative findings on retrieval entropy
+  (AUROC 0.494) and on a keyword-based regulatory-topic gate (\gateHits\ of 300 queries).
+\end{itemize}

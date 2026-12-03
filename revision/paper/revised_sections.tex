@@ -1,0 +1,221 @@
+% ---------------------------------------------------------------------------
+% FinCop revision: replacement and new sections.
+% Requires numbers.tex and revised_front_matter.tex (\SLMname, \FRTname).
+% Each block says which part of the submitted paper it replaces.
+% ---------------------------------------------------------------------------
+
+% ===== Replaces Sec. III-A "Materiality and Intent Routing" (checklist item 5, M4) =====
+\subsection{Regulatory-Topic and Intent Routing}
+FinCop extracts two deterministic lexical indicators. (i) A \emph{regulatory-topic} indicator $I(q)\in\{0,1\}$ fires when
+the question contains a term from a fixed list (capital adequacy, Tier~1, debt-to-equity, leverage, covenant, solvency,
+liquidity, impairment, net loss, regulatory, allowance for credit, provision). We avoid the word \emph{materiality}: in
+accounting and audit practice, materiality is a judgement about the size of a misstatement relative to the financial
+statements, not about the topic of a question. A magnitude-based trigger (for example, an answer exceeding a set share of
+revenue or equity) is left to future work. (ii) A boolean indicator routes yes/no questions (those beginning with
+\emph{did, was, were, is, are, does, do, has, have}) to Tier~1. All other questions go to Tier~2.
+
+% ===== Insert into Sec. III-B, after the V_sem definition =====
+\noindent\textit{Implementation note.} $V_\mathrm{sem}$ checks only for the presence of the required operator (division
+for ratios, percentages, margins, returns, rates and averages; subtraction or division for changes). It does not
+check the order of operands in growth expressions; the mutation suite (Section~\ref{sec:mutation}) quantifies the
+consequence (\mutSwap\% detection of swapped operands).
+
+% ===== Replaces Sec. IV-A dataset bullets and IV-B first paragraph (corrections E1--E5) =====
+\subsection{Datasets, Retrieval and Models}
+\textbf{FinQA.} We sample 100 questions from the FLARE FinQA validation split for tuning and 300 from the test split
+for evaluation (seed 42). Each question comes with its own filing excerpt (table and text). Retrieval is over the
+\emph{pool} of all excerpts in the sample: BM25 returns the top five excerpts, which are concatenated as context.
+Recall@5 is the share of questions whose own excerpt is retrieved (99.3\%). The pool therefore contains one relevant
+excerpt per question among 300 candidates, which makes retrieval easy and motivates the multi-filing experiment in
+Section~\ref{sec:financebench}.
+
+\textbf{ConvFinQA.} We sample 150 conversations from the FLARE ConvFinQA test split and evaluate the final question of
+each, with the conversation history as it appears in the FLARE prompt. Because each
+conversation contributes one item, standard (unclustered) bootstrap intervals apply.
+
+\textbf{Adversarial suite.} Five hand-written questions, one per trap (thousands-to-millions conversion, operating vs.\
+total revenue, parenthetical net loss, billions-vs.-millions debt-to-equity, restated prior-year figure), each sent
+ten times to each model. The 50 calls therefore measure the consistency of model behaviour on five fixed inputs, not
+performance on 50 distinct instances.
+
+\textbf{Models, decoding and cost.} Tier~1 and Tier~2 use \SLMname\ and Tier~3 uses \FRTname, called through the
+Anthropic Messages API. The run scripts did not set the sampling temperature, so the API default applied; the
+reported results are from a single run per configuration. Cost is computed per call from the logged input and output
+token counts at the list prices recorded in the run scripts (Table~\ref{tab:costs}, which also gives
+costs rescaled to the price schedule stated in the submitted version).
+
+\begin{table*}[t]\centering\small
+\caption{Accuracy, escalation and cost per 1,000 queries under the logged prices and the rescaled schedule.}\label{tab:costs}
+\input{revision/out/a6_costs.tex}
+\end{table*} The new experiments in
+Sections~\ref{sec:financebench} and~\ref{sec:routers} set temperature to 0 and log token counts directly.
+
+% ===== New subsection in Sec. V (checklist item 2, M3) =====
+\subsection{Non-Inferiority Against Both Frontier References}\label{sec:tost}
+Table~\ref{tab:tost} reports paired TOST tests at margins of $\pm$2, $\pm$3 and $\pm$5~pp against both frontier
+configurations: hybrid retrieval (73.3\%) and BM25 retrieval (74.7\%), the stronger of the two. The FinCop rows in
+Table~II score Tier~3 with the hybrid-retrieval frontier run; with BM25 at Tier~3, as Fig.~1 describes, the
+full-validation policy scores 73.3\% (rows marked \emph{as described} in Table~\ref{tab:tost}). Against the BM25 reference, FinCop's full-validation policy trails by \fqFullFourDiffBm~pp (90\% CI
+\fqFullFourCIBm) and is non-inferior at $\pm$5~pp ($p=\fqFullFourTostFiveBm$) and at $\pm$3~pp ($p=\fqFullFourTostThreeBm$),
+but not at $\pm$2~pp ($p=\fqFullFourTostTwoBm$). The unvalidated small model (Baseline~2) is non-inferior only at the
+$\pm$5~pp margin (hybrid reference $p=\fqBaseTwoTostFiveHy$; BM25 reference $p=\fqBaseTwoTostFiveBm$), and not at
+$\pm$3~pp ($p=\fqBaseTwoTostThreeHy$ and \fqBaseTwoTostThreeBm). On ConvFinQA no configuration is non-inferior at $\pm$5~pp. We regard $\pm$3~pp as the
+appropriate margin for analyst-support use, where outputs are reviewed, and note that settings with automated
+downstream decisions would need a tighter margin and a larger sample.
+
+\begin{table*}[t]\centering\small
+\caption{Paired non-inferiority tests (two one-sided $t$-tests on per-query differences). $\Delta$ is configuration
+minus reference.}\label{tab:tost}
+\resizebox{\textwidth}{!}{\input{revision/out/a1_noninferiority.tex}}
+\end{table*}
+
+% ===== Replaces Sec. V-C first half and Table IV (checklist item 3, M2) =====
+\subsection{Adversarial Traps: Flags Are Review Prompts, Not Error Detections}
+Table~\ref{tab:traps} reports, per trap, how many flags fell on wrong answers. All \advRuntimeFlags\ runtime flags
+(Trap~1) were true errors. All \advStaticFlags\ static flags fell on \emph{correct} answers (\advStaticTP\ true
+positives): on Traps~0 and~3 \SLMname\ converted units correctly, and $V_\mathrm{unit}$ fired because the program
+contains a $\times$1,000 or $\times$1,000,000 factor and its rule does not inspect whether the conversion was requested.
+We therefore describe these flags as \emph{review prompts} on conversion-bearing programs: useful where a reviewer
+must sign off every unit conversion, but not evidence of error detection. Traps~2 and~4 produced no flags and no
+errors. Because the suite contains five fixed inputs, it cannot estimate detection rates; the mutation suite
+(Section~\ref{sec:mutation}) does.
+
+\begin{table*}[t]\centering\small
+\caption{Adversarial suite: flags and their precision per trap (TP = flag on a wrong answer).}\label{tab:traps}
+\input{revision/out/a2_per_trap.tex}
+\end{table*}
+
+% ===== New subsection in Sec. V (uses the repository's mutation_test_4d.py) =====
+\subsection{Controlled Mutation of Correct Programs}\label{sec:mutation}
+To estimate what the static checks can detect, we take the \mutN\ correct, runnable \SLMname\ programs on FinQA and
+apply single fault-injecting mutations: scale up ($\times$1,000) or down ($\div$1,000), drop a division, swap the
+operands of a subtraction or division, replace a literal with an ungrounded value, or replace it with a different
+number from the same context (wrong-row control). Table~\ref{tab:mutation} reports the share of effective mutants
+flagged by each check. The checks catch \mutScaleUp\% of scale-up errors, \mutDropDiv\% of dropped divisions and
+\mutUngrounded\% of ungrounded literals, at a \mutFalseAlarm\% false-alarm rate on unmutated programs. They catch only
+\mutSwap\% of operand swaps, \mutScaleDown\% of scale-down errors and \mutWrongRow\% of wrong-row substitutions; the
+last two are no higher than the false-alarm rate, i.e.\ no detection. Wrong-row selection is also the most common escaped error on real queries
+(Section~\ref{sec:limits}). An unnormalised-percentage mutation ($\times$100) produced no effective mutants because the
+FinQA scorer accepts both 25.0 and 0.25 for percentage questions; $V_\mathrm{unit}$'s percentage rule therefore cannot
+change measured accuracy on this benchmark.
+
+\begin{table}[t]\centering\small
+\caption{Detection rate of effective mutants by check (FinQA, correct \SLMname\ programs).}\label{tab:mutation}
+\resizebox{\columnwidth}{!}{\input{revision/out/a8_mutation.tex}}
+\end{table}
+
+% ===== Insert into Sec. V-B after the disaggregation paragraph (checklist item 7) =====
+\paragraph{Static-check ablation.} Table~\ref{tab:ablation} recomputes $V_\mathrm{unit}$ and $V_\mathrm{sem}$ from the
+logged programs under alternative settings (our reimplementation reproduces the logged gate on all 300 queries).
+Removing any single check, or moving the percentage cap between 2 and 100, leaves accuracy at \fqFullFourAcc\% and
+changes only escalation and cost; a cap of 1.0 costs one correct answer. No setting raises static-flag precision above
+50\%. A sweep of the $V_\mathrm{evid}$ grounding threshold, tolerance and exempt-constant set is provided as
+\texttt{revision/experiments/v\_evid\_ablation.py}.
+% TODO(author): run v_evid_ablation.py (needs Hugging Face access, no API key) and add one sentence with its result.
+
+\begin{table}[t]\centering\small
+\caption{Static-check ablation on FinQA ($n=300$). Recall is over errors in runnable programs.}\label{tab:ablation}
+\resizebox{\columnwidth}{!}{\input{revision/out/a4_static_check_ablation.tex}}
+\end{table}
+
+% ===== New subsection: per-tier breakdown (checklist item 6) =====
+\subsection{Where the Queries and the Cost Go}
+Table~\ref{tab:tiers} breaks each FinCop policy down by tier. On FinQA only two questions are boolean and reach
+Tier~1, which is why the two-tier cascade (Row~5) and full FinCop (Row~6b) have the same cost and escalation rate to two
+decimal places: they differ on those two queries only (one extra correct answer, \$0.001 per 1,000 queries). At the
+logged prices, the 31 queries escalated under full validation (10.3\%) account for about 71\% of its FinQA cost.
+\begin{table}[t]\centering\small
+\caption{Queries, correct answers and logged cost by tier.}\label{tab:tiers}
+\resizebox{\columnwidth}{!}{\input{revision/out/a3_per_tier.tex}}
+\end{table}
+
+% ===== New subsection (checklist item 4, M5): router baselines =====
+\subsection{Comparison With Router Baselines}\label{sec:routers}
+Because every logged FinQA query has both the small-model and the frontier outcome, any router can be scored exactly by
+replaying its decisions. At FinCop's escalation rates, random escalation would reach \routerRandomThree\% (3.0\%) and
+72.1\% (10.3\%) in expectation, against \routerFinCopThree\% and 73.3\% for FinCop's gates (no Tier~1 in either). An
+oracle that escalates only the queries the frontier model fixes reaches \routerOracleAcc\% at \routerOracleEsc\%
+escalation. \texttt{revision/experiments/router\_baselines.py} adds RouteLLM's BERT router and a FrugalGPT-style
+self-confidence scorer, both calibrated on the dev split to the same escalation rates.
+% TODO(author): run with --routellm (local model, no API key) and --selfconf (API), then report both here.
+
+% ===== New subsection (checklist item 4, M5): FinanceBench =====
+\subsection{Multi-Filing Retrieval on FinanceBench}\label{sec:financebench}
+% TODO(author): run revision/experiments/financebench_multifiling.py and fill this section.
+To test FinCop where retrieval can fail, we evaluate on the open FinanceBench sample with retrieval over every page of
+every referenced filing, and report recall@5 at document and page level, accuracy on numeric-answer questions, cost and
+escalation, alongside an oracle-filing condition that isolates reasoning from retrieval.
+
+% ===== Replaces Sec. VI first paragraph and Table V (checklist items 8 and 9) =====
+\section{Tamper-Evident Audit Records}
+Each record is serialised in the JSON Canonicalization Scheme (RFC~8785), so its digest does not depend on the
+programming language that writes or verifies it. A record holds the query ID, a UTC timestamp, the retrieved passage
+indices \emph{and the SHA-256 of each passage's text}, the extracted literals, the regulatory-topic flag, the generator
+(model ID, prompt version and prompt SHA-256, temperature, maximum tokens), the program, the four validation results,
+and the outcome with the program's raw output stored exactly (for example \texttt{12.299999999999997}) and any rounded
+display value stored separately. Each record also holds its sequence number and the previous record's digest.
+
+A hash chain on its own shows that a record was altered only to someone who already holds a trusted copy of the
+chain: anyone with write access can rewrite a record and recompute every later digest, or delete records from the end.
+Tamper-evidence therefore needs two further layers, both implemented in the released code: a signature over each
+record digest with a key held outside the logging system (HMAC-SHA256 under a KMS/HSM-held key, or Ed25519 so that
+auditors verify with a public key), and periodic anchoring of the chain head and record count to an external
+write-once store. Table~\ref{tab:audit-layers} summarises what each layer detects; the released tests exercise each case.
+
+\begin{table}[t]\centering\small
+\caption{What each audit layer detects.}\label{tab:audit-layers}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lccc}\toprule
+Attack & Chain only & + Signatures & + External anchor \\\midrule
+Edit one record, leave chain & \checkmark & \checkmark & \checkmark \\
+Edit and re-hash the rest of the chain & -- & \checkmark & \checkmark \\
+Delete the most recent records & -- & -- & \checkmark \\
+Rewrite everything with the signing key & -- & -- & \checkmark \\
+\bottomrule\end{tabular}}
+\end{table}
+
+\noindent The FinQA audit log released with this paper was generated after the run from the logged outputs and is
+marked as such (\texttt{generated\_post\_hoc}: true; timestamps and passage hashes are null because they were not
+logged at inference time). The FinanceBench experiment writes records live.
+
+% ===== Replaces Table V =====
+\begin{table}[t]\centering\scriptsize
+\caption{First record of the released FinQA audit log (v2 schema, canonical form, abridged).}\label{tab:audit-example}
+\resizebox{\columnwidth}{!}{\begin{tabular}{ll}\toprule
+Field & Value \\\midrule
+\texttt{query\_id} & \texttt{finqa\_test\_finqa163} \\
+\texttt{retrieval.doc\_indices} & \texttt{[0,58,34,127,216]} \\
+\texttt{extracted\_literals} & \texttt{[52.25,39.95]} \\
+\texttt{generator.model\_id} & \texttt{claude-haiku-5-5} \\
+\texttt{generator.temperature} & \texttt{null} (API default) \\
+\texttt{program} & \texttt{result = 52.25 - 39.95} \\
+\texttt{validation} & all four checks \texttt{true} \\
+\texttt{outcome.raw\_value} & \texttt{12.299999999999997} \\
+\texttt{outcome.display\_value} & \texttt{"12.3"} \\
+\texttt{chain.prev\_record\_sha256} & \texttt{0000\ldots0000} \\
+\texttt{record\_sha256} & see \texttt{revision/out/fincop\_audit\_v2\_finqa\_n300.jsonl} \\
+\bottomrule\end{tabular}}
+\end{table}
+
+% ===== Add to Sec. I (item 3 of the bottlenecks) and Sec. II (checklist item 11) =====
+% Sentence for the introduction, after the SR 11-7 reference:
+In Australia, APRA-regulated banks, insurers and superannuation trustees must manage the operational risk of such
+systems under CPS~230~\cite{apra_cps230}, which commenced on 1~July 2025, and their information security under
+CPS~234~\cite{apra_cps234}; ASIC's review of AI use by 23 financial services and credit licensees found that governance
+arrangements were at risk of lagging AI adoption~\cite{asic_rep798}.
+
+% ===== Replaces Sec. VII (checklist items 4, 5, 9) =====
+\section{Limitations}\label{sec:limits}
+\begin{enumerate}
+  \item \textbf{Same-unit wrong-row errors escape validation.} 68 of 84 small-model errors on FinQA passed all four
+  checks; in a sample of 30, 53\% selected a plausible wrong row or year with the same units. The mutation suite
+  confirms the checks cannot see this fault (\mutWrongRow\% detection, no higher than the false-alarm rate). A
+  table-header verifier is the most direct next step.
+  \item \textbf{Single run, default temperature.} Each configuration was run once at the API's default temperature, so
+  run-to-run variance is unmeasured; differences of one or two queries should not be interpreted.
+  \item \textbf{Easy retrieval.} Recall@5 is 96--99\% because each question's own excerpt competes with only 149--299
+  others. Results on FinanceBench (Section~\ref{sec:financebench}) test the harder setting.
+  \item \textbf{Regulatory-topic gate.} Only \gateHits\ of 300 FinQA questions (\gateHitsExpanded\ with an expanded
+  list) contain a listed term, so the gate's effect cannot be estimated on this benchmark.
+  \item \textbf{Audit trail.} The released FinQA log was generated after the run and is unsigned; signatures, live
+  timestamps and passage hashes are implemented but were not part of the original run.
+\end{enumerate}

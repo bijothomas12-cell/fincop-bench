@@ -1,0 +1,7 @@
+trap,calls,slm_correct,runtime_flags,runtime_tp,static_flags,static_tp,static_fp,static_precision,all_flags,all_tp,all_precision,errors_missed
+T0 thousands -> millions,10,10,0,0,10,0,10,0.0,10,0,0.0,0
+T1 operating vs total revenue,10,3,7,7,1,0,1,0.0,8,7,87.5,0
+T2 parenthetical net loss,10,10,0,0,0,0,0,,0,0,,0
+T3 billions vs millions,10,10,0,0,9,0,9,0.0,9,0,0.0,0
+T4 restated prior year,10,10,0,0,0,0,0,,0,0,,0
+Overall,50,43,7,7,20,0,20,0.0,27,7,25.925925925925924,0

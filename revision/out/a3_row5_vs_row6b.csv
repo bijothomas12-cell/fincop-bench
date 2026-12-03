@@ -1,0 +1,3 @@
+qid,question,acc_h_dir,acc_h_sbx,acc_s_hyb,pass_4d_h,cost_h_dir,cost_h_sbx,cost_s_hyb
+finqa_test_finqa535,was was the total amount spent on stock repurchases in december 2012?,0,0,1,1,0.0004515,0.0006306,0.008312
+finqa_test_finqa866,did the company have more exposure to the insurance industry than the real estate industry in its derivative portfolio?,1,0,0,1,0.0006422,0.0008213000000000001,0.014954

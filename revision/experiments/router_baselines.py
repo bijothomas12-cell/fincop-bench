@@ -1,0 +1,148 @@
+"""Empirical router baselines on the logged FinQA run (no new Haiku/Sonnet answers needed).
+
+A router only decides WHO answers each query. Each logged row already holds
+both outcomes (Haiku PoT: acc_h_sbx / cost_h_sbx; Sonnet PoT: acc_s_hyb /
+cost_s_hyb), so any router can be scored exactly by replaying its decisions.
+Routers are compared with FinCop at the SAME escalation rate (equal frontier
+spend), with thresholds set on the dev split and frozen for test.
+
+Routers
+  random      expected accuracy of escalating a random p% (closed form)
+  oracle      escalate exactly the queries Haiku got wrong (upper bound)
+  routellm    RouteLLM BERT router (pip install "routellm[serve,eval]"); local
+              model, no OpenAI key needed. Scores the question text.
+  selfconf    FrugalGPT-style scorer: Haiku rates its own answer (needs
+              ANTHROPIC_API_KEY and FINCOP_* env vars, see common.py).
+
+    python -I revision/experiments/router_baselines.py [REPO_ROOT] [--routellm] [--selfconf]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+ap = argparse.ArgumentParser()
+ap.add_argument("root", nargs="?", default=".")
+ap.add_argument("--routellm", action="store_true")
+ap.add_argument("--selfconf", action="store_true")
+args = ap.parse_args()
+ROOT = Path(args.root)
+OUT = ROOT / "revision" / "out"
+OUT.mkdir(parents=True, exist_ok=True)
+
+BOOL_PREFIXES = ("did ", "was ", "were ", "is ", "are ", "does ", "do ", "has ", "have ")
+
+
+def load(f):
+    return pd.read_csv(ROOT / f, float_precision="round_trip")
+
+
+test, dev = load("fincop_v2_finqa_test300.csv"), load("fincop_v2_dev.csv")
+
+
+def replay(df, escalate):
+    """Accuracy and logged cost of a cascade that escalates the boolean mask `escalate`.
+
+    Matches FinCop's accounting: an escalated query pays Haiku PoT + Sonnet."""
+    e = np.asarray(escalate, bool)
+    acc = np.where(e, df.acc_s_hyb, df.acc_h_sbx).astype(float)
+    cost = df.cost_h_sbx.values + np.where(e, df.cost_s_hyb.values, 0.0)
+    return acc, cost
+
+
+def escalate_top(scores, rate=None, threshold=None):
+    """Escalate queries whose 'needs frontier' score is highest."""
+    s = np.asarray(scores, float)
+    if threshold is None:
+        k = int(round(rate * len(s)))
+        threshold = np.inf if k == 0 else np.sort(s)[::-1][k - 1]
+    return s >= threshold, threshold
+
+
+def summary(name, df, e, ref_acc):
+    acc, cost = replay(df, e)
+    d = acc - ref_acc
+    b, c = int(((acc == 1) & (ref_acc == 0)).sum()), int(((acc == 0) & (ref_acc == 1)).sum())
+    mc = stats.binomtest(min(b, c), b + c).pvalue if b + c else 1.0
+    return {"router": name, "escalation_pct": np.mean(e) * 100, "accuracy_pct": acc.mean() * 100,
+            "correct": int(acc.sum()), "cost_per_1k_logged": cost.mean() * 1000,
+            "diff_vs_frontier_pp": d.mean() * 100, "mcnemar_vs_frontier": mc}
+
+
+rows = []
+ref = test.acc_s_hyb.values.astype(float)
+fincop_rates = {"exec-only (3.0%)": (test.exec_only_h == 0).values,
+                "full 4D (10.3%)": (test.pass_4d_h == 0).values}
+for label, e in fincop_rates.items():
+    rows.append(summary(f"FinCop cascade {label}, no Tier 1", test, e, ref))
+    p = e.mean()
+    # random: expected value, closed form
+    acc_r = (1 - p) * test.acc_h_sbx.mean() + p * test.acc_s_hyb.mean()
+    rows.append({"router": f"Random at {p*100:.1f}% (expected)", "escalation_pct": p * 100,
+                 "accuracy_pct": acc_r * 100, "correct": acc_r * len(test),
+                 "cost_per_1k_logged": (test.cost_h_sbx.mean() + p * test.cost_s_hyb.mean()) * 1000,
+                 "diff_vs_frontier_pp": (acc_r - ref.mean()) * 100, "mcnemar_vs_frontier": np.nan})
+wrong = (test.acc_h_sbx == 0).values
+rows.append(summary(f"Oracle (escalate every Haiku error, {wrong.mean()*100:.1f}%)", test, wrong, ref))
+helpful = wrong & (test.acc_s_hyb == 1).values
+rows.append(summary(f"Oracle (escalate only where Sonnet fixes it, {helpful.mean()*100:.1f}%)", test, helpful, ref))
+
+
+def routellm_scores(questions):
+    try:
+        from routellm.routers.routers import ROUTER_CLS
+    except ImportError:
+        sys.exit("pip install 'routellm[serve,eval]' first (check the import path against your installed version)")
+    router = ROUTER_CLS["bert"]()
+    return np.array([router.calculate_strong_win_rate(q) for q in questions])
+
+
+if args.routellm:
+    s_dev, s_test = routellm_scores(dev.question), routellm_scores(test.question)
+    for label, e in fincop_rates.items():
+        _, thr = escalate_top(s_dev, rate=np.mean((dev.pass_4d_h == 0) if "4D" in label else (dev.exec_only_h == 0)))
+        e_r, _ = escalate_top(s_test, threshold=thr)
+        rows.append(summary(f"RouteLLM-BERT, dev-calibrated to {label}", test, e_r, ref))
+    pd.DataFrame({"qid": test.qid, "routellm_bert": s_test}).to_csv(OUT / "router_scores_routellm.csv", index=False)
+
+if args.selfconf:
+    sys.path.insert(0, str(Path(__file__).parent))
+    import re
+    from common import CONFIDENCE_PROMPT, call, client, models  # noqa: E402
+    slm, _ = models()
+    cl = client()
+    # Context text was not logged in the v2 CSVs; rebuild it (needs Hugging Face access)
+    from contexts import finqa_contexts  # noqa: E402
+    ctx_dev, ctx_test = finqa_contexts(dev, test)
+
+    def conf(df, ctxs):
+        sc, co = [], []
+        for r, ctx in zip(df.itertuples(), ctxs):
+            if not isinstance(r.code_h, str) or r.exec_only_h == 0:
+                sc.append(0.0); co.append(0.0); continue  # crashed programs: escalate first
+            res = call(cl, slm, CONFIDENCE_PROMPT.format(context=ctx, question=r.question, program=r.code_h,
+                                                         answer=r.pred_h_sbx), 8)
+            m = re.search(r"[01](?:\.\d+)?", res["text"])
+            sc.append(float(m.group()) if m else 0.0); co.append(res["cost"])
+        return np.array(sc), np.array(co)
+    c_dev, _ = conf(dev, ctx_dev)
+    c_test, cc_test = conf(test, ctx_test)
+    for label in fincop_rates:
+        rate = np.mean((dev.pass_4d_h == 0) if "4D" in label else (dev.exec_only_h == 0))
+        _, thr = escalate_top(-c_dev, rate=rate)          # low confidence = escalate
+        e_s, _ = escalate_top(-c_test, threshold=thr)
+        r = summary(f"Self-confidence (FrugalGPT-style), dev-calibrated to {label}", test, e_s, ref)
+        r["cost_per_1k_logged"] += cc_test.mean() * 1000  # scorer calls are not free
+        rows.append(r)
+    pd.DataFrame({"qid": test.qid, "selfconf": c_test, "scorer_cost": cc_test}).to_csv(OUT / "router_scores_selfconf.csv", index=False)
+
+t = pd.DataFrame(rows)
+t.to_csv(OUT / "router_baselines.csv", index=False)
+pd.set_option("display.width", 200)
+print(t.round(3).to_string(index=False))

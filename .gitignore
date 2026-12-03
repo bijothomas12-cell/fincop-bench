@@ -10,3 +10,11 @@ __pycache__/
 # Large dataset/model caches & temporary logs
 # *.csv  (result CSVs are tracked)
 .cache/
+
+# LaTeX build artefacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+revision/paper/preview.pdf

@@ -1,0 +1,42 @@
+% ---------------------------------------------------------------------------
+% Appendix: code availability and prompts (checklist item 10)
+% Prompts are copied verbatim from fincop_v2_benchmark.py (call_direct, call_4d_program).
+% ---------------------------------------------------------------------------
+\appendix
+\section{Code, Data and Prompts}\label{app:prompts}
+Code, per-query logs, the adversarial and mutation suites, analysis scripts and the audit-record implementation are
+available at \url{https://github.com/bijothomas12-cell/fincop-bench}. Every number in this paper can be regenerated
+from the logged outputs with \texttt{python reproduce\_paper\_tables.py} and \texttt{python revision/analyses.py};
+neither needs an API key.
+
+Both tiers use the same two prompts; \texttt{\{context\}} is the concatenation of the top-5 retrieved excerpts
+separated by \texttt{-{}-{}-}, and \texttt{\{question\}} is the question text. Maximum output length is 150 tokens for
+the direct prompt and 512 for the PoT prompt.
+
+\paragraph{Tier 1 (direct answer).}
+{\scriptsize\begin{verbatim}
+Context:
+{context}
+
+Return ONLY the final answer (number or yes/no):
+{question}
+\end{verbatim}}
+
+\paragraph{Tiers 2 and 3 (Program-of-Thought).}
+{\scriptsize\begin{verbatim}
+Write a concise Python snippet assigning the final
+numerical answer to `result` using ONLY numbers from
+the context.
+If the question asks for a percentage, express `result`
+as a decimal (e.g., 14.5% -> 0.145).
+Output ONLY valid Python inside ```python ... ```.
+
+Context:
+{context}
+
+Question: {question}
+\end{verbatim}}
+\noindent (Line breaks inside sentences are added here for width; the prompts send each sentence, and the Tier~1
+instruction with its question, on one line.) The program is taken from the first \texttt{```python} block and executed with \texttt{python -I} in a child
+process with a 2-second timeout and a restricted set of built-ins (\texttt{abs}, \texttt{round}, \texttt{min},
+\texttt{max}, \texttt{sum}, \texttt{pow}, \texttt{float}, \texttt{int}, \texttt{len}) plus the \texttt{math} module.

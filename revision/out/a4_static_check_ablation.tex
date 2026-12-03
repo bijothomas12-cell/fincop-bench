@@ -1,0 +1,17 @@
+\begin{tabular}{lrrrrr}
+\toprule
+Variant (FinQA, $n=300$) & Static flags & Prec.\ (\%) & Recall (\%) & Acc.\ (\%) & Esc.\ (\%) \\
+\midrule
+Exec-only (no static checks) & 0 & -- & 0.0 & 73.7 & 3.0 \\
+Full 4D (as reported, cap 5.0) & 22 & 31.8 & 9.3 & 73.7 & 10.3 \\
+Leave out V\_evid & 13 & 46.2 & 8.0 & 73.7 & 7.3 \\
+Leave out V\_unit & 20 & 35.0 & 9.3 & 73.7 & 9.7 \\
+Leave out V\_sem & 14 & 28.6 & 5.3 & 73.7 & 7.7 \\
+V\_unit scale rule only (no \% cap) & 21 & 33.3 & 9.3 & 73.7 & 10.0 \\
+V\_unit \% cap only (no scale rule) & 21 & 33.3 & 9.3 & 73.7 & 10.0 \\
+V\_unit \% cap = 1 & 26 & 26.9 & 9.3 & 73.3 & 11.7 \\
+V\_unit \% cap = 2 & 23 & 30.4 & 9.3 & 73.7 & 10.7 \\
+V\_unit \% cap = 10 & 21 & 33.3 & 9.3 & 73.7 & 10.0 \\
+V\_unit \% cap = 100 & 21 & 33.3 & 9.3 & 73.7 & 10.0 \\
+\bottomrule
+\end{tabular}

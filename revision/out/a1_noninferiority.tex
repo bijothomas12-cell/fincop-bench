@@ -1,0 +1,23 @@
+\begin{tabular}{llrrrrrr}
+\toprule
+Dataset & Configuration vs.\ reference & Acc. & $\Delta$ (pp) & 90\% CI (pp) & TOST $\pm$2 & TOST $\pm$3 & TOST $\pm$5 \\
+\midrule
+FinQA & 2 SLM+PoT (no fallback) vs.\ BM25 & 72.0 & -2.67 & [-4.86, -0.48] & 0.6922 & 0.4009 & 0.0398 \\
+FinQA & 5 Two-tier cascade vs.\ BM25 & 73.3 & -1.33 & [-3.24, +0.57] & 0.2820 & 0.0749 & 0.0008 \\
+FinQA & 6a FinCop Exec-Only vs.\ BM25 & 73.7 & -1.00 & [-2.98, +0.98] & 0.2031 & 0.0487 & 0.0005 \\
+FinQA & 6b FinCop full 4D vs.\ BM25 & 73.7 & -1.00 & [-2.98, +0.98] & 0.2031 & 0.0487 & 0.0005 \\
+FinQA & 6c FinCop 4D + regulatory-topic gate vs.\ BM25 & 74.0 & -0.67 & [-2.57, +1.24] & 0.1248 & 0.0222 & 0.0001 \\
+FinQA & 6a' FinCop Exec-Only, Tier 3 BM25 (as described in paper) vs.\ BM25 & 73.7 & -1.00 & [-2.98, +0.98] & 0.2031 & 0.0487 & 0.0005 \\
+FinQA & 6b' FinCop full 4D, Tier 3 BM25 (as described in paper) vs.\ BM25 & 73.3 & -1.33 & [-3.24, +0.57] & 0.2820 & 0.0749 & 0.0008 \\
+FinQA & 2 SLM+PoT (no fallback) vs.\ hybrid & 72.0 & -1.33 & [-3.91, +1.25] & 0.3351 & 0.1438 & 0.0099 \\
+FinQA & 5 Two-tier cascade vs.\ hybrid & 73.3 & +0.00 & [-2.20, +2.20] & 0.0677 & 0.0127 & 0.0001 \\
+FinQA & 6a FinCop Exec-Only vs.\ hybrid & 73.7 & +0.33 & [-2.07, +2.73] & 0.1265 & 0.0339 & 0.0007 \\
+FinQA & 6b FinCop full 4D vs.\ hybrid & 73.7 & +0.33 & [-1.94, +2.60] & 0.1135 & 0.0268 & 0.0004 \\
+FinQA & 6c FinCop 4D + regulatory-topic gate vs.\ hybrid & 74.0 & +0.67 & [-1.54, +2.87] & 0.1594 & 0.0408 & 0.0007 \\
+FinQA & 6a' FinCop Exec-Only, Tier 3 BM25 (as described in paper) vs.\ hybrid & 73.7 & +0.33 & [-2.07, +2.73] & 0.1265 & 0.0339 & 0.0007 \\
+FinQA & 6b' FinCop full 4D, Tier 3 BM25 (as described in paper) vs.\ hybrid & 73.3 & +0.00 & [-2.34, +2.34] & 0.0795 & 0.0175 & 0.0002 \\
+ConvFinQA & 2 SLM+PoT (no fallback) vs.\ hybrid & 62.0 & -4.67 & [-10.17, +0.83] & 0.7883 & 0.6917 & 0.4601 \\
+ConvFinQA & 4a FinCop Exec-Only vs.\ hybrid & 66.0 & -0.67 & [-5.49, +4.16] & 0.3240 & 0.2124 & 0.0696 \\
+ConvFinQA & 4b FinCop full 4D vs.\ hybrid & 66.0 & -0.67 & [-5.23, +3.90] & 0.3147 & 0.1994 & 0.0591 \\
+\bottomrule
+\end{tabular}

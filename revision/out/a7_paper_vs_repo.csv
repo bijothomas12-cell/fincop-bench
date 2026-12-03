@@ -1,0 +1,8 @@
+dataset,quantity,paper,repository
+FinQA,6c accuracy %,73.7,74.0
+FinQA,"6b TOST p (vs hybrid, 5pp)",0.0001,0.0004
+FinQA,Baseline 2 TOST p,0.0012,0.0099
+FinQA,6b 90% CI (pp),"[-1.87, +2.53]","[-1.94, +2.60]"
+FinQA,Frontier hybrid cost $/1k (logged),21.79,14.53
+FinQA,6a saving % (logged costs),59.9,91.0
+FinQA,6a saving % (paper 4.5 rates),59.9,59.0

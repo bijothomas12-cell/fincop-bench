@@ -1,0 +1,19 @@
+\begin{tabular}{llrrrrrr}
+\toprule
+Dataset & Configuration & Acc.\ (\%) & Esc.\ (\%) & \$/1k (logged) & Saving (\%) & \$/1k (rescaled) & Saving (\%) \\
+\midrule
+FinQA & 1 SLM direct & 29.0 & 0.0 & 0.76 & 94.8 & 7.58 & 65.2 \\
+FinQA & 2 SLM+PoT & 72.0 & 0.0 & 0.82 & 94.3 & 8.21 & 62.3 \\
+FinQA & 3 Frontier BM25 & 74.7 & 100.0 & 14.73 & -1.4 & 22.09 & -1.4 \\
+FinQA & 4 Frontier hybrid (ref) & 73.3 & 100.0 & 14.53 & 0.0 & 21.79 & 0.0 \\
+FinQA & 5 Cascade & 73.3 & 10.3 & 2.49 & 82.9 & 10.71 & 50.8 \\
+FinQA & 6a Exec-Only & 73.7 & 3.0 & 1.31 & 91.0 & 8.93 & 59.0 \\
+FinQA & 6b full 4D & 73.7 & 10.3 & 2.49 & 82.9 & 10.70 & 50.9 \\
+FinQA & 6c 4D + gate & 74.0 & 12.3 & 2.77 & 80.9 & 10.99 & 49.6 \\
+ConvFinQA & 1 SLM direct & 35.3 & 0.0 & 0.84 & 95.0 & 8.40 & 66.9 \\
+ConvFinQA & 2 SLM+PoT & 62.0 & 0.0 & 0.91 & 94.6 & 9.12 & 64.1 \\
+ConvFinQA & 3 Frontier hybrid (ref) & 66.7 & 100.0 & 16.94 & 0.0 & 25.41 & 0.0 \\
+ConvFinQA & 4a Exec-Only & 66.0 & 9.3 & 2.66 & 84.3 & 11.74 & 53.8 \\
+ConvFinQA & 4b full 4D & 66.0 & 20.0 & 4.40 & 74.0 & 14.35 & 43.5 \\
+\bottomrule
+\end{tabular}

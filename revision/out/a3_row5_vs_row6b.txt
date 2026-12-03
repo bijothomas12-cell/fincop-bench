@@ -1,0 +1,1 @@
+Row 5 and Row 6b differ on 2 of 300 queries (the Tier-1 boolean ones). Accuracy 220 vs 221; cost/1k (logged) 2.4878 vs 2.4866; escalation 10.33% vs 10.33%. The difference is below the 2-decimal rounding in Table II.

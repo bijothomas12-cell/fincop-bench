@@ -1,0 +1,3 @@
+dataset,n,current_hits,expanded_hits,expanded_slm_pot_correct,expanded_frontier_correct,frontier_wins_losses,mcnemar_p
+FinQA test,300,6,9,6,7,1/0,1.0
+FinQA dev,100,2,4,4,3,0/1,1.0
