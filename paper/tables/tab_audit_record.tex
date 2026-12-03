@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\caption{First Record of the Signed FinQA Audit Log (v2 Schema, Row 6b)}
+\label{tab:audit}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\columnwidth}{@{}>{\ttfamily\scriptsize}l>{\ttfamily\scriptsize\raggedright\arraybackslash}X@{}}
+\toprule
+\normalfont\footnotesize\textbf{Field} & \normalfont\footnotesize\textbf{Canonical JSON value} \\
+\midrule
+schema & "fincop-audit/2" \\
+query\_id & "finqa\_test\_finqa163" \\
+retrieval.doc\_indices & [0,58,34,127,216] \\
+retrieval.passage\_sha256 & null (not logged in this run) \\
+extracted\_literals & [52.25,39.95] \\
+generator.model\_id & "claude-haiku-5-5" \\
+generator.prompt\_sha256 & "23648539ee53997a\ldots" \\
+generator.temperature & null (model default; not settable) \\
+program & "result = 52.25 - 39.95" \\
+validation & all four checks true \\
+outcome.raw\_value & 12.299999999999997 \\
+outcome.display\_value & "12.3" \\
+chain.seq / prev & 0 / "0000\ldots0000" \\
+record\_sha256 & "bf21aad87b0ba8c32728be67fad05603\newline\phantom{"}a878b12798252f2e6cabe154271cf3f2" \\
+signature & none over record\_sha256 \\
+\bottomrule
+\end{tabularx}
+\tabnote{Serialised with RFC~8785; \texttt{record\_sha256} covers every field except itself and the signature. Chain head after 300 records: \texttt{102293461bb78e60\ldots} (full value in \texttt{fincop\_audit\_v2\_finqa\_n300.anchor.json}).}
+\end{table}

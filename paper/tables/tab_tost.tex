@@ -1,0 +1,35 @@
+\begin{table}[t]
+\centering
+\caption{Paired Non-Inferiority Against Both Frontier References at Three Margins}
+\label{tab:tost}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+ & \textbf{$\Delta$} & \textbf{90\% CI} & \multicolumn{3}{c}{\textbf{TOST $p$}} \\
+\cmidrule(l){4-6}
+\textbf{Configuration} & \textbf{(pp)} & \textbf{(pp)} & \textbf{$\pm$2\,pp} & \textbf{$\pm$3\,pp} & \textbf{$\pm$5\,pp} \\
+\midrule
+\grouphead{6}{FinQA vs.\ Frontier + PoT (BM25, 74.7\%)}
+2.\ SLM + PoT & $-$2.67 & [$-$4.86, $-$0.48] & 0.6922 & 0.4009 & 0.0398 \\
+5.\ Two-tier cascade & $-$1.33 & [$-$3.24, +0.57] & 0.2820 & 0.0749 & 0.0008 \\
+6a.\ \textbf{FinCop} Exec-Only & $-$1.00 & [$-$2.98, +0.98] & 0.2031 & 0.0487 & 0.0005 \\
+6b.\ \textbf{FinCop} 4D & $-$1.00 & [$-$2.98, +0.98] & 0.2031 & 0.0487 & 0.0005 \\
+6c.\ \textbf{FinCop} 4D + topic gate & $-$0.67 & [$-$2.57, +1.24] & 0.1248 & 0.0222 & 0.0001 \\
+\midrule
+\grouphead{6}{FinQA vs.\ Frontier + PoT (hybrid, 73.3\%)}
+2.\ SLM + PoT & $-$1.33 & [$-$3.91, +1.25] & 0.3351 & 0.1438 & 0.0099 \\
+5.\ Two-tier cascade & +0.00 & [$-$2.20, +2.20] & 0.0677 & 0.0127 & 0.0001 \\
+6a.\ \textbf{FinCop} Exec-Only & +0.33 & [$-$2.07, +2.73] & 0.1265 & 0.0339 & 0.0007 \\
+6b.\ \textbf{FinCop} 4D & +0.33 & [$-$1.94, +2.60] & 0.1135 & 0.0268 & 0.0004 \\
+6c.\ \textbf{FinCop} 4D + topic gate & +0.67 & [$-$1.54, +2.87] & 0.1594 & 0.0408 & 0.0007 \\
+\midrule
+\grouphead{6}{ConvFinQA vs.\ Frontier + PoT (hybrid, 66.7\%)}
+2.\ SLM + PoT & $-$4.67 & [$-$10.17, +0.83] & 0.7883 & 0.6917 & 0.4601 \\
+4a.\ \textbf{FinCop} Exec-Only & $-$0.67 & [$-$5.49, +4.16] & 0.3240 & 0.2124 & 0.0696 \\
+4b.\ \textbf{FinCop} 4D & $-$0.67 & [$-$5.23, +3.90] & 0.3147 & 0.1994 & 0.0591 \\
+\bottomrule
+\end{tabular*}
+\tabnote{$\Delta$ = configuration minus reference accuracy; paired-$t$ TOST on per-query differences. FinCop's Tier~3 uses the hybrid retriever in all rows.}
+\end{table}

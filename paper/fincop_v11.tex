@@ -1,0 +1,373 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\tabnote}[1]{\par\vspace{3pt}\parbox{\linewidth}{\raggedright\scriptsize #1}}
+\newcommand{\grouphead}[2]{\multicolumn{#1}{@{}l}{\textit{#2}}\\[1pt]}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+\usepackage[hidelinks]{hyperref}
+
+% =====================================================================
+% v10: every number below is reproduced from the released run logs by
+% reproduce_paper_tables.py (repository root). Model IDs, prices,
+% decoding settings, retrieval pool and 4D rules now match the code.
+% =====================================================================
+
+\begin{document}
+
+% v11: title reframed around control effectiveness (the gap).
+\title{FinCop: Testing Which Checks Catch Calculation Errors in Low-Cost Financial AI}
+
+\author{\IEEEauthorblockN{Bijo Thomas\IEEEauthorrefmark{1}, Sheethu Jo\IEEEauthorrefmark{2}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}ACU Co-Lab, Faculty of Law and Business, Australian Catholic University, North Sydney, NSW, Australia}
+\IEEEauthorblockA{\IEEEauthorrefmark{2}AI Factory, Information Technology Department, Australian Catholic University, North Sydney, NSW, Australia}
+}
+
+\maketitle
+
+\begin{abstract}
+Since April 2026, US banking supervisors have excluded generative AI from model risk guidance and left institutions to choose and justify their own controls, yet the financial NLP literature proposes controls for numerical question answering without measuring how well each one works. We address this gap with \textbf{FinCop}, a multi-tier financial Retrieval-Augmented Generation (RAG) architecture that routes queries to a Small Language Model (SLM) writing Program-of-Thought (PoT) code, escalates programs that fail validation to a frontier model, and records every routing decision in a \textbf{hash-chained JSON audit log}. Validation (\texttt{4D-Validate}) combines a runtime execution check ($V_{\text{exec}}$) with three rule-based Abstract Syntax Tree (AST) checks: literal grounding ($V_{\text{evid}}$), unit-scale consistency ($V_{\text{unit}}$), and question--operation alignment ($V_{\text{sem}}$). Evaluated with Claude Haiku~5.5 and Sonnet~5.5 on FinQA ($n = 300$), ConvFinQA ($n = 150$), and a five-case adversarial unit/scale/restatement suite, FinCop is statistically non-inferior to always-frontier inference on FinQA ($73.7\%$ vs.\ $73.3\%$, paired difference $+0.33$\,pp, $90\%$ CI $[-1.94, +2.60]$\,pp, TOST $p = 0.0004$ at $\pm 5$\,pp) and comparable on ConvFinQA ($66.0\%$ vs.\ $66.7\%$, McNemar's $p = 1.000$), while cutting API costs by \textbf{82.9\%--91.0\%} on FinQA (\$1.31--\$2.49 vs.\ \$14.53 per 1,000 queries) and \textbf{74.0\%--84.3\%} on ConvFinQA (\$2.66--\$4.40 vs.\ \$16.94). Disaggregated analysis shows that runtime gating delivers the measurable triage value: $V_{\text{exec}}$ flags are always errors ($100\%$ precision), whereas the three static checks flag errors at chance level on natural queries ($31.3\%$--$31.8\%$ precision; Fisher's exact $p \ge 0.46$) and, on the adversarial suite, flag explicit scale conversions for review even when the SLM's answer is correct. We therefore position the static checks as a conservative human-review policy for unit conversions rather than as error detectors, and report a second negative finding: retrieval entropy does not predict errors on FinQA (AUROC $= 0.494$).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Financial NLP, Retrieval-Augmented Generation, Program-of-Thought, Selective Prediction, LLM Routing, Auditability
+\end{IEEEkeywords}
+
+\section{Introduction}
+Financial analysts, credit underwriters, and compliance teams increasingly rely on Retrieval-Augmented Generation (RAG) pipelines to extract metrics and compute financial ratios from SEC 10-K filings and earnings releases \cite{chen2021finqa, chen2022convfinqa, islam2023financebench}. However, deploying general-purpose RAG systems in institutional finance exposes three operational bottlenecks:
+
+\begin{enumerate}
+    \item \textbf{The Cost--Accuracy Trade-off:} Frontier reasoning models achieve strong multi-step numerical accuracy, yet running every query through a frontier model costs \$14.53--\$16.94 per 1,000 queries in our setting. Small Language Models (SLMs) are nearly $18\times$ cheaper (\$0.82--\$0.91/1k with code execution) but suffer severe arithmetic errors when answering directly ($29.0\%$ accuracy on FinQA without code execution).
+    \item \textbf{The Execution-vs.-Correctness Fallacy:} Program-of-Thought (PoT) prompting \cite{chen2023pot, gao2023pal} delegates calculation to Python. However, exit code $0$ does not guarantee financial validity: an SLM script computing \texttt{result = (100 - 80) / 80 * 100} exits cleanly even when it mixes thousands with millions, returns an unnormalized percentage ($25.0$ instead of $0.25$), or hard-codes a number absent from the filing. Subtler failures, such as selecting a plausible but wrong table row, also pass silently; Section~\ref{sec:disagg_4d} quantifies how many of each FinCop catches.
+    \item \textbf{Controls Without Evidence:} On April~17, 2026, the US banking agencies replaced SR~11-7 with SR~26-2, whose scope explicitly excludes generative and agentic AI as ``novel and rapidly evolving'' and directs each banking organization's own risk management and governance practices to determine appropriate controls \cite{frb2026sr262}. An institution deploying an LLM for financial calculations must therefore select its own controls and defend them with evidence: how often each control flags a real error, how many errors it misses, what it costs, and what record it leaves for review.
+\end{enumerate}
+
+\textbf{The gap.} Recent financial QA systems propose such controls---budget-tiered verifiers \cite{jenq2026budgetverify}, contract-governed execution with abstention \cite{ko2026verifiquant}, small-model multi-agent pipelines with lightweight verification \cite{liu2025finman}---and general work adds human deferral to model cascades \cite{fanconi2025cascaded} and lifecycle audit trails for LLMs \cite{ojewale2026audittrails}. To our knowledge, however, no study evaluates each control \emph{as a control}: its precision against the base error rate, its recall on known error types, its cost, and the residual risk it leaves, together with cost routing and a tamper-evident record of every decision (Table~\ref{tab:novelty_comparison}). That evidence is what SR~26-2 now asks institutions to supply for themselves.
+
+To address this gap, we present \textbf{FinCop}, a multi-tier financial RAG framework coupling cost-efficient SLM execution with \texttt{4D-Validate}, materiality gating, and a hash-chained JSON audit trail, and we use it to audit which controls actually work. This paper makes four contributions:
+\begin{itemize}
+    \item \textbf{A Control-Effectiveness Audit (\texttt{4D-Validate}):} A lightweight runtime-and-AST gate checking execution ($V_{\text{exec}}$), literal grounding ($V_{\text{evid}}$), unit/scale consistency ($V_{\text{unit}}$), and operator alignment ($V_{\text{sem}}$). We separate $V_{\text{exec}}$ from the three static checks and show that runtime gating alone accounts for the measurable triage value, while the static checks act as a conservative review policy for scale conversions---a negative result we report in full with per-check ablations.
+    \item \textbf{Dual Operating Modes \& Materiality Gating:} We evaluate a \emph{Cost-Optimal Exec-Only Gate} (\$1.31/1k on FinQA, $91.0\%$ savings) alongside an \emph{Audit-Triage Mode} (\$2.49/1k, $82.9\%$ savings) and an \emph{Active Materiality Gate} ($I(q)=1 \rightarrow$ Tier~3), quantifying accuracy and cost on regulatory/solvency queries.
+    \item \textbf{Statistical \& Adversarial Evaluation:} Using a dev-frozen threshold ($\tau^*$), a $\pm 5.0$\,pp TOST non-inferiority test, bootstrap confidence intervals, and paired McNemar's tests across FinQA ($n=300$), ConvFinQA ($n=150$), and an adversarial stress suite, we establish statistical non-inferiority on FinQA and report per-trap flag and accuracy breakdowns.
+    \item \textbf{Hash-Chained Provenance Audit Log:} Every routed query is serialized into a canonical 10-field JSON record, chained by SHA-256 digests, linking model identifier, retrieved document indices, extracted literals, validation outcomes, routing tier, and status.
+\end{itemize}
+
+\section{Related Work and Novelty Positioning}
+% v11: related work expanded and organised by control type; Table I is a gap matrix.
+\textbf{Cost-aware routing and cascades.} Sequential cascades \cite{chen2023frugalgpt} and preference-trained routers \cite{ong2024routellm} send easy queries to cheaper models. In financial QA, FinMAN enables small (e.g., 8B) models to solve numerical questions through formula selection, extraction, and calculation agents with a lightweight verification step \cite{liu2025finman}, and BudgetVerify routes each generated FinQA answer to one of three verification tiers using a classifier trained on offline correctness and token cost \cite{jenq2026budgetverify}. These works optimize the accuracy--cost trade-off but do not report how often each verifier's flags correspond to real errors, nor do they provide abstention or decision records.
+
+\textbf{Verification and governed execution.} Program-of-Thought \cite{chen2023pot} and PAL \cite{gao2023pal} delegate arithmetic to an interpreter, and LEVER learns to rerank programs using execution results \cite{ni2023lever}. VerifiQuant packages financial formulas into contracts with applicability, input, boundary, and ambiguity gates, abstains when a question does not justify a numeric answer, and logs a diagnostic report per query \cite{ko2026verifiquant}; it reports latency but not token cost, does not route between small and large models, and makes no regulatory compliance claim. Our static checks resemble lighter-weight versions of such gates; our contribution is to measure whether they work on naturally occurring errors.
+
+\textbf{Human deferral and audit trails.} Cascades that defer uncertain cases to a human expert have been studied for general and medical QA \cite{fanconi2025cascaded}, and lifecycle audit trails have been proposed as tamper-evident ledgers linking model provenance to governance records \cite{ojewale2026audittrails}. Neither has been evaluated for per-calculation records in financial QA.
+
+\textbf{Benchmarks and query difficulty.} FinQA \cite{chen2021finqa}, ConvFinQA \cite{chen2022convfinqa}, TAT-QA \cite{zhu2021tatqa}, and FinanceBench \cite{islam2023financebench} highlight the fragility of hybrid table-and-text numerical reasoning. Query Performance Prediction studies use retrieval score dispersion to estimate difficulty \cite{shtok2012qpp}, which motivates (and, in our setting, fails to support) entropy-based routing.
+
+Table~\ref{tab:novelty_comparison} summarizes which properties each line of work covers. FinCop is the only system we found that combines cost routing with per-control effectiveness measurement, human deferral, and per-decision audit records; it does not yet validate its controls against a regulatory taxonomy.
+
+\begin{table*}[t]
+\centering
+\caption{Gap Matrix: Properties Covered by Prior Work and FinCop}
+\label{tab:novelty_comparison}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}*{6}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\textbf{Work} & \textbf{Cost-aware model tiering} & \textbf{Verifies numeric output} & \textbf{Per-control effectiveness vs.\ base rate} & \textbf{Abstention / human deferral} & \textbf{Per-decision audit record} & \textbf{Regulatory control framing} \\
+\midrule
+FrugalGPT \cite{chen2023frugalgpt} & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+RouteLLM \cite{ong2024routellm} & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+PoT / PAL / LEVER \cite{chen2023pot, gao2023pal, ni2023lever} & $\times$ & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+Cascaded human--AI \cite{fanconi2025cascaded} & $\checkmark$ & $\circ$ & $\times$ & $\checkmark$ & $\times$ & $\times$ \\
+FinMAN \cite{liu2025finman} & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+BudgetVerify \cite{jenq2026budgetverify} & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+VerifiQuant \cite{ko2026verifiquant} & $\times$ & $\checkmark$ & $\circ$ & $\checkmark$ & $\circ$ & $\times$ \\
+LLM audit trails \cite{ojewale2026audittrails} & $\times$ & $\times$ & $\times$ & $\times$ & $\circ$ & $\circ$ \\
+\midrule
+\textbf{FinCop (this work)} & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\circ$ & $\circ$ \\
+\bottomrule
+\end{tabularx}
+\tabnote{$\checkmark$ = covered; $\circ$ = partly covered; $\times$ = not covered. VerifiQuant evaluates gate-level false acceptance on a trap set and logs diagnostic reports; LLM audit trails operate at the model-lifecycle level rather than per calculation. FinCop's audit records are reconstructed post hoc in this study (Section~\ref{sec:audit_proto}), and its controls are framed against SR~26-2 but not validated by practitioners.}
+\end{table*}
+
+\section{The FinCop Architecture}
+Figure~\ref{fig:architecture} illustrates the end-to-end FinCop pipeline. For each evaluation split, the candidate pool $\mathcal{D}$ contains the table-and-text contexts of all sampled questions in that split (e.g., $300$ documents for the FinQA test sample), one document per question. Sparse BM25 ranks these documents and returns the top-$k$ ($k=5$) as context $C$ for Tiers~1 and~2; Tier~3 uses a normalized hybrid score ($0.5\,\tilde{s}_{\text{BM25}} + 0.5\,\tilde{s}_{\text{BGE}}$, with BGE-small-en-v1.5 embeddings).
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.65cm and 0.75cm,
+    box/.style={rectangle, draw=black!75, rounded corners=3pt, thick, align=center, minimum height=0.95cm, font=\scriptsize, fill=blue!4},
+    gate/.style={diamond, draw=orange!80!black, thick, align=center, aspect=2.3, inner sep=1.5pt, font=\scriptsize, fill=orange!8},
+    tier/.style={rectangle, draw=teal!75!black, rounded corners=3pt, thick, align=center, minimum height=1.0cm, font=\scriptsize, fill=teal!6},
+    audit/.style={rectangle, draw=purple!70!black, dashed, thick, rounded corners=3pt, align=center, font=\scriptsize, fill=purple!5},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+\node[box] (q) {\textbf{Financial Query $q$}\\+ Candidate Pool $\mathcal{D}$};
+\node[box, right=of q] (bm25) {\textbf{Sparse BM25}\\Top-$k$ ($k=5$) Context $C$\\Extract $M(q), I(q)$};
+\node[gate, right=of bm25] (r1) {Materiality Gate\\$I(q)=1$?\\(Active Mode only)};
+\node[gate, below=0.85cm of r1] (m1) {Boolean Query\\$M(q)=0$?};
+\node[tier, left=0.85cm of m1] (t1) {\textbf{Tier 1: SLM Direct}\\(Yes/No Questions)\\Cost: \$0.76 / 1k};
+\node[tier, right=0.85cm of m1] (t2) {\textbf{Tier 2: SLM + PoT}\\Isolated Subprocess\\Generate Code $P_{\text{SLM}}$};
+\node[gate, right=0.8cm of t2] (v4d) {\textbf{\texttt{4D-Validate}}\\($V_{\text{exec}}, V_{\text{evid}},$\\$V_{\text{unit}}, V_{\text{sem}}$)};
+\node[tier, above=0.95cm of v4d] (t3) {\textbf{Tier 3: Frontier PoT}\\Hybrid BM25+BGE\\+ \texttt{4D-Validate} ($P_{\text{FRT}}$)};
+\node[audit, right=0.8cm of v4d] (aud) {\textbf{Hash-Chained Audit}\\10-Field JSON +\\Status / Output $\hat{y}$};
+
+\draw[arr] (q) -- (bm25);
+\draw[arr] (bm25) -- (r1);
+\draw[arr] (r1) -- node[above, font=\scriptsize]{Yes (Active Mode)} (t3);
+\draw[arr] (r1) -- node[right, font=\scriptsize]{No / Default} (m1);
+\draw[arr] (m1) -- node[above, font=\scriptsize]{Yes} (t1);
+\draw[arr] (m1) -- node[above, font=\scriptsize]{No} (t2);
+\draw[arr] (t2) -- (v4d);
+\draw[arr] (v4d) -- node[right, font=\scriptsize]{Fail (Escalate / HITL)} (t3);
+\draw[arr] (v4d) -- node[above, font=\scriptsize]{Pass} (aud);
+\draw[arr] (t3) -| (aud);
+\draw[arr] (t1) |- ([yshift=-0.55cm]t1.south) -| (aud);
+\end{tikzpicture}%
+}
+\caption{End-to-end FinCop three-tier routing and \texttt{4D-Validate} architecture. In Active Mode, high-materiality queries ($I(q)=1$) route directly to Tier~3; in Default Mode, all queries bypass the materiality gate and enter Tier~1 (yes/no questions, $M(q)=0$) or Tier~2 (SLM Program-of-Thought, $M(q)=1$). Programs failing \texttt{4D-Validate} escalate to Tier~3 (or human compliance review); if Tier~3 also fails validation, the output is emitted with an explicit \texttt{ABSTAIN\_HUMAN\_REVIEW} status flag.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Materiality and Intent Routing}
+We initially evaluated softmax-normalized BM25 score entropy $U(q) = -(\ln k)^{-1}\sum_{j=1}^k p_j \ln(p_j+\epsilon)$ with temperature $\gamma = 10.0$ as an uncertainty signal, but dev tuning selected $\tau^* = 1.0$ (Section~\ref{sec:neg_findings}), so $U(q)$ is inactive in our routing policy. FinCop instead uses two deterministic lexical indicators: (i) a \textbf{financial materiality indicator} $I(q) \in \{0,1\}$, set by a case-insensitive pattern over regulatory, solvency, and credit terms (\emph{capital adequacy, Tier~1, debt-to-equity, leverage, covenant, solvency, liquidity, impairment, net loss, regulatory, allowance for credit, provision}); and (ii) a \textbf{boolean-question indicator} $M(q) \in \{0,1\}$, with $M(q)=0$ when the question begins with \emph{did, was, were, is, are, does, do, has,} or \emph{have}, and $M(q)=1$ otherwise:
+\begin{equation}
+R(q) =
+\begin{cases}
+\text{Tier 3}, & \text{if } I(q)=1 \text{ (Active Mode)}, \\
+\text{Tier 1}, & \text{else if } M(q)=0 \text{ and } I(q)=0, \\
+\text{Tier 2}, & \text{otherwise.}
+\end{cases}
+\end{equation}
+
+\subsection{Four-Dimensional Program Validation (\texttt{4D-Validate})}
+Rather than trusting any Python snippet exiting with code $0$, \texttt{4D-Validate} evaluates candidate program $P$ against retrieved context $C$ and query $q$ across four heuristic runtime and AST checks:
+\begin{enumerate}
+    \item \textbf{Execution Validity ($V_{\text{exec}}$):} $P$ runs in an isolated child process (\texttt{python -I}, $2.0$\,s timeout, restricted mathematical built-ins only) and must assign a finite scalar to \texttt{result}. A response without a parsable code block also fails.
+    \item \textbf{Evidence Grounding ($V_{\text{evid}}$):} We parse the Python AST (\texttt{ast.walk}) to extract the absolute values of numeric literals, excluding structural constants $\{0,1,2,3,4,5,10,12,100\}$ and years $1990$--$2030$, giving $L(P)$. Let $N(C)$ denote the absolute values of all numbers in $C$ together with their $\times 10^{\pm 3}$ scale equivalents, and let $g(x) = \mathbb{I}[\exists c \in N(C): |x - c| \le \max(10^{-3}, 0.005\,c)]$. Then (with $V_{\text{evid}}=1$ when $L(P)$ is empty):
+    \begin{equation}
+    V_{\text{evid}} = \mathbb{I}\Big[\tfrac{1}{|L(P)|}\textstyle\sum_{x \in L(P)} g(x) \ge 0.75\Big].
+    \end{equation}
+    \item \textbf{Unit \& Scale Consistency ($V_{\text{unit}}$):} Flags (a) percentage questions where $|\texttt{result}| > 5.0$ (unnormalized percentages), and (b) programs multiplying by a literal $10^3$ or $10^6$ when $q$ mentions none of \emph{thousand, million,} or \emph{billion}.
+    \item \textbf{Semantic Operation Alignment ($V_{\text{sem}}$):} Requires a division (\texttt{ast.Div}) when $q$ asks for a percentage, ratio, average, mean, proportion, margin, return, or rate, and a subtraction or division when $q$ asks for a change, difference, increase, decrease, or growth.
+\end{enumerate}
+A Tier~2 program passes if $V_{\text{exec}} \land V_{\text{evid}} \land V_{\text{unit}} \land V_{\text{sem}} = 1$. Any failure escalates to Tier~3 (or human compliance review). If Tier~3's generated program $P_{\text{FRT}}$ \emph{also} fails \texttt{4D-Validate}, FinCop emits its best-effort numerical output tagged with \texttt{"status": "ABSTAIN\_HUMAN\_REVIEW"} so downstream compliance workflows block automated sign-off.
+
+\subsection{Hash-Chained Provenance Audit Protocol}
+\label{sec:audit_proto}
+Each routed query is serialized into a canonical JSON record (\texttt{json.dumps(..., sort\_keys=True)}) with ten fields: (1) query ID, (2) retrieved document indices, (3) AST-extracted literals, (4) materiality flag $I(q)$, (5) generator model ID, (6) complete Python source code, (7) validation booleans, (8) outcome (routing tier, status, and raw numerical prediction), (9) the previous record's digest, and (10) the SHA-256 digest computed over fields 1--9.
+
+\section{Experimental Methodology}
+
+\subsection{Datasets and Zero-Leakage Protocol}
+We evaluate FinCop on the FLARE releases of FinQA and ConvFinQA (\texttt{ChanceFocus/flare-finqa}, \texttt{ChanceFocus/flare-convfinqa}), sampling with fixed random seed $42$:
+\begin{itemize}
+    \item \textbf{FinQA ($n = 300$ test + $n = 100$ dev) \cite{chen2021finqa}:} Single-turn numerical reasoning over SEC 10-K tables and surrounding text. We tune the routing threshold $\tau^* \in \{0.40, 0.55, 0.70, 0.80, 0.90, 1.00\}$ exclusively on $n = 100$ queries from the validation split, maximizing mean accuracy minus $3.0\times$ mean cost per query (USD), and freeze $\tau^* = 1.0$ before evaluating once on $n = 300$ held-out test queries.
+    \item \textbf{ConvFinQA ($n = 150$) \cite{chen2022convfinqa}:} We evaluate the frozen policy without re-tuning on $150$ conversations sampled from the FLARE ConvFinQA test split. Each item is a distinct conversation whose prompt includes the prior turns, and we score the final question.
+    \item \textbf{Adversarial Stress Suite:} Five hand-built cases, one per institutional trap: Trap~0 (thousands-to-millions unit conversion), Trap~1 (operating vs.\ total revenue row distraction), Trap~2 (parenthetical negative net losses), Trap~3 (billions-vs.-millions debt-to-equity scaling), and Trap~4 (restated vs.\ originally reported prior-year figures). Each case is submitted $10$ times to each model ($50$ calls per model) to capture sampling variability.
+\end{itemize}
+
+\subsection{Models, Pricing, Baselines, and Statistical Protocol}
+All runs use \texttt{claude-haiku-5-5} as the Tier~1/2 SLM and \texttt{claude-sonnet-5-5} as the Tier~3 frontier model, called once per query at the API's default sampling temperature. Costs are computed from the token usage returned by each API call at Anthropic standard list prices\footnote{\url{https://platform.claude.com/docs/en/about-claude/pricing}, accessed December 2026.}: \$0.10/\$0.50 per 1M input/output tokens for Haiku~5.5 (prompts up to 100K tokens, which covers all our prompts) and \$2.00/\$10.00 for Sonnet~5.5. We evaluate eight configurations: (1) Single-Tier SLM Direct (BM25), (2) Single-Tier SLM + PoT (No Fallback), (3) Frontier + PoT (BM25), (4) Always-Frontier + PoT (Hybrid BM25+BGE), (5) Two-Tier Cascade (\texttt{SLM+4D} $\rightarrow$ \texttt{Frontier+4D}, all queries through Tier~2), (6a) FinCop Cost-Optimal (\texttt{Exec-Only Gate}), (6b) FinCop Audit-Triage (\texttt{Full 4D-Validate}), and (6c) FinCop Active Materiality (\texttt{4D-Validate} $+ I(q)=1 \rightarrow$ Tier~3).
+
+We adopt a $\pm 5.0$\,pp non-inferiority margin (at most one additional error per $20$ queries). An answer is correct if its final number lies within $0.5\%$ relative tolerance (absolute floor $10^{-3}$) of the gold value; for percentage questions, a prediction expressed in percent is also accepted after division by $100$; yes/no answers are matched by prefix. We report $5{,}000$-resample $95\%$ bootstrap confidence intervals, paired-$t$ Two One-Sided Tests (TOST) at $\Delta = \pm 5.0$\,pp with $90\%$ confidence intervals on the paired difference, exact McNemar's tests, Fisher's exact tests for validation error enrichment, mean cost per $1{,}000$ queries, and mean / $95$th-percentile ($p_{95}$) latency.
+
+\section{Results and Analysis}
+
+\subsection{Non-Inferiority, Cost Efficiency, and Latency Trade-offs}
+Table~\ref{tab:main_results} summarizes evaluation results across both benchmarks:
+\begin{itemize}
+    \item \textbf{FinQA ($n = 300$):} Direct SLM inference fails ($29.0\%$). FinCop solves $221/300$ queries ($73.7\%$, $95\%$ CI $[68.7, 78.7]$) vs.\ Always-Frontier's $220/300$ ($73.3\%$) and the pure two-tier cascade's $220/300$ ($73.3\%$); the one-query difference from the cascade comes from Tier~1, which answers the $2$ yes/no questions directly ($1/2$ correct, vs.\ $0/2$ via PoT). Against Always-Frontier, FinCop achieves a paired difference of $+0.33$\,pp ($90\%$ CI $[-1.94, +2.60]$\,pp), establishing statistical non-inferiority within $\pm 5.0$\,pp (TOST $p = 0.0004$; McNemar's $p = 1.000$). The \emph{Cost-Optimal Exec-Only Gate} cuts expenditure by \textbf{91.0\%} (\$1.31 vs.\ \$14.53/1k), while \emph{Audit-Triage \texttt{4D-Validate}} saves \textbf{82.9\%} (\$2.49/1k). Baseline~2 (\texttt{SLM+PoT}, $72.0\%$ at \$0.82/1k) is also non-inferior on FinQA (TOST $p = 0.0099$), and FinCop's advantage over it is not significant (Exec-Only $5$ vs.\ $0$ paired wins, $p = 0.063$; full \texttt{4D-Validate} $6$ vs.\ $1$, $p = 0.125$). FinCop's practical value over Baseline~2 lies in recovering runtime failures through escalation and in emitting a validated, auditable decision trail for every query.
+    \item \textbf{ConvFinQA ($n = 150$):} The ConvFinQA run routed every query through Tier~2 (the yes/no rule was not applied), so FinCop here is the two-tier cascade. It reaches $66.0\%$ ($99/150$, $95\%$ CI $[58.7, 73.3]$) vs.\ Always-Frontier's $66.7\%$ ($100/150$; McNemar's $p = 1.000$) while reducing costs by \textbf{84.3\%} (\$2.66/1k, Exec-Only) and \textbf{74.0\%} (\$4.40/1k, \texttt{4D-Validate}). The $90\%$ CI lower bounds ($-5.49$\,pp Exec-Only; $-5.23$\,pp \texttt{4D-Validate}) fall just below the $-5.0$\,pp margin (TOST $p = 0.070$ and $0.059$), so we do not claim formal non-inferiority on ConvFinQA. Over Baseline~2 ($62.0\%$), the Exec-Only gate gains $+4.0$\,pp ($6$ vs.\ $0$ paired wins, McNemar's $p = 0.031$); the \texttt{4D-Validate} variant's gain is not significant ($7$ vs.\ $1$, $p = 0.070$).
+    \item \textbf{Latency Overhead \& Tier~3 Retrieval Choice:} Two-stage execution and escalation add $+0.55$\,s mean latency on FinQA ($1.96$\,s mean / $4.08$\,s $p_{95}$ vs.\ $1.41$\,s / $2.23$\,s for Always-Frontier), suitable for asynchronous compliance workflows rather than sub-second trading. Frontier + BM25 ($74.7\%$) is statistically indistinguishable from Frontier + Hybrid ($73.3\%$, McNemar's $p = 0.344$) when BM25 Recall@5 is already $96.0\%$--$99.3\%$, suggesting that Tier~3 could drop dense retrieval in this setting.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Benchmark Results on FinQA Test ($n=300$) and ConvFinQA ($n=150$) with Claude Haiku~5.5 (SLM) and Sonnet~5.5 (Frontier)}
+\label{tab:main_results}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+ & \textbf{Acc.} & \textbf{95\% CI} & \textbf{McNemar} & \textbf{TOST $p$} & \textbf{Cost} & \textbf{Saving vs.} & \textbf{Latency (s)} & \textbf{Esc.} \\
+\textbf{Configuration} & \textbf{(\%)} & \textbf{(\%)} & \textbf{$p$} & \textbf{($\pm$5\,pp)} & \textbf{(\$/1k)} & \textbf{ref.\ (\%)} & \textbf{mean / $p_{95}$} & \textbf{(\%)} \\
+\midrule
+\grouphead{9}{FinQA test ($n=300$)}
+1.\ SLM direct (BM25) & 29.0 & [24.0, 34.3] & $<$0.001 & 1.0000 & 0.76 & 94.8 & 1.25 / 1.90 & 0.0 \\
+2.\ SLM + PoT (no fallback) & 72.0 & [66.7, 77.0] & 0.523 & 0.0099 & 0.82 & 94.3 & 1.78 / 3.01 & 0.0 \\
+3.\ Frontier + PoT (BM25) & 74.7 & [69.7, 79.3] & 0.344 & 0.0003 & 14.73 & $-$1.4 & 1.40 / 2.17 & 100.0 \\
+4.\ Always-Frontier + PoT (hybrid)$^{\dagger}$ & 73.3 & [68.0, 78.3] & ref. & ref. & 14.53 & ref. & 1.41 / 2.23 & 100.0 \\
+5.\ Two-tier cascade (SLM+4D $\rightarrow$ Frt+4D) & 73.3 & [68.3, 78.3] & 1.000 & 0.0001 & 2.49 & 82.9 & 1.97 / 4.08 & 10.3 \\
+6a.\ \textbf{FinCop}: Exec-Only gate & \textbf{73.7} & [68.7, 78.7] & 1.000 & 0.0007 & \textbf{1.31} & \textbf{91.0} & 1.84 / 3.22 & 3.0 \\
+6b.\ \textbf{FinCop}: full \texttt{4D-Validate} & \textbf{73.7} & [68.7, 78.7] & 1.000 & 0.0004 & 2.49 & 82.9 & 1.96 / 4.08 & 10.3 \\
+6c.\ \textbf{FinCop}: \texttt{4D} + active $I(q)$ & \textbf{74.0} & [69.0, 78.7] & 0.804 & 0.0007 & 2.77 & 80.9 & 1.96 / 4.08 & 12.3 \\
+\midrule
+\grouphead{9}{ConvFinQA ($n=150$)}
+1.\ SLM direct (BM25) & 35.3 & [27.3, 42.7] & $<$0.001 & 1.0000 & 0.84 & 95.0 & 1.28 / 2.16 & 0.0 \\
+2.\ SLM + PoT (no fallback) & 62.0 & [54.7, 69.3] & 0.230 & 0.4601 & 0.91 & 94.6 & 1.82 / 3.01 & 0.0 \\
+3.\ Always-Frontier + PoT (hybrid)$^{\dagger}$ & 66.7 & [59.3, 74.0] & ref. & ref. & 16.94 & ref. & 1.73 / 3.41 & 100.0 \\
+4a.\ \textbf{FinCop}: Exec-Only gate & \textbf{66.0} & [58.7, 73.3] & 1.000 & 0.0696 & \textbf{2.66} & \textbf{84.3} & 2.07 / 5.24 & 9.3 \\
+4b.\ \textbf{FinCop}: full \texttt{4D-Validate} & \textbf{66.0} & [58.7, 73.3] & 1.000 & 0.0591 & 4.40 & 74.0 & 2.27 / 5.41 & 20.0 \\
+\bottomrule
+\end{tabular*}
+\tabnote{$^{\dagger}$Reference configuration for McNemar, TOST and cost-saving comparisons. FinCop configurations in bold. Prices: Haiku~5.5 \$0.10/\$0.50 and Sonnet~5.5 \$2/\$10 per 1M input/output tokens. Esc.\ = share of queries escalated to Tier~3. API costs exclude human review of flagged or abstained outputs (Section~\ref{sec:ablation_abstain}).}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Disaggregated Selective Prediction: $V_{\text{exec}}$ vs.\ Silent Static AST Checks on SLM PoT Programs}
+\label{tab:4d_ablation}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+ & & \textbf{SLM} & & & \\
+\textbf{Partition} & \textbf{$n$ (\%)} & \textbf{acc.} & \textbf{TP/FP/FN} & \textbf{Prec.} & \textbf{Rec.} \\
+\midrule
+\grouphead{6}{FinQA ($n=300$)}
+Accepted (all pass) & 269 (89.7) & 74.7 & --- & --- & --- \\
+Runtime fail ($V_{\text{exec}}$) & 9 (3.0) & 0.0 & 9/0/75 & 100.0 & 10.7 \\
+Static fail only$^{a}$ & 22 (7.3) & 68.2 & 7/15/68 & 31.8 & 9.3 \\
+\textit{All flagged} & 31 (10.3) & 48.4 & 16/15/68 & 51.6 & 19.0 \\
+\midrule
+\grouphead{6}{ConvFinQA ($n=150$)}
+Accepted (all pass) & 120 (80.0) & 68.3 & --- & --- & --- \\
+Runtime fail ($V_{\text{exec}}$) & 14 (9.3) & 0.0 & 14/0/43 & 100.0 & 24.6 \\
+Static fail only$^{a}$ & 16 (10.7) & 68.8 & 5/11/38 & 31.3 & 11.6 \\
+\textit{All flagged} & 30 (20.0) & 36.7 & 19/11/38 & 63.3 & 33.3 \\
+\bottomrule
+\end{tabular*}
+\tabnote{Acc., Prec.\ and Rec.\ in \%. A flag is a true positive (TP) when the SLM answer is wrong. $^{a}$Program runs ($V_{\text{exec}}{=}1$) but fails $V_{\text{evid}}$, $V_{\text{unit}}$ or $V_{\text{sem}}$.}
+\end{table}
+
+\subsection{Disaggregating $V_{\text{exec}}$ from Silent Static AST Checks}
+\label{sec:disagg_4d}
+Table~\ref{tab:4d_ablation} disaggregates \texttt{4D-Validate} into runtime failures ($V_{\text{exec}}=0$) versus silent static AST flags ($V_{\text{exec}}=1$ but failing $V_{\text{evid}}$, $V_{\text{unit}}$, or $V_{\text{sem}}$). Runtime failures achieve $100\%$ precision ($0/9$ and $0/14$ correct); escalating them accounts for $4$ of the $5$ queries gained from Baseline~2 to the \texttt{Exec-Only Gate} on FinQA, with the fifth gained through Tier~1. By contrast, on naturally occurring FinQA and ConvFinQA queries, the three static checks perform no better than random flagging: they flag $22$ FinQA programs ($7$ true errors, $15$ false positives; $31.8\%$ precision, $68.2\%$ SLM accuracy vs.\ $74.7\%$ accepted, two-sided Fisher's exact $p = 0.460$) and $16$ ConvFinQA programs ($5$ true errors, $11$ false positives; $31.3\%$ precision, $68.8\%$ accuracy vs.\ $68.3\%$ accepted, Fisher's exact $p = 1.000$), close to the base error rates ($25.8\%$ and $31.6\%$) of runnable programs. When the $22$ static-flagged FinQA queries are escalated, Sonnet~5.5 solves $15/22$ ($68.2\%$)---exactly as many as the SLM already had right---so automated escalation yields no net accuracy gain over \texttt{Exec-Only} routing while adding \$1.18/1k in cost. $V_{\text{evid}}$, $V_{\text{unit}}$, and $V_{\text{sem}}$ should therefore not be viewed as error detectors on natural data; Section~\ref{sec:adv_mat} examines whether they add value on targeted scale traps.
+
+\begin{table}[t]
+\centering
+\caption{Per-Trap Accuracy and \texttt{4D-Validate} Flag Outcomes on the Adversarial Suite (5 Cases $\times$ 10 Calls)}
+\label{tab:adversarial}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+ & \textbf{SLM} & \textbf{Runtime} & \textbf{Static-only} & \textbf{FinCop} & \textbf{Frontier} \\
+\textbf{Trap category} & \textbf{correct} & \textbf{flags} & \textbf{flags (TP/FP)} & \textbf{correct} & \textbf{correct} \\
+\midrule
+T0: Thousands $\rightarrow$ millions & 10 & 0 & 0/10 & 10 & 10 \\
+T1: Operating vs.\ total revenue & 3 & 7 & 0/1 & \textbf{8} & 7 \\
+T2: Parenthetical net loss & 10 & 0 & 0/0 & 10 & 10 \\
+T3: Billions vs.\ millions & 10 & 0 & 0/9 & 10 & 10 \\
+T4: Restated prior-year figure & 10 & 0 & 0/0 & 10 & 10 \\
+\midrule
+\textbf{Overall (50 calls)} & 43 & 7 & 0/20 & \textbf{48} & 47 \\
+\bottomrule
+\end{tabular*}
+\tabnote{Counts out of 10 calls per trap. A static-only flag is a TP when the SLM answer is wrong. FinCop correct counts are identical for the \texttt{Exec-Only} and full \texttt{4D-Validate} gates. Flag rate: 54\% (27/50) for \texttt{4D-Validate} vs.\ 14\% (7/50) for \texttt{Exec-Only}. Mean cost per 1k calls: \$0.15 (SLM), \$1.67 (Frontier).}
+\end{table}
+
+\subsection{Adversarial Stress Suite \& Active Materiality Gating}
+\label{sec:adv_mat}
+Table~\ref{tab:adversarial} breaks down the adversarial suite. Because each of the five cases is repeated, the suite measures consistency on five fixed inputs rather than generalization. The unverified SLM answers $43/50$ calls correctly ($86.0\%$): all seven errors occur on Trap~1 (operating vs.\ total revenue), where the SLM's response fails $V_{\text{exec}}$, either because no executable code block is returned or because the program fails at runtime (the run logs record only the pass/fail flag). Escalating these failures lifts FinCop to $48/50$ ($96.0\%$), above Always-Frontier's $47/50$ ($94.0\%$).
+
+The static checks behave differently. The SLM answers every Trap~0 (thousands-to-millions) and Trap~3 (billions-vs.-millions) call correctly, yet \texttt{4D-Validate} flags $10/10$ and $9/10$ of them. Per-check flags were not logged for this suite, but the rules of Section~III-B suggest the cause: a conversion constant such as $1{,}000$ is neither an exempt structural constant nor a number in the context, so $V_{\text{evid}}$ would treat it as ungrounded, and multiplying by it would also trip $V_{\text{unit}}$ when the question names no unit (as in Trap~3). Across the suite, the static checks raise $20$ flags beyond runtime failures, none on a wrong answer. On this suite they therefore detect no additional errors; what they provide is a \emph{conservative review policy} that routes explicit scale conversions to a second reviewer. Whether that policy justifies its cost ($54.0\%$ vs.\ $14.0\%$ flag rate) depends on an institution's tolerance for unreviewed unit conversions; we do not claim it improves accuracy.
+
+On the small subset of FinQA test queries matching materiality terms ($I(q)=1$, $n=6/300$), SLM PoT solves $4/6$ ($66.7\%$) whereas the frontier model solves $5/6$ ($83.3\%$). Enabling the \emph{Active Materiality Gate} (Row~6c of Table~\ref{tab:main_results}) routes these $6$ queries directly to Tier~3, raising overall FinQA accuracy to $222/300$ ($74.0\%$) at \$2.77/1k ($80.9\%$ savings, $12.3\%$ escalation). The $+1$ query gain is not statistically meaningful at $n=6$.
+
+\begin{table}[t]
+\centering
+\caption{Per-Check Flags on Runnable FinQA SLM Programs ($n=291$; Base Error Rate 25.8\%)}
+\label{tab:per_check}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+\textbf{Check} & \textbf{Flags} & \textbf{TP/FP} & \textbf{Prec.\ (\%)} & \textbf{Fisher $p$} \\
+\midrule
+$V_{\text{evid}}$ & 12 & 4/8 & 33.3 & 0.513 \\
+$V_{\text{unit}}$ & 4 & 2/2 & 50.0 & 0.274 \\
+$V_{\text{sem}}$ & 10 & 5/5 & 50.0 & 0.132 \\
+\midrule
+Any static check & 22 & 7/15 & 31.8 & 0.460 \\
+\bottomrule
+\end{tabular*}
+\tabnote{A flag is a TP when the SLM answer is wrong. Fisher's exact test compares each check's flagged programs with the remaining runnable programs. Checks overlap, so rows do not sum to 22.}
+\end{table}
+
+\subsection{Per-Check Ablation and Abstention Rate}
+\label{sec:ablation_abstain}
+Table~\ref{tab:per_check} reports each static check on FinQA SLM programs that execute successfully ($n = 291$). No single check flags errors at a rate significantly above the $25.8\%$ base rate (all Fisher's exact $p \ge 0.13$); $V_{\text{unit}}$ and $V_{\text{sem}}$ reach $50\%$ precision but on only $4$ and $10$ programs. Sensitivity of $V_{\text{evid}}$ to its $0.75$ threshold and exempt-constant list could not be assessed post hoc because retrieved contexts were not logged; we leave it to future runs.
+
+When the Tier~3 program also fails validation, FinCop emits \texttt{ABSTAIN\_HUMAN\_REVIEW}. On FinQA under full \texttt{4D-Validate}, $20$ of the $31$ escalated queries ($6.7\%$ of all queries) end in abstention, and the frontier's best-effort answer is correct in $13$ of them ($65.0\%$); under the \texttt{Exec-Only} gate, $4$ of $9$ escalations abstain ($1.3\%$; $1$ correct). At $m$ minutes of analyst review per abstained item, full \texttt{4D-Validate} implies about $1.1m$ analyst-hours per $1{,}000$ queries, a cost not included in Table~\ref{tab:main_results}. Tier~3 validation flags were not logged for ConvFinQA.
+
+\subsection{Negative Findings on Retrieval Entropy}
+\label{sec:neg_findings}
+With BM25 Recall@5 at $96.0\%$--$99.3\%$, normalized retrieval entropy $U(q)$ does not discriminate SLM PoT errors on FinQA (AUROC $= 0.494$), consistent with QPP findings on narrow candidate pools \cite{shtok2012qpp}, and dev optimization accordingly selects $\tau^* = 1.0$. On ConvFinQA the same signal is weakly informative (AUROC $= 0.647$), but because the threshold is tuned on FinQA only, entropy routing remains inactive there; whether a ConvFinQA-tuned threshold helps is an open question for future work.
+
+\section{Hash-Chained Provenance Audit Trail}
+For the $300$ FinQA test queries routed under full \texttt{4D-Validate} (Row~6b), we serialize each routing decision into the canonical 10-field record of Section~\ref{sec:audit_proto} and chain the records with SHA-256 digests. The records are reconstructed post hoc from the logged run outputs (retrieved indices, generated programs, validation flags, and predictions); timestamps and prompt-version identifiers were not logged and are therefore omitted. The chain verifies end to end, and its records show $269$ \texttt{ACCEPTED\_AUTO} decisions at Tiers~1--2, $11$ accepted escalations, and $20$ abstentions. Field~8 stores the raw executed \texttt{result} (e.g., $12.299999999999997$); scoring applies the tolerance rule of Section~IV-B. Table~\ref{tab:audit} shows the first record of the chain. ConvFinQA records could not be reconstructed because the generated programs were not logged in that run.
+
+\begin{table}[t]
+\centering
+\caption{First Record of the FinQA Hash-Chained Audit Log (Row 6b)}
+\label{tab:audit}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\columnwidth}{@{}>{\ttfamily\scriptsize}l>{\ttfamily\scriptsize\raggedright\arraybackslash}X@{}}
+\toprule
+\normalfont\footnotesize\textbf{Field} & \normalfont\footnotesize\textbf{Canonical JSON value} \\
+\midrule
+01\_qid & "finqa\_test\_finqa163" \\
+02\_retrieved\_doc\_indices & [0, 58, 34, 127, 216] \\
+03\_extracted\_literals & [52.25, 39.95] \\
+04\_materiality\_flag & 0 \\
+05\_model\_id & "claude-haiku-5-5" \\
+06\_python\_program & "result = 52.25 - 39.95" \\
+07\_validation & \{"V\_exec": true, "V\_evid": true,\newline\phantom{\{}"V\_unit": true, "V\_sem": true\} \\
+08\_outcome & \{"tier": "T2\_accepted",\newline\phantom{\{}"status": "ACCEPTED\_AUTO",\newline\phantom{\{}"predicted\_value": 12.299999999999997\} \\
+09\_prev\_record\_hash & "00000000000000000000000000000000\newline\phantom{"}00000000000000000000000000000000" \\
+\rowcolor{gray!12}10\_record\_sha256 & "9abef49878027dd3c4fef48c9142f2ac\newline\phantom{"}8ef6dc3b4e8f2f4f7e6b6976232d2867" \\
+\bottomrule
+\end{tabularx}
+\tabnote{Field 10 is SHA-256 over \texttt{json.dumps(fields 01--09, sort\_keys=True)}. Full chain: \texttt{fincop\_audit\_chain\_finqa\_n300.jsonl}.}
+\end{table}
+
+\section{Limitations, Residual Errors, and Future Work}
+We highlight six methodological limitations and residual failure modes:
+\begin{enumerate}
+    \item \textbf{Same-Unit Table Row Disambiguation ($68$ Escaped Errors):} As shown in Table~\ref{tab:4d_ablation}, $68$ SLM calculation errors escaped \texttt{4D-Validate} on FinQA. Author inspection of $30$ randomly sampled escaped errors found that $53\%$ ($16/30$) stemmed from selecting a plausible wrong-row or wrong-year literal sharing identical units (e.g., \emph{Operating Revenue} vs.\ \emph{Total Revenue}), $30\%$ ($9/30$) from multi-step formula omissions, and $17\%$ ($5/30$) from exempted constants ($\{0\text{--}5, 10, 12, 100\}$) or tolerance boundaries. Adding a table row/column header verifier is a direct next step.
+    \item \textbf{Easy Retrieval Pools and Gold History:} Each candidate pool holds one context per sampled question, so lexical retrieval is near-trivial (Recall@5 $96.0\%$--$99.3\%$) and retrieval entropy carries little signal. Multi-filing enterprise corpora are needed to evaluate entropy routing under retrieval degradation. ConvFinQA prompts include prior conversation turns, which overstates accuracy relative to autonomous multi-turn deployment where early errors cascade.
+    \item \textbf{Single Sampled Run:} Each configuration was run once per query at the default sampling temperature, so results include sampling variability that a deterministic or repeated-run protocol would reduce or quantify.
+    \item \textbf{Audit Log Truncation \& Passage Versioning:} While SHA-256 hash chaining detects interior record modification, a hash chain alone cannot detect tail truncation (deletion of the most recent records) or mutations to an unversioned document store referenced only by integer indices. Production deployments should log records at inference time, store cryptographic hashes of each retrieved passage text, and periodically anchor the chain head to an external WORM store or hardware KMS signature.
+    \item \textbf{Single Model Family, Small Stress Suite, and Sparse Materiality:} All results use one vendor's models (Claude Haiku~5.5 and Sonnet~5.5), so accuracy, failure modes, and the $20\times$ price ratio may not transfer to other model families or open-weight SLMs. The adversarial suite contains only five author-built cases, repeated ten times; its traps were not independently validated and do not yet cover footnoted restatements, multi-currency reporting, non-GAAP adjustments, or segment vs.\ consolidated figures. The materiality lexicon is hand-curated, fires on only $6/300$ FinQA queries, and has not been validated against regulatory taxonomies.
+    \item \textbf{Synchronous API Pricing:} All costs reflect standard synchronous API rates; batch endpoints ($50\%$ discount for both models) would halve expenditure while preserving the relative savings.
+\end{enumerate}
+
+\section{Conclusion}
+We presented \textbf{FinCop}, a multi-tier financial RAG architecture combining SLM Program-of-Thought execution, runtime-gated escalation to a frontier model, and a hash-chained audit log. With Claude Haiku~5.5 and Sonnet~5.5, FinCop is statistically non-inferior to always-frontier inference on FinQA ($73.7\%$ vs.\ $73.3\%$, TOST $p = 0.0004$) and comparable on ConvFinQA ($66.0\%$ vs.\ $66.7\%$) while cutting API expenditure by \textbf{74.0\%--91.0\%}. Our disaggregated analysis shows that runtime validation delivers the measurable triage value, while rule-based static AST checks perform at chance on natural errors and, on adversarial scale traps, act as a conservative review policy rather than an error detector. The dominant residual failure, same-unit wrong-row selection, points to table-structure verification as the most promising next step.
+
+\section*{Code and Data Availability}
+Code, run logs, the adversarial suite, the hash-chained audit log, and a script reproducing every table (\texttt{reproduce\_paper\_tables.py}) are available at \url{https://github.com/bijothomas12-cell/fincop-bench}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

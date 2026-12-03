@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{FinanceBench Numeric Questions ($n=54$) by Retrieval Condition}
+\label{tab:financebench}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+ & \textbf{Page} & \multicolumn{3}{c}{\textbf{Accuracy (\%)}} & \textbf{Esc.} & \multicolumn{2}{c}{\textbf{Cost (\$/1k)}} \\
+\cmidrule(lr){3-5}\cmidrule(l){7-8}
+\textbf{Condition} & \textbf{R@5} & \textbf{SLM} & \textbf{Frt.} & \textbf{FinCop} & \textbf{(\%)} & \textbf{FinCop} & \textbf{Frt.} \\
+\midrule
+Evidence pages given & 100.0 & 83.3 & 83.3 & \textbf{85.2} & 7.4 & 0.74 & 4.01 \\
+BM25 within gold filing & 5.6 & 22.2 & 51.9 & \textbf{53.7} & 64.8 & 16.24 & 22.00 \\
+BM25 across all filings & 1.9 & 3.7 & 29.6 & \textbf{29.6} & 94.4 & 19.07 & 19.22 \\
+\bottomrule
+\end{tabular*}
+\tabnote{150 questions over 84 filings (11,948 pages); only questions with a single-number gold answer are scored. FinCop uses the execution gate. Page R@5 = share of questions whose annotated evidence page is among the five retrieved pages.}
+\end{table}

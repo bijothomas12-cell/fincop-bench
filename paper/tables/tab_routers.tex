@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\caption{Escalation Signals at Equal Frontier Spend on FinQA ($n=300$)}
+\label{tab:routers}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+ & \textbf{Esc.} & \textbf{Errors among} & \textbf{Acc.} & \textbf{Cost} \\
+\textbf{Router} & \textbf{(\%)} & \textbf{escalated} & \textbf{(\%)} & \textbf{(\$/1k)} \\
+\midrule
+\grouphead{5}{Target escalation 3.0\%}
+FinCop crash gate & 3.0 & 9/9 & 73.3 & 1.31 \\
+RouteLLM-BERT & 2.3 & 4/7 & 73.0 & 1.11 \\
+Self-confidence & 2.0 & 6/6 & 73.0 & 1.95 \\
+Random (expected) & 3.0 & --- & 72.0 & 1.26 \\
+\midrule
+\grouphead{5}{Target escalation 10.3\%}
+FinCop full 4D & 10.3 & 16/31 & 73.3 & 2.49 \\
+RouteLLM-BERT & 8.7 & 9/26 & 72.7 & 1.95 \\
+Self-confidence & 7.0 & 12/21 & 73.7 & 2.71 \\
+Random (expected) & 10.3 & --- & 72.1 & 2.32 \\
+\midrule
+Oracle & 4.3 & 13/13 & 76.3 & 1.41 \\
+\bottomrule
+\end{tabular*}
+\tabnote{No Tier~1 in any row. Router thresholds are set on the dev split to hit FinCop's test escalation rate and applied unchanged to test; realised rates can differ. Errors are SLM PoT errors (84 of 300). AUROC against SLM errors: RouteLLM 0.574; self-confidence 0.508 on runnable programs. Self-confidence cost includes the extra scoring call. The oracle escalates exactly the queries the frontier model fixes.}
+\end{table}
